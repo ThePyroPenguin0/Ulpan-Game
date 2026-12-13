@@ -2,7 +2,7 @@
 // The registry can grow as later level mechanics are implemented.
 export const LEVELS = Object.freeze([
     { id: 1, title: 'Vocabulary recognition', short: 'Recognition', tier: 'Vocabulary', scene: 'MatchingScene' },
-    { id: 2, title: 'Vocabulary reconstruction', short: 'Reconstruction', tier: 'Vocabulary', scene: null },
+    { id: 2, title: 'Vocabulary reconstruction', short: 'Reconstruction', tier: 'Vocabulary', scene: 'AssemblyScene' },
     { id: 3, title: 'Vocabulary production', short: 'Production', tier: 'Vocabulary', scene: null },
     { id: 4, title: 'Contextual vocabulary', short: 'Context', tier: 'Vocabulary', scene: null },
     { id: 5, title: 'Pi’el', short: 'Pi’el', tier: 'Binyanim', scene: null },

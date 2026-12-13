@@ -1,6 +1,7 @@
 import { bindViewport, textResolution } from '../utils/Viewport.js';
 import { Campaign } from '../systems/Campaign.js';
 import { createMatchingSession } from '../systems/MatchingSession.js';
+import { createAssemblySession } from '../systems/AssemblySession.js';
 
 const Phaser = window.Phaser;
 const PALETTE = {
@@ -26,6 +27,7 @@ export default class PyramidScene extends Phaser.Scene {
             try {
                 campaign = new Campaign();
                 campaign.register(1, createMatchingSession(this.cache.json.get('vocabulary')));
+                campaign.register(2, createAssemblySession(this.cache.json.get('vocabulary')));
                 this.registry.set('campaign', campaign);
             } catch (error) {
                 this.add.text(480, 270, `Could not load the campaign.\n${error.message}\nCheck the vocabulary file and reload.`, {
@@ -37,7 +39,7 @@ export default class PyramidScene extends Phaser.Scene {
         }
         this.campaign = campaign;
         const state = campaign.snapshot();
-        this.add.text(480, 26, 'ULPAN  /  THE LEARNING PYRAMID', this.style(29)).setOrigin(0.5);
+        this.add.text(480, 26, 'The Hit SlopstarŽ Study Pyramid', this.style(29)).setOrigin(0.5);
         this.add.text(480, 61, `${state.completedCount}/${state.total} levels completed    |    ${state.masteredCount}/${state.total} mastered`, this.style(18, '#b5cbe0')).setOrigin(0.5);
         this.add.text(480, 86, 'Complete each level to unlock the next. Select a level to study.', this.style(16, '#b5cbe0')).setOrigin(0.5);
         this.detail = this.add.text(480, 477, '', {
@@ -47,7 +49,7 @@ export default class PyramidScene extends Phaser.Scene {
             const x = 480 + (column - (row.length - 1) / 2) * 218;
             this.card(state.levels.find(l => l.id === id), x, 144 + rowIndex * 92);
         }));
-        this.add.text(480, 522, state.warnings ? 'Local storage warning: progress may not survive a reload.' : `Development preview: ${state.implementedCount}/${state.total} levels playable · Level 1 contains sample content.`,
+        this.add.text(480, 522, state.warnings ? 'Local storage warning: progress may not survive a reload.' : `Development preview: ${state.implementedCount}/${state.total} levels playable · Levels 1–2 contain sample content.`,
             this.style(14, state.warnings ? '#f3d5a4' : '#a9c4d8')).setOrigin(0.5);
         const next = state.levels.find(l => l.unlocked && !l.completed);
         this.detail.setText(next ? next.ready ? `Next goal: Level ${next.id} — ${next.title}` : `Level ${next.id} unlocked; its minigames are not implemented yet.` : 'All currently required levels completed.');
@@ -58,7 +60,7 @@ export default class PyramidScene extends Phaser.Scene {
         const bg = this.add.rectangle(x, y, 204, 84, p.fill).setStrokeStyle(2, p.stroke);
         this.add.text(x, y - 25, `LEVEL ${level.id}`, this.style(13, p.text)).setOrigin(0.5);
         this.add.text(x, y - 5, level.short, this.style(19, p.text)).setOrigin(0.5);
-        const status = !level.ready ? (level.unlocked ? 'Unlocked · Coming soon' : 'Locked · Coming soon')
+        const status = !level.ready ? (level.unlocked ? 'Unlocked · to do' : 'Locked · to do')
             : level.status === 'in-progress' && level.coverage ? `In progress · ${level.coverage.done}/${level.coverage.total}` : STATUS[level.status];
         this.add.text(x, y + 15, status, this.style(14, p.text)).setOrigin(0.5);
         if (level.ready) {

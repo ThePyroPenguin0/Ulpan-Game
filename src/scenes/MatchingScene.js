@@ -1,5 +1,5 @@
 import { bindViewport, textResolution } from '../utils/Viewport.js';
-import { MASTERY_RULES } from '../systems/Mastery.js';
+import { MASTERY_RULES, formatVariety } from '../systems/Mastery.js';
 
 const Phaser = window.Phaser;
 const COLOR = { tile: 0x294761, selected: 0x386dc0, done: 0x246048, border: 0x46647a };
@@ -151,7 +151,7 @@ export default class MatchingScene extends Phaser.Scene {
             : `${p.attempts}/${MASTERY_RULES.proficiencyWindow} independent attempts`;
         const recentLabel = recent.enoughAttempts ? percent(recent.efficiency) : `${recent.attempts}/${recent.requiredAttempts} attempts`;
         const status = mastered ? 'Mastered' : completed ? 'Completed' : 'In progress';
-        this.assessmentHud.setText(`${practice}   |   Variety: ${p.distinct}/${p.requiredDistinct}   |   Recent score: ${recentLabel}   |   ${status}`)
+        this.assessmentHud.setText(`${practice}   |   ${formatVariety(p)}   |   Recent score: ${recentLabel}   |   ${status}`)
             .setColor(mastered ? '#a5ecc0' : '#a9c4d8');
     }
 }

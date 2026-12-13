@@ -67,3 +67,7 @@ export function assessMastery({ history, mechanics, completed }, rules = MASTERY
     const mastered = Boolean(completed) && allProficient && recent.passed && balance.passed;
     return { completed: Boolean(completed), proficiency, allProficient, recent, balance, mastered };
 }
+
+export function formatVariety(proficiency) {
+    return `Variety: ${proficiency.distinct} (min ${proficiency.requiredDistinct})`;
+}

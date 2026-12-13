@@ -1,5 +1,6 @@
 import PyramidScene from './scenes/PyramidScene.js';
 import MatchingScene from './scenes/MatchingScene.js';
+import AssemblyScene from './scenes/AssemblyScene.js';
 import { canvasResolution, bindCanvasResolution } from './utils/CanvasResolution.js';
 
 const Phaser = window.Phaser;
@@ -19,6 +20,6 @@ const config = {
     callbacks: {
         postBoot: game => bindCanvasResolution(game, parent)
     },
-    scene: [PyramidScene, MatchingScene]
+    scene: [PyramidScene, MatchingScene, AssemblyScene]
 };
 new Phaser.Game(config);
