@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "status": "prototype",
+  "items": [
+    {"id":"noun_perseverance","hebrew":"התמדה","meanings":["Perseverance"],"partOfSpeech":"noun","gender":"feminine"},
+    {"id":"noun_ability","hebrew":"יכולת","meanings":["Ability"],"partOfSpeech":"noun","gender":"feminine","plural":"יכולות"},
+    {"id":"noun_opportunity","hebrew":"הזדמנות","meanings":["Opportunity"],"partOfSpeech":"noun","gender":"feminine","plural":"הזדמנויות"},
+    {"id":"noun_achievement","hebrew":"הישג","meanings":["Achievement"],"partOfSpeech":"noun","gender":"masculine","plural":"הישגים"},
+    {"id":"noun_salary","hebrew":"משכורת","meanings":["Salary"],"partOfSpeech":"noun","gender":"feminine","plural":"משכורות"},
+    {"id":"noun_profession","hebrew":"מקצוע","meanings":["Profession"],"partOfSpeech":"noun","gender":"masculine","plural":"מקצועות"},
+    {"id":"noun_challenge","hebrew":"אתגר","meanings":["Challenge"],"partOfSpeech":"noun","gender":"masculine","plural":"אתגרים"},
+    {"id":"noun_difficulty","hebrew":"קושי","meanings":["Difficulty"],"partOfSpeech":"noun","gender":"masculine","plural":"קשיים"},
+    {"id":"adj_creative","hebrew":"יצירתי","meanings":["Creative"],"partOfSpeech":"adjective"},
+    {"id":"adj_independent","hebrew":"עצמאי","meanings":["Independent"],"partOfSpeech":"adjective"},
+    {"id":"adj_shy","hebrew":"ביישן","meanings":["Shy"],"partOfSpeech":"adjective"},
+    {"id":"adj_responsible","hebrew":"אחראי","meanings":["Responsible"],"partOfSpeech":"adjective"}
+  ]
+}
