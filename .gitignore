@@ -17,3 +17,4 @@ dist/
 # Environment files
 .env
 .env.*
+*.zip
