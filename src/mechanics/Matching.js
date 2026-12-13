@@ -39,6 +39,23 @@ export class MatchingBoard {
         this.remaining = new Set(this.items.keys());
         this.assisted = new Set();
     }
+    exportState() {
+        return { hebrew: this.hebrew.map(i => i.id), english: this.english.map(i => i.id),
+            remaining: [...this.remaining], assisted: [...this.assisted] };
+    }
+    static fromState(items, state) {
+        const byId = new Map(items.map(i => [i.id, i]));
+        const valid = (ids, allowed) => Array.isArray(ids) && new Set(ids).size === ids.length && ids.every(id => allowed.has(id));
+        if (!state || !valid(state.hebrew, byId) || !state.hebrew.length || state.hebrew.length > 6) throw new Error('Invalid saved matching board.');
+        const board = new MatchingBoard(state.hebrew.map(id => byId.get(id)));
+        if (!valid(state.english, board.items) || state.english.length !== board.items.size ||
+            !valid(state.remaining, board.items) || !valid(state.assisted, board.items)) throw new Error('Invalid saved matching tiles.');
+        board.hebrew = state.hebrew.map(id => byId.get(id));
+        board.english = state.english.map(id => byId.get(id));
+        board.remaining = new Set(state.remaining);
+        board.assisted = new Set(state.assisted);
+        return board;
+    }
     attempt(hebrewId, englishId) {
         if (!this.remaining.has(hebrewId) || !this.remaining.has(englishId)) {
             throw new Error('Both selected tiles must still be available.');

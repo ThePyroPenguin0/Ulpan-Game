@@ -1,8 +1,6 @@
 import { validateVocabulary } from '../systems/Content.js';
-import { ScoreManager } from '../systems/ScoreManager.js';
-import { MatchingBoard } from '../mechanics/Matching.js';
-import { AdaptiveSelector } from '../systems/AdaptiveSelector.js';
-import { makeAdaptiveBoard } from '../mechanics/AdaptiveMatching.js';
+import { MatchingRun } from '../systems/MatchingRun.js';
+import { SaveStore, contentSignature } from '../systems/SaveStore.js';
 
 const Phaser = window.Phaser;
 const COLOR = { tile: 0x294761, selected: 0x386dc0, done: 0x246048, border: 0x46647a };
@@ -11,7 +9,7 @@ export default class MatchingScene extends Phaser.Scene {
     constructor() { super('MatchingScene'); }
     preload() { this.load.json('vocabulary', './data/vocabulary.json'); }
 
-    create(data = {}) {
+    create() {
         this.cameras.main.setBackgroundColor('#182433');
         let items;
         try { items = validateVocabulary(this.cache.json.get('vocabulary')); }
@@ -23,10 +21,11 @@ export default class MatchingScene extends Phaser.Scene {
             console.error(error);
             return;
         }
-        this.scoreManager = new ScoreManager();
         this.items = items;
-        this.selector = new AdaptiveSelector([{ id: 'matching', itemIds: items.map(i => i.id) }], { previous: data.previousWeights });
-        this.boardIndex = 0;
+        this.store = new SaveStore('level1', contentSignature(items));
+        const loaded = this.store.load(state => MatchingRun.fromState(items, state));
+        this.run = loaded.value ?? new MatchingRun(items);
+        if (loaded.warning) console.warn(loaded.warning, loaded.error);
         this.tiles = [];
         this.add.text(480, 25, 'LEVEL 1  /  VOCABULARY MATCHING', this.style(26)).setOrigin(0.5);
         this.hud = this.add.text(480, 63, '', this.style(19)).setOrigin(0.5);
@@ -36,12 +35,29 @@ export default class MatchingScene extends Phaser.Scene {
         this.feedback = this.add.text(480, 456, '', {
             ...this.style(19), align: 'center', wordWrap: { width: 880 }
         }).setOrigin(0.5);
-        this.nextButton = this.makeButton(480, 505, 250, 40, 'Next board', () => {
-            if (!this.board.completed) return;
-            if (this.selector.completed) this.scene.restart({ previousWeights: this.selector.exportWeights() });
-            else { this.boardIndex++; this.showBoard(); }
+        this.nextButton = this.makeButton(480, 499, 250, 36, 'Next board', () => {
+            if (!this.run.board?.completed) return;
+            if (this.run.finished) this.run = this.run.replay();
+            if (this.run.nextBoard()) { this.renderBoard(); this.persist(); }
+            else {
+                this.feedback.setText('No eligible items. Check the vocabulary pool or cooldown configuration.');
+            }
         });
-        this.showBoard();
+        this.saveStatus = this.add.text(480, 529, '', this.style(13, '#a9c4d8')).setOrigin(0.5);
+        if (!this.run.board) {
+            this.run.nextBoard();
+            this.renderBoard();
+            this.persist();
+        } else {
+            this.renderBoard();
+            this.saveStatus.setText('Saved progress restored.');
+        }
+    }
+
+    persist() {
+        const ok = this.store.save(this.run.exportState());
+        this.saveStatus.setText(ok ? 'Progress saved locally.' : this.store.blocked ? 'Save unreadable or unavailable — not overwriting it.' : 'Unable to save progress. Check browser storage.');
+        this.saveStatus.setColor(ok ? '#a9c4d8' : '#f3d5a4');
     }
 
     style(size, color = '#f4f7fb') {
@@ -60,24 +76,23 @@ export default class MatchingScene extends Phaser.Scene {
         if (visible) this.nextButton.bg.setInteractive({ useHandCursor: true });
         else this.nextButton.bg.disableInteractive();
     }
-    showBoard() {
+    renderBoard() {
         for (const tile of this.tiles ?? []) { tile.bg.destroy(); tile.label.destroy(); }
         this.tiles = [];
         this.selected = { hebrew: null, english: null };
-        const items = makeAdaptiveBoard(this.items, this.selector);
-        if (!items.length) {
+        this.setNext(false);
+        const board = this.run.board;
+        if (!board) {
             this.feedback.setText('No eligible items. Check the vocabulary pool or cooldown configuration.');
-            this.setNext(false);
-            this.board = null;
+            this.updateHud();
             return;
         }
-        this.board = new MatchingBoard(items);
-        this.setNext(false);
         this.feedback.setText('Select a word and its translation.').setColor('#d8e5ee');
         for (const side of ['english', 'hebrew']) {
-            this.board[side].forEach((item, index) => this.makeTile(side, item, index));
+            board[side].forEach((item, index) => this.makeTile(side, item, index));
         }
         this.updateHud();
+        if (board.completed) this.showBoardResult();
     }
     makeTile(side, item, index) {
         const x = side === 'english' ? 240 : 720;
@@ -90,9 +105,10 @@ export default class MatchingScene extends Phaser.Scene {
         const tile = { side, id: item.id, bg, label, done: false };
         this.tiles.push(tile);
         bg.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.selectTile(tile));
+        if (!this.run.board.remaining.has(item.id)) this.markDone(tile);
     }
     selectTile(tile) {
-        if (tile.done || this.board.completed) return;
+        if (tile.done || this.run.board.completed) return;
         const previous = this.selected[tile.side];
         if (previous) previous.bg.setFillStyle(COLOR.tile);
         if (previous === tile) { this.selected[tile.side] = null; return; }
@@ -100,18 +116,17 @@ export default class MatchingScene extends Phaser.Scene {
         tile.bg.setFillStyle(COLOR.selected);
         if (this.selected.hebrew && this.selected.english) this.submitPair();
     }
+    markDone(tile) {
+        tile.done = true;
+        tile.bg.setFillStyle(COLOR.done).disableInteractive();
+        tile.label.setAlpha(0.55);
+    }
     submitPair() {
         const { hebrew, english } = this.selected;
-        const result = this.board.attempt(hebrew.id, english.id);
-        const points = this.scoreManager.record(result.correct);
-        this.selector.record('matching', result.item.id, result.correct);
+        const result = this.run.attempt(hebrew.id, english.id);
         if (result.correct) {
-            for (const tile of [hebrew, english]) {
-                tile.done = true;
-                tile.bg.setFillStyle(COLOR.done).disableInteractive();
-                tile.label.setAlpha(0.55);
-            }
-            this.feedback.setText(`Matched! +${points} points`).setColor('#a5ecc0');
+            for (const tile of [hebrew, english]) this.markDone(tile);
+            this.feedback.setText(`Matched! +${result.points} points`).setColor('#a5ecc0');
         } else {
             hebrew.bg.setFillStyle(COLOR.tile);
             english.bg.setFillStyle(COLOR.tile);
@@ -120,20 +135,23 @@ export default class MatchingScene extends Phaser.Scene {
         }
         this.selected = { hebrew: null, english: null };
         this.updateHud();
-        if (this.board.completed) {
-            const final = this.selector.completed;
-            if (final) {
-                const stars = this.scoreManager.stars(true);
-                this.feedback.setText(`Vocabulary pool complete! ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}   |   Best streak: ${this.scoreManager.bestStreak}`)
-                    .setColor('#a5ecc0');
-            } else this.feedback.setText('Board cleared! Continue to the next board.').setColor('#a5ecc0');
-            this.setNext(true, final ? 'Play again' : 'Next board');
-        }
+        if (this.run.board.completed) this.showBoardResult();
+        this.persist();
+    }
+    showBoardResult() {
+        const final = this.run.finished;
+        if (final) {
+            const stars = this.run.score.stars(true);
+            this.feedback.setText(`Vocabulary pool complete! ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}   |   Best streak: ${this.run.score.bestStreak}`)
+                .setColor('#a5ecc0');
+        } else this.feedback.setText('Board cleared! Continue to the next board.').setColor('#a5ecc0');
+        this.setNext(true, final ? 'Play again' : 'Next board');
     }
     updateHud() {
-        const score = this.scoreManager;
+        const { score, selector, records, boardIndex } = this.run;
         const percent = value => value === null ? '—' : `${value.toFixed(1)}%`;
         this.hud.setText(`Score: ${score.score}   |   Streak: ${score.streak}   |   Next: +${score.nextPoints}   |   Efficiency: ${percent(score.efficiency)}`);
-        this.progress.setText(`Board ${this.boardIndex + 1}   |   Coverage: ${this.selector.completedCount}/${this.selector.total}   |   Accuracy: ${percent(score.accuracy)}`);
+        const best = records.completedRuns ? `   |   Best: ${'★'.repeat(records.bestStars)}${'☆'.repeat(3 - records.bestStars)}` : '';
+        this.progress.setText(`Board ${boardIndex + 1}   |   Coverage: ${selector.completedCount}/${selector.total}   |   Accuracy: ${percent(score.accuracy)}${best}`);
     }
 }

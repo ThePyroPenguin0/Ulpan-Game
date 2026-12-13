@@ -107,6 +107,45 @@ export class AdaptiveSelector {
         return [...this.mechanics.values()].reduce((n, m) => n + [...m.items.values()].filter(i => i.completed).length, 0);
     }
     get completed() { return this.completedCount === this.total; }
+    exportState() {
+        return { clock: this.clock, lastByItem: [...this.lastByItem],
+            mechanics: [...this.mechanics.values()].map(m => ({ id: m.id, weight: m.weight,
+                items: [...m.items.values()].map(item => ({ ...item })) })) };
+    }
+    restoreState(state) {
+        const int = n => Number.isSafeInteger(n) && n >= 0;
+        const validWeight = (n, settings) => Number.isFinite(n) && n >= settings.min && n <= settings.max;
+        if (!state || !int(state.clock) || !Array.isArray(state.mechanics) || state.mechanics.length !== this.mechanics.size ||
+            !Array.isArray(state.lastByItem)) throw new Error('Invalid adaptive save.');
+        const knownIds = new Set([...this.mechanics.values()].flatMap(m => [...m.items.keys()]));
+        const last = new Map();
+        for (const pair of state.lastByItem) {
+            if (!Array.isArray(pair) || pair.length !== 2 || !knownIds.has(pair[0]) || last.has(pair[0]) || !int(pair[1]) || pair[1] > state.clock) throw new Error('Invalid recency save.');
+            last.set(pair[0], pair[1]);
+        }
+        const seenMechanics = new Set();
+        let attempts = 0;
+        for (const saved of state.mechanics) {
+            const m = this.mechanics.get(saved?.id);
+            if (!m || seenMechanics.has(m.id) || !validWeight(saved.weight, this.mechanicSettings) || !Array.isArray(saved.items) || saved.items.length !== m.items.size) throw new Error('Invalid mechanic save.');
+            seenMechanics.add(m.id);
+            m.weight = saved.weight;
+            const seen = new Set();
+            for (const row of saved.items) {
+                const item = m.items.get(row?.id);
+                if (!item || seen.has(row.id) || !validWeight(row.weight, this.itemSettings) || !int(row.attempts) || !int(row.correct) || row.correct > row.attempts ||
+                    row.completed !== (row.correct > 0) || (row.presentedAt !== null && (!int(row.presentedAt) || row.presentedAt > state.clock || !last.has(row.id) || last.get(row.id) < row.presentedAt)) ||
+                    (row.attempts && row.presentedAt === null)) throw new Error('Invalid item save.');
+                seen.add(row.id);
+                attempts += row.attempts;
+                Object.assign(item, { weight: row.weight, attempts: row.attempts, correct: row.correct, completed: row.completed, presentedAt: row.presentedAt });
+            }
+        }
+        if (attempts !== state.clock) throw new Error('Inconsistent saved attempt count.');
+        this.clock = state.clock;
+        this.lastByItem = last;
+        return this;
+    }
     // Weights only. Coverage and recency reset for a fresh run; no disk persistence yet.
     exportWeights() {
         return { mechanics: [...this.mechanics.values()].map(m => ({ id: m.id, weight: m.weight,

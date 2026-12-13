@@ -27,6 +27,21 @@ export class ScoreManager {
         this.bestStreak = 0;
     }
 
+    exportState() {
+        return Object.fromEntries(['score', 'attempts', 'correct', 'momentum', 'streak', 'bestStreak'].map(key => [key, this[key]]));
+    }
+
+    static fromState(state) {
+        const manager = new ScoreManager();
+        const keys = Object.keys(manager.exportState());
+        if (!state || keys.some(key => !Number.isSafeInteger(state[key]) || state[key] < 0)) throw new Error('Invalid saved score.');
+        const { score, attempts, correct, momentum, streak, bestStreak } = state;
+        if (correct > attempts || momentum > Math.min(correct, 20) || streak > bestStreak || bestStreak > correct ||
+            score < 100 * correct || score > maximumScore(correct)) throw new Error('Inconsistent saved score.');
+        for (const key of keys) manager[key] = state[key];
+        return manager;
+    }
+
     record(isCorrect) {
         if (typeof isCorrect !== 'boolean') throw new TypeError('Expected a boolean.');
         this.attempts++;
