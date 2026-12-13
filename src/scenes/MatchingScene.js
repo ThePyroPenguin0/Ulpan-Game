@@ -1,6 +1,8 @@
 import { validateVocabulary } from '../systems/Content.js';
 import { ScoreManager } from '../systems/ScoreManager.js';
-import { makeBoards, MatchingBoard } from '../mechanics/Matching.js';
+import { MatchingBoard } from '../mechanics/Matching.js';
+import { AdaptiveSelector } from '../systems/AdaptiveSelector.js';
+import { makeAdaptiveBoard } from '../mechanics/AdaptiveMatching.js';
 
 const Phaser = window.Phaser;
 const COLOR = { tile: 0x294761, selected: 0x386dc0, done: 0x246048, border: 0x46647a };
@@ -9,7 +11,7 @@ export default class MatchingScene extends Phaser.Scene {
     constructor() { super('MatchingScene'); }
     preload() { this.load.json('vocabulary', './data/vocabulary.json'); }
 
-    create() {
+    create(data = {}) {
         this.cameras.main.setBackgroundColor('#182433');
         let items;
         try { items = validateVocabulary(this.cache.json.get('vocabulary')); }
@@ -22,10 +24,10 @@ export default class MatchingScene extends Phaser.Scene {
             return;
         }
         this.scoreManager = new ScoreManager();
-        this.boards = makeBoards(items);
+        this.items = items;
+        this.selector = new AdaptiveSelector([{ id: 'matching', itemIds: items.map(i => i.id) }], { previous: data.previousWeights });
         this.boardIndex = 0;
-        this.totalItems = items.length;
-        this.completedItems = new Set();
+        this.tiles = [];
         this.add.text(480, 25, 'LEVEL 1  /  VOCABULARY MATCHING', this.style(26)).setOrigin(0.5);
         this.hud = this.add.text(480, 63, '', this.style(19)).setOrigin(0.5);
         this.progress = this.add.text(480, 92, '', this.style(18, '#a9c4d8')).setOrigin(0.5);
@@ -36,7 +38,7 @@ export default class MatchingScene extends Phaser.Scene {
         }).setOrigin(0.5);
         this.nextButton = this.makeButton(480, 505, 250, 40, 'Next board', () => {
             if (!this.board.completed) return;
-            if (this.boardIndex + 1 === this.boards.length) this.scene.restart();
+            if (this.selector.completed) this.scene.restart({ previousWeights: this.selector.exportWeights() });
             else { this.boardIndex++; this.showBoard(); }
         });
         this.showBoard();
@@ -62,7 +64,14 @@ export default class MatchingScene extends Phaser.Scene {
         for (const tile of this.tiles ?? []) { tile.bg.destroy(); tile.label.destroy(); }
         this.tiles = [];
         this.selected = { hebrew: null, english: null };
-        this.board = new MatchingBoard(this.boards[this.boardIndex]);
+        const items = makeAdaptiveBoard(this.items, this.selector);
+        if (!items.length) {
+            this.feedback.setText('No eligible items. Check the vocabulary pool or cooldown configuration.');
+            this.setNext(false);
+            this.board = null;
+            return;
+        }
+        this.board = new MatchingBoard(items);
         this.setNext(false);
         this.feedback.setText('Select a word and its translation.').setColor('#d8e5ee');
         for (const side of ['english', 'hebrew']) {
@@ -95,8 +104,8 @@ export default class MatchingScene extends Phaser.Scene {
         const { hebrew, english } = this.selected;
         const result = this.board.attempt(hebrew.id, english.id);
         const points = this.scoreManager.record(result.correct);
+        this.selector.record('matching', result.item.id, result.correct);
         if (result.correct) {
-            this.completedItems.add(result.item.id);
             for (const tile of [hebrew, english]) {
                 tile.done = true;
                 tile.bg.setFillStyle(COLOR.done).disableInteractive();
@@ -112,10 +121,10 @@ export default class MatchingScene extends Phaser.Scene {
         this.selected = { hebrew: null, english: null };
         this.updateHud();
         if (this.board.completed) {
-            const final = this.boardIndex + 1 === this.boards.length;
+            const final = this.selector.completed;
             if (final) {
                 const stars = this.scoreManager.stars(true);
-                this.feedback.setText(`Sample complete! ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}   |   Best streak: ${this.scoreManager.bestStreak}`)
+                this.feedback.setText(`Vocabulary pool complete! ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}   |   Best streak: ${this.scoreManager.bestStreak}`)
                     .setColor('#a5ecc0');
             } else this.feedback.setText('Board cleared! Continue to the next board.').setColor('#a5ecc0');
             this.setNext(true, final ? 'Play again' : 'Next board');
@@ -125,6 +134,6 @@ export default class MatchingScene extends Phaser.Scene {
         const score = this.scoreManager;
         const percent = value => value === null ? '—' : `${value.toFixed(1)}%`;
         this.hud.setText(`Score: ${score.score}   |   Streak: ${score.streak}   |   Next: +${score.nextPoints}   |   Efficiency: ${percent(score.efficiency)}`);
-        this.progress.setText(`Board ${this.boardIndex + 1}/${this.boards.length}   |   Matched ${this.completedItems.size}/${this.totalItems} sample words   |   Accuracy: ${percent(score.accuracy)}`);
+        this.progress.setText(`Board ${this.boardIndex + 1}   |   Coverage: ${this.selector.completedCount}/${this.selector.total}   |   Accuracy: ${percent(score.accuracy)}`);
     }
 }
