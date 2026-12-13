@@ -1,4 +1,5 @@
 import { ScoreManager } from './ScoreManager.js';
+import { assessMastery } from './Mastery.js';
 import { AdaptiveSelector } from './AdaptiveSelector.js';
 import { MatchingBoard } from '../mechanics/Matching.js';
 import { makeAdaptiveBoard } from '../mechanics/AdaptiveMatching.js';
@@ -22,6 +23,15 @@ export class MatchingRun {
         this.recentAnswers = recentAnswers.map(a => ({ ...a }));
     }
     get finished() { return !!this.board?.completed && this.selector.completed; }
+    get assessment() {
+        return assessMastery({
+            history: this.recentAnswers,
+            mechanics: [...this.selector.mechanics.values()].map(m => ({
+                id: m.id, weight: m.weight, itemIds: [...m.items.keys()]
+            })),
+            completed: this.records.completedRuns > 0 || this.finished
+        });
+    }
     nextBoard() {
         if (this.board && (!this.board.completed || this.finished)) return false;
         const items = makeAdaptiveBoard(this.items, this.selector);

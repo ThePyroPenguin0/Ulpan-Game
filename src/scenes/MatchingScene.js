@@ -1,35 +1,25 @@
-import { validateVocabulary } from '../systems/Content.js';
-import { MatchingRun } from '../systems/MatchingRun.js';
-import { SaveStore, contentSignature } from '../systems/SaveStore.js';
+import { bindViewport, textResolution } from '../utils/Viewport.js';
+import { MASTERY_RULES } from '../systems/Mastery.js';
 
 const Phaser = window.Phaser;
 const COLOR = { tile: 0x294761, selected: 0x386dc0, done: 0x246048, border: 0x46647a };
 
 export default class MatchingScene extends Phaser.Scene {
     constructor() { super('MatchingScene'); }
-    preload() { this.load.json('vocabulary', './data/vocabulary.json'); }
 
     create() {
         this.cameras.main.setBackgroundColor('#182433');
-        let items;
-        try { items = validateVocabulary(this.cache.json.get('vocabulary')); }
-        catch (error) {
-            this.add.text(480, 270, `Could not load vocabulary.\n${error.message}`, {
-                fontFamily: 'Arial', fontSize: '20px', align: 'center', color: '#ffffff',
-                wordWrap: { width: 850 }
-            }).setOrigin(0.5);
-            console.error(error);
-            return;
-        }
-        this.items = items;
-        this.store = new SaveStore('level1', contentSignature(items));
-        const loaded = this.store.load(state => MatchingRun.fromState(items, state));
-        this.run = loaded.value ?? new MatchingRun(items);
-        if (loaded.warning) console.warn(loaded.warning, loaded.error);
+        bindViewport(this);
+        const campaign = this.registry.get('campaign');
+        if (!campaign?.canEnter(1)) { this.scene.start('PyramidScene'); return; }
+        this.session = campaign.getSession(1);
+        this.run = this.session.start();
+        this.makeButton(75, 22, 130, 32, '‹ Pyramid', () => this.scene.start('PyramidScene'));
         this.tiles = [];
-        this.add.text(480, 25, 'LEVEL 1  /  VOCABULARY MATCHING', this.style(26)).setOrigin(0.5);
-        this.hud = this.add.text(480, 63, '', this.style(19)).setOrigin(0.5);
-        this.progress = this.add.text(480, 92, '', this.style(18, '#a9c4d8')).setOrigin(0.5);
+        this.add.text(480, 20, 'LEVEL 1  /  VOCABULARY MATCHING', this.style(26)).setOrigin(0.5);
+        this.hud = this.add.text(480, 48, '', this.style(19)).setOrigin(0.5);
+        this.progress = this.add.text(480, 73, '', this.style(18, '#a9c4d8')).setOrigin(0.5);
+        this.assessmentHud = this.add.text(480, 98, '', this.style(15, '#a9c4d8')).setOrigin(0.5);
         this.add.text(240, 122, 'English', this.style(18)).setOrigin(0.5);
         this.add.text(720, 122, 'Hebrew', this.style(18)).setOrigin(0.5);
         this.feedback = this.add.text(480, 456, '', {
@@ -37,7 +27,7 @@ export default class MatchingScene extends Phaser.Scene {
         }).setOrigin(0.5);
         this.nextButton = this.makeButton(480, 499, 250, 36, 'Next board', () => {
             if (!this.run.board?.completed) return;
-            if (this.run.finished) this.run = this.run.replay();
+            if (this.run.finished) this.run = this.session.replace(this.run.replay());
             if (this.run.nextBoard()) { this.renderBoard(); this.persist(); }
             else {
                 this.feedback.setText('No eligible items. Check the vocabulary pool or cooldown configuration.');
@@ -50,18 +40,19 @@ export default class MatchingScene extends Phaser.Scene {
             this.persist();
         } else {
             this.renderBoard();
-            this.saveStatus.setText('Saved progress restored.');
+            this.saveStatus.setText(this.session.notice || 'Current session resumed.');
+            this.saveStatus.setColor(this.session.warning ? '#f3d5a4' : '#a9c4d8');
         }
     }
 
     persist() {
-        const ok = this.store.save(this.run.exportState());
-        this.saveStatus.setText(ok ? 'Progress saved locally.' : this.store.blocked ? 'Save unreadable or unavailable — not overwriting it.' : 'Unable to save progress. Check browser storage.');
+        const ok = this.session.save();
+        this.saveStatus.setText(this.session.notice);
         this.saveStatus.setColor(ok ? '#a9c4d8' : '#f3d5a4');
     }
 
     style(size, color = '#f4f7fb') {
-        return { fontFamily: 'Arial, sans-serif', fontSize: `${size}px`, color };
+        return { fontFamily: 'Arial, sans-serif', fontSize: `${size}px`, color, resolution: textResolution(this.cameras.main.zoom) };
     }
 
     makeButton(x, y, w, h, text, callback) {
@@ -98,8 +89,9 @@ export default class MatchingScene extends Phaser.Scene {
         const x = side === 'english' ? 240 : 720;
         const y = 155 + index * 49;
         const bg = this.add.rectangle(x, y, 390, 43, COLOR.tile).setStrokeStyle(1, COLOR.border);
-        const label = this.add.text(x, y, side === 'hebrew' ? item.hebrew : item.meanings[0], {
-            ...this.style(25), rtl: side === 'hebrew', align: 'center'
+        // Unicode RTL isolate avoids Phaser 3.90 RTL placement bug at resolution > 1.
+        const label = this.add.text(x, y, side === 'hebrew' ? `\u2067${item.hebrew}\u2069` : item.meanings[0], {
+            ...this.style(25), align: 'center'
         }).setOrigin(0.5);
         if (label.width > 370) label.setScale(370 / label.width);
         const tile = { side, id: item.id, bg, label, done: false };
@@ -142,7 +134,7 @@ export default class MatchingScene extends Phaser.Scene {
         const final = this.run.finished;
         if (final) {
             const stars = this.run.score.stars(true);
-            this.feedback.setText(`Vocabulary pool complete! ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}   |   Best streak: ${this.run.score.bestStreak}`)
+            this.feedback.setText(`Vocabulary pool complete! ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}   |   ${this.run.assessment.mastered ? 'Mastered!' : 'Replay to improve mastery.'}`)
                 .setColor('#a5ecc0');
         } else this.feedback.setText('Board cleared! Continue to the next board.').setColor('#a5ecc0');
         this.setNext(true, final ? 'Play again' : 'Next board');
@@ -153,5 +145,13 @@ export default class MatchingScene extends Phaser.Scene {
         this.hud.setText(`Score: ${score.score}   |   Streak: ${score.streak}   |   Next: +${score.nextPoints}   |   Efficiency: ${percent(score.efficiency)}`);
         const best = records.completedRuns ? `   |   Best: ${'★'.repeat(records.bestStars)}${'☆'.repeat(3 - records.bestStars)}` : '';
         this.progress.setText(`Board ${boardIndex + 1}   |   Coverage: ${selector.completedCount}/${selector.total}   |   Accuracy: ${percent(score.accuracy)}${best}`);
+        const { proficiency: [p], recent, mastered, completed } = this.run.assessment;
+        const practice = p.enoughAttempts
+            ? `${p.correct}/${MASTERY_RULES.proficiencyWindow} correct${p.proficient ? ' (proficient)' : !p.varied ? ' (needs variety)' : ''}`
+            : `${p.attempts}/${MASTERY_RULES.proficiencyWindow} independent attempts`;
+        const recentLabel = recent.enoughAttempts ? percent(recent.efficiency) : `${recent.attempts}/${recent.requiredAttempts} attempts`;
+        const status = mastered ? 'Mastered' : completed ? 'Completed' : 'In progress';
+        this.assessmentHud.setText(`${practice}   |   Variety: ${p.distinct}/${p.requiredDistinct}   |   Recent score: ${recentLabel}   |   ${status}`)
+            .setColor(mastered ? '#a5ecc0' : '#a9c4d8');
     }
 }

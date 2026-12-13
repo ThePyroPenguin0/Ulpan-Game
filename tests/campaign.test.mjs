@@ -1,0 +1,112 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Campaign, LEVELS } from '../src/systems/Campaign.js';
+import { createMatchingSession } from '../src/systems/MatchingSession.js';
+import { SaveStore, contentSignature } from '../src/systems/SaveStore.js';
+import { MatchingRun } from '../src/systems/MatchingRun.js';
+const data = JSON.parse(readFileSync(new URL('../data/vocabulary.json', import.meta.url), 'utf8'));
+const memory = () => { const map = new Map(); return { getItem: k => map.get(k) ?? null, setItem: (k,v) => map.set(k,v), removeItem: k => map.delete(k), map }; };
+function setup(storage = memory()) {
+    const campaign = new Campaign();
+    const session = createMatchingSession(data, storage);
+    campaign.register(1, session);
+    return { campaign, session, storage };
+}
+function complete(run) {
+    if (!run.board) assert.ok(run.nextBoard());
+    for (let i = 0; !run.finished && i < 300; i++) {
+        if (run.board.completed) assert.ok(run.nextBoard());
+        for (const id of [...run.board.remaining]) run.attempt(id,id);
+    }
+    assert.ok(run.finished);
+}
+const status = (campaign, id) => campaign.snapshot().levels.find(l => l.id === id);
+
+test('fresh campaign has ten levels with only level 1 playable', () => {
+    const {campaign, storage} = setup();
+    const state = campaign.snapshot();
+    assert.equal(state.total,10); assert.equal(state.implementedCount,1);
+    assert.equal(state.completedCount,0); assert.equal(status(campaign,1).status,'available');
+    assert.deepEqual(state.levels.filter(l => l.canEnter).map(l => l.id),[1]);
+    assert.ok(state.levels.slice(1).every(l => l.status === 'locked'));
+    assert.equal(storage.map.size,0);
+});
+test('opening an untouched level does not count as attempted or complete', () => {
+    const {campaign,session} = setup();
+    session.start().nextBoard(); session.save();
+    assert.equal(status(campaign,1).status,'available');
+    assert.equal(status(campaign,1).coverage.done,0);
+});
+test('attempts make a level in progress without unlocking successors', () => {
+    const {campaign,session} = setup(); const run = session.start(); run.nextBoard();
+    const [a,b] = run.board.remaining; run.attempt(a,b); session.save();
+    assert.equal(status(campaign,1).status,'in-progress');
+    assert.equal(status(campaign,1).coverage.done,0);
+    assert.equal(status(campaign,2).unlocked,false);
+});
+test('completion unlocks exactly the next level, which remains unimplemented', () => {
+    const {campaign,session} = setup(); complete(session.start()); session.save();
+    assert.equal(campaign.snapshot().completedCount,1);
+    assert.equal(status(campaign,1).stars,3);
+    assert.equal(status(campaign,2).unlocked,true);
+    assert.equal(status(campaign,2).canEnter,false);
+    assert.equal(status(campaign,3).unlocked,false);
+});
+test('returning to a partial board preserves the same in-memory run', () => {
+    const {campaign,session} = setup(); const run = session.start(); run.nextBoard();
+    const [a] = run.board.remaining; run.attempt(a,a); session.save();
+    const state = run.exportState(); campaign.snapshot();
+    assert.equal(session.start(),run); assert.deepEqual(session.start().exportState(),state);
+});
+test('reload retains partially completed board and status from the phase 4 save format', () => {
+    const storage = memory(); const oldStore = new SaveStore('level1',contentSignature(data.items),storage);
+    const oldRun = new MatchingRun(data.items); oldRun.nextBoard(); const [a] = oldRun.board.remaining; oldRun.attempt(a,a);
+    oldStore.save(oldRun.exportState()); const {campaign,session} = setup(storage);
+    assert.equal(session.store.key,oldStore.key); assert.deepEqual(session.start().exportState(),oldRun.exportState());
+    assert.equal(status(campaign,1).status,'in-progress'); assert.equal(storage.map.size,1);
+});
+test('previous completion and stars survive a fresh campaign and a replay', () => {
+    const {session,storage} = setup(); complete(session.start()); session.save();
+    const restored = setup(storage); assert.equal(status(restored.campaign,2).unlocked,true);
+    restored.session.replace(restored.session.run.replay()); restored.session.start().nextBoard(); restored.session.save();
+    const again = setup(storage);
+    assert.equal(status(again.campaign,1).completed,true); assert.equal(status(again.campaign,1).stars,3);
+    assert.equal(status(again.campaign,1).coverage.done,0); assert.equal(status(again.campaign,2).unlocked,true);
+});
+test('mastery is displayed separately and can regress without relocking next level', () => {
+    const {campaign,session} = setup();
+    for (let i=0;i<20 && !session.start().assessment.mastered;i++) {
+        if (session.run.finished) session.replace(session.run.replay());
+        complete(session.run);
+    }
+    assert.equal(status(campaign,1).status,'mastered');
+    if(session.run.finished) session.replace(session.run.replay());
+    session.run.nextBoard(); const [a,b] = session.run.board.remaining;
+    for (let i=0;i<30;i++) session.run.attempt(a,b);
+    assert.equal(status(campaign,1).status,'completed'); assert.equal(status(campaign,2).unlocked,true);
+});
+test('storage failure preserves progress within the active page, and warns', () => {
+    const bad = { getItem(){throw Error('denied');}, setItem(){throw Error('denied');} };
+    const {campaign,session} = setup(bad); complete(session.start()); assert.equal(session.save(),false);
+    assert.equal(campaign.snapshot().warnings,true); assert.equal(status(campaign,2).unlocked,true);
+    assert.ok(session.start().finished);
+});
+test('corrupt save is not overwritten and does not unlock levels', () => {
+    const storage=memory(); const {session} = setup(storage); storage.setItem(session.store.key,'not json');
+    const restored=setup(storage); assert.ok(restored.campaign.snapshot().warnings);
+    restored.session.start().nextBoard(); assert.equal(restored.session.save(),false);
+    assert.equal(storage.getItem(session.store.key),'not json'); assert.equal(status(restored.campaign,2).unlocked,false);
+});
+test('future implemented levels can register and launch only in sequential order', () => {
+    const levels = LEVELS.map(l => ({...l,scene:`Scene${l.id}`})); const c=new Campaign(levels);
+    const results = new Map();
+    for(const l of levels){ results.set(l.id,{started:false,completed:false,mastered:false,stars:0}); c.register(l.id,{summary:()=>results.get(l.id)}); }
+    assert.equal(c.canEnter(1),true); assert.equal(c.canEnter(2),false);
+    for(let i=1;i<=10;i++){ assert.equal(c.canEnter(i),true); results.get(i).completed=true; results.get(i).mastered=true; }
+    assert.equal(c.snapshot().completedCount,10); assert.equal(c.snapshot().masteredCount,10);
+});
+test('invalid and duplicate registration rejected', () => {
+    const {campaign,session}=setup(); assert.throws(()=>campaign.register(1,session)); assert.throws(()=>campaign.register(2,session));
+    assert.throws(()=>campaign.register(99,session));
+});
