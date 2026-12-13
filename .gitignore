@@ -1,0 +1,19 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor configuration
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
+
+# Dependencies and build output, should we ever use them
+node_modules/
+dist/
+
+# Environment files
+.env
+.env.*
