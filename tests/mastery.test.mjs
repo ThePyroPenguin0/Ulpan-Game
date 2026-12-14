@@ -92,7 +92,8 @@ test('real matching gameplay flags first error, corrective retry and final pair'
     assert.equal(run.score.correct,6); assert.equal(run.score.attempts,7);
 });
 test('perfect player can reach mastery through ordinary replays and keeps historical coverage', () => {
-    let run=new MatchingRun(items,{random:rng()});playPerfect(run);
+    // A small pool needs replays to fill the 30-answer assessment window.
+    let run=new MatchingRun(items.slice(0,12),{random:rng()});playPerfect(run);
     assert.ok(run.assessment.completed); assert.equal(run.assessment.mastered,false);
     for(let i=0;i<8 && !run.assessment.mastered;i++){run=run.replay();playPerfect(run);}
     assert.ok(run.assessment.mastered);

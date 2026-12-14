@@ -3,8 +3,8 @@
 export const LEVELS = Object.freeze([
     { id: 1, title: 'Vocabulary recognition', short: 'Recognition', tier: 'Vocabulary', scene: 'MatchingScene' },
     { id: 2, title: 'Vocabulary reconstruction', short: 'Reconstruction', tier: 'Vocabulary', scene: 'AssemblyScene' },
-    { id: 3, title: 'Vocabulary production', short: 'Production', tier: 'Vocabulary', scene: null },
-    { id: 4, title: 'Contextual vocabulary', short: 'Context', tier: 'Vocabulary', scene: null },
+    { id: 3, title: 'Vocabulary production', short: 'Production', tier: 'Vocabulary', scene: 'ProductionScene' },
+    { id: 4, title: 'Contextual vocabulary', short: 'Context', tier: 'Vocabulary', scene: 'ContextualScene' },
     { id: 5, title: 'Pi’el', short: 'Pi’el', tier: 'Binyanim', scene: null },
     { id: 6, title: 'Pu’al', short: 'Pu’al', tier: 'Binyanim', scene: null },
     { id: 7, title: 'Hitpa’el', short: 'Hitpa’el', tier: 'Binyanim', scene: null },
@@ -24,7 +24,8 @@ export class LevelSession {
         this.summarize = summarize;
         const loaded = store.load(restore);
         this.run = loaded.value;
-        this.notice = loaded.warning || (this.run ? 'Saved progress restored.' : '');
+        // Store the outcome so a resumed scene can display it in the current language.
+        this.noticeKey = loaded.warning ? 'loadFailed' : this.run ? 'restored' : 'resumed';
         this.warning = Boolean(loaded.warning);
     }
     start() { return this.run ?? (this.run = this.create()); }
@@ -34,16 +35,15 @@ export class LevelSession {
         if (!this.run) return false;
         const ok = this.store.save(this.run.exportState());
         this.warning = !ok;
-        this.notice = ok ? 'Progress saved locally.' : this.store.blocked
-            ? 'Save unreadable or unavailable — not overwriting it.'
-            : 'Unable to save progress. Check browser storage.';
+        this.noticeKey = ok ? 'saved' : this.store.blocked ? 'blocked' : 'saveFailed';
         return ok;
     }
 }
 
 export class Campaign {
-    constructor(levels = LEVELS) {
+    constructor(levels = LEVELS, { debugUnlock = false } = {}) {
         this.levels = levels;
+        this.debugUnlock = Boolean(debugUnlock);
         this.sessions = new Map();
     }
     register(id, session) {
@@ -58,12 +58,13 @@ export class Campaign {
             const session = this.sessions.get(level.id);
             const ready = Boolean(level.scene && session);
             const data = ready ? session.summary() : EMPTY;
-            const unlocked = previousComplete;
+            const progressionUnlocked = previousComplete;
+            const unlocked = progressionUnlocked || this.debugUnlock;
             const completed = ready && Boolean(data.completed);
             const mastered = completed && Boolean(data.mastered);
-            const status = !unlocked ? 'locked' : mastered ? 'mastered' : completed ? 'completed' : data.started ? 'in-progress' : 'available';
-            previousComplete = unlocked && completed;
-            return { ...level, ...data, ready, unlocked, completed, mastered, status, canEnter: ready && unlocked };
+            const status = !progressionUnlocked ? (this.debugUnlock && ready ? 'available' : 'locked') : mastered ? 'mastered' : completed ? 'completed' : data.started ? 'in-progress' : 'available';
+            previousComplete = progressionUnlocked && completed;
+            return { ...level, ...data, ready, unlocked, progressionUnlocked, completed, mastered, status, canEnter: ready && unlocked };
         });
         return {
             levels,

@@ -18,6 +18,12 @@ export function textResolution(zoom) {
     return Number.isFinite(zoom) ? Math.max(1, Math.min(4, Math.ceil(zoom))) : 1;
 }
 
+// Measure the unscaled text again when switching to a shorter translation.
+export function fitText(label, text, maxWidth = 920) {
+    label.setText(text);
+    return label.setScale(label.width > maxWidth ? maxWidth / label.width : 1);
+}
+
 // Install once per scene create(). Resizing only affects the camera, not gameplay state.
 export function bindViewport(scene) {
     const resize = (gameSize) => {

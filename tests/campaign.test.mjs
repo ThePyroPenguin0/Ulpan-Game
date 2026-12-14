@@ -107,6 +107,6 @@ test('future implemented levels can register and launch only in sequential order
     assert.equal(c.snapshot().completedCount,10); assert.equal(c.snapshot().masteredCount,10);
 });
 test('invalid and duplicate registration rejected', () => {
-    const {campaign,session}=setup(); assert.throws(()=>campaign.register(1,session)); assert.throws(()=>campaign.register(3,session));
+    const {campaign,session}=setup(); assert.throws(()=>campaign.register(1,session)); campaign.register(3,session); assert.throws(()=>campaign.register(3,session));
     assert.throws(()=>campaign.register(99,session));
 });

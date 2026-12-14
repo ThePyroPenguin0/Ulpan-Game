@@ -1,18 +1,4607 @@
 {
   "schemaVersion": 1,
-  "status": "prototype",
+  "status": "authoritative_exam_list_with_translation_review_notes",
+  "source": "מילים שיש לדעת לקראת מבחן הסיום.docx",
+  "languages": [
+    "en",
+    "de",
+    "ru",
+    "es",
+    "tr"
+  ],
   "items": [
-    {"id":"noun_perseverance","hebrew":"התמדה","meanings":["Perseverance"],"partOfSpeech":"noun","gender":"feminine"},
-    {"id":"noun_ability","hebrew":"יכולת","meanings":["Ability"],"partOfSpeech":"noun","gender":"feminine","plural":"יכולות"},
-    {"id":"noun_opportunity","hebrew":"הזדמנות","meanings":["Opportunity"],"partOfSpeech":"noun","gender":"feminine","plural":"הזדמנויות"},
-    {"id":"noun_achievement","hebrew":"הישג","meanings":["Achievement"],"partOfSpeech":"noun","gender":"masculine","plural":"הישגים"},
-    {"id":"noun_salary","hebrew":"משכורת","meanings":["Salary"],"partOfSpeech":"noun","gender":"feminine","plural":"משכורות"},
-    {"id":"noun_profession","hebrew":"מקצוע","meanings":["Profession"],"partOfSpeech":"noun","gender":"masculine","plural":"מקצועות"},
-    {"id":"noun_challenge","hebrew":"אתגר","meanings":["Challenge"],"partOfSpeech":"noun","gender":"masculine","plural":"אתגרים"},
-    {"id":"noun_difficulty","hebrew":"קושי","meanings":["Difficulty"],"partOfSpeech":"noun","gender":"masculine","plural":"קשיים"},
-    {"id":"adj_creative","hebrew":"יצירתי","meanings":["Creative"],"partOfSpeech":"adjective"},
-    {"id":"adj_independent","hebrew":"עצמאי","meanings":["Independent"],"partOfSpeech":"adjective"},
-    {"id":"adj_shy","hebrew":"ביישן","meanings":["Shy"],"partOfSpeech":"adjective"},
-    {"id":"adj_responsible","hebrew":"אחראי","meanings":["Responsible"],"partOfSpeech":"adjective"}
+    {
+      "id": "noun_4490d6fcf6b0",
+      "hebrew": "התעמלות מכשירים",
+      "meanings": [
+        "Artistic gymnastics"
+      ],
+      "translations": {
+        "en": [
+          "Artistic gymnastics"
+        ],
+        "de": [
+          "Gerätturnen"
+        ],
+        "ru": [
+          "Спортивная гимнастика"
+        ],
+        "es": [
+          "Gimnasia artística"
+        ],
+        "tr": [
+          "Aletli jimnastik"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "התעמלות מכשירים",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine"
+    },
+    {
+      "id": "noun_e3701c77461a",
+      "hebrew": "מדליה",
+      "meanings": [
+        "Medal"
+      ],
+      "translations": {
+        "en": [
+          "Medal"
+        ],
+        "de": [
+          "Medaille"
+        ],
+        "ru": [
+          "Медаль"
+        ],
+        "es": [
+          "Medalla"
+        ],
+        "tr": [
+          "Madalya"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "מדליה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "מדליות"
+    },
+    {
+      "id": "noun_7228f6e23c8f",
+      "hebrew": "גיל",
+      "meanings": [
+        "Age"
+      ],
+      "translations": {
+        "en": [
+          "Age"
+        ],
+        "de": [
+          "Alter"
+        ],
+        "ru": [
+          "Возраст"
+        ],
+        "es": [
+          "Edad"
+        ],
+        "tr": [
+          "Yaş"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "גיל",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "גילים"
+    },
+    {
+      "id": "noun_9d66d6c709f3",
+      "hebrew": "מטרה",
+      "meanings": [
+        "Goal",
+        "Aim"
+      ],
+      "translations": {
+        "en": [
+          "Goal",
+          "Aim"
+        ],
+        "de": [
+          "Ziel"
+        ],
+        "ru": [
+          "Цель"
+        ],
+        "es": [
+          "Meta",
+          "Objetivo"
+        ],
+        "tr": [
+          "Hedef",
+          "Amaç"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "מטרה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "מטרות"
+    },
+    {
+      "id": "noun_5da32e7313a3",
+      "hebrew": "עולם",
+      "meanings": [
+        "World"
+      ],
+      "translations": {
+        "en": [
+          "World"
+        ],
+        "de": [
+          "Welt"
+        ],
+        "ru": [
+          "Мир"
+        ],
+        "es": [
+          "Mundo"
+        ],
+        "tr": [
+          "Dünya"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "עולם",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "עולמות"
+    },
+    {
+      "id": "noun_941be768925a",
+      "hebrew": "אולם ספורט",
+      "meanings": [
+        "Sports hall"
+      ],
+      "translations": {
+        "en": [
+          "Sports hall"
+        ],
+        "de": [
+          "Sporthalle"
+        ],
+        "ru": [
+          "Спортивный зал"
+        ],
+        "es": [
+          "Pabellón deportivo"
+        ],
+        "tr": [
+          "Spor salonu"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "אולם ספורט",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "אולמות ספורט"
+    },
+    {
+      "id": "noun_c2bcc7b5348c",
+      "hebrew": "דרך",
+      "meanings": [
+        "Way",
+        "Path",
+        "Method"
+      ],
+      "translations": {
+        "en": [
+          "Way",
+          "Path",
+          "Method"
+        ],
+        "de": [
+          "Weg",
+          "Methode"
+        ],
+        "ru": [
+          "Путь",
+          "Способ"
+        ],
+        "es": [
+          "Camino",
+          "Manera"
+        ],
+        "tr": [
+          "Yol",
+          "Yöntem"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "דרך",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "דרכים"
+    },
+    {
+      "id": "noun_eb1434ac16bd",
+      "hebrew": "תחרות",
+      "meanings": [
+        "Competition"
+      ],
+      "translations": {
+        "en": [
+          "Competition"
+        ],
+        "de": [
+          "Wettbewerb"
+        ],
+        "ru": [
+          "Соревнование"
+        ],
+        "es": [
+          "Competición",
+          "Concurso"
+        ],
+        "tr": [
+          "Yarışma"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "תחרות",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "תחרויות"
+    },
+    {
+      "id": "noun_ac9ad0c131f3",
+      "hebrew": "אתגר",
+      "meanings": [
+        "Challenge"
+      ],
+      "translations": {
+        "en": [
+          "Challenge"
+        ],
+        "de": [
+          "Herausforderung"
+        ],
+        "ru": [
+          "Вызов",
+          "Испытание"
+        ],
+        "es": [
+          "Desafío",
+          "Reto"
+        ],
+        "tr": [
+          "Zorluk",
+          "Meydan okuma"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "אתגר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "reviewNote": "Repeated in source as part of אתגר תאונה; counted once.",
+      "gender": "masculine",
+      "plural": "אתגרים"
+    },
+    {
+      "id": "noun_69499f447b50",
+      "hebrew": "קשיים",
+      "meanings": [
+        "Difficulties (plural)"
+      ],
+      "translations": {
+        "en": [
+          "Difficulties (plural)"
+        ],
+        "de": [
+          "Schwierigkeiten (Plural)"
+        ],
+        "ru": [
+          "Трудности (мн. ч.)"
+        ],
+        "es": [
+          "Dificultades (plural)"
+        ],
+        "tr": [
+          "Güçlükler (çoğul)"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "קשיים",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "reviewNote": "Source explicitly includes singular and plural separately.",
+      "gender": "masculine",
+      "plural": "קשיים",
+      "lemma": "קושי",
+      "number": "plural"
+    },
+    {
+      "id": "noun_f5ccfc278465",
+      "hebrew": "קושי",
+      "meanings": [
+        "Difficulty (noun)"
+      ],
+      "translations": {
+        "en": [
+          "Difficulty (noun)"
+        ],
+        "de": [
+          "Schwierigkeit (Substantiv)"
+        ],
+        "ru": [
+          "Трудность (сущ.)"
+        ],
+        "es": [
+          "Dificultad (sustantivo)"
+        ],
+        "tr": [
+          "Güçlük (isim)"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "קושי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "קשיים"
+    },
+    {
+      "id": "noun_7dc077d7ba7f",
+      "hebrew": "חלום",
+      "meanings": [
+        "Dream"
+      ],
+      "translations": {
+        "en": [
+          "Dream"
+        ],
+        "de": [
+          "Traum"
+        ],
+        "ru": [
+          "Мечта",
+          "Сон"
+        ],
+        "es": [
+          "Sueño"
+        ],
+        "tr": [
+          "Rüya",
+          "Hayal"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "חלום",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "חלומות"
+    },
+    {
+      "id": "noun_6743b6f64152",
+      "hebrew": "פצע",
+      "meanings": [
+        "Wound"
+      ],
+      "translations": {
+        "en": [
+          "Wound"
+        ],
+        "de": [
+          "Wunde"
+        ],
+        "ru": [
+          "Рана"
+        ],
+        "es": [
+          "Herida"
+        ],
+        "tr": [
+          "Yara"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "פצע",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "פצעים"
+    },
+    {
+      "id": "noun_bdcac6a39e7f",
+      "hebrew": "טופס",
+      "meanings": [
+        "Form (document)"
+      ],
+      "translations": {
+        "en": [
+          "Form (document)"
+        ],
+        "de": [
+          "Formular"
+        ],
+        "ru": [
+          "Бланк"
+        ],
+        "es": [
+          "Formulario"
+        ],
+        "tr": [
+          "Form (belge)"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "טופס",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "טפסים"
+    },
+    {
+      "id": "noun_fdb14c9753d3",
+      "hebrew": "רצון",
+      "meanings": [
+        "Desire",
+        "Will"
+      ],
+      "translations": {
+        "en": [
+          "Desire",
+          "Will"
+        ],
+        "de": [
+          "Wunsch",
+          "Wille"
+        ],
+        "ru": [
+          "Желание",
+          "Воля"
+        ],
+        "es": [
+          "Deseo",
+          "Voluntad"
+        ],
+        "tr": [
+          "İstek",
+          "İrade"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "רצון",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "רצונות"
+    },
+    {
+      "id": "noun_13a0f43c26c0",
+      "hebrew": "צוות",
+      "meanings": [
+        "Team",
+        "Crew"
+      ],
+      "translations": {
+        "en": [
+          "Team",
+          "Crew"
+        ],
+        "de": [
+          "Team",
+          "Mannschaft"
+        ],
+        "ru": [
+          "Команда",
+          "Коллектив"
+        ],
+        "es": [
+          "Equipo"
+        ],
+        "tr": [
+          "Ekip",
+          "Takım"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "צוות",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "צוותים"
+    },
+    {
+      "id": "noun_638097750d28",
+      "hebrew": "שיא",
+      "meanings": [
+        "Record (achievement)",
+        "Peak"
+      ],
+      "translations": {
+        "en": [
+          "Record (achievement)",
+          "Peak"
+        ],
+        "de": [
+          "Rekord",
+          "Höhepunkt"
+        ],
+        "ru": [
+          "Рекорд",
+          "Пик"
+        ],
+        "es": [
+          "Récord",
+          "Cima"
+        ],
+        "tr": [
+          "Rekor",
+          "Zirve"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "שיא",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "שיאים"
+    },
+    {
+      "id": "noun_e89a9e0791a2",
+      "hebrew": "אולימפיאדה",
+      "meanings": [
+        "Olympic Games"
+      ],
+      "translations": {
+        "en": [
+          "Olympic Games"
+        ],
+        "de": [
+          "Olympische Spiele"
+        ],
+        "ru": [
+          "Олимпийские игры"
+        ],
+        "es": [
+          "Juegos Olímpicos"
+        ],
+        "tr": [
+          "Olimpiyat Oyunları"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "אולימפיאדה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "אולימפיאדות"
+    },
+    {
+      "id": "noun_a5b941a281bb",
+      "hebrew": "תוכנית",
+      "meanings": [
+        "Plan",
+        "Program"
+      ],
+      "translations": {
+        "en": [
+          "Plan",
+          "Program"
+        ],
+        "de": [
+          "Plan",
+          "Programm"
+        ],
+        "ru": [
+          "План",
+          "Программа"
+        ],
+        "es": [
+          "Plan",
+          "Programa"
+        ],
+        "tr": [
+          "Plan",
+          "Program"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "תוכנית",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "תוכניות"
+    },
+    {
+      "id": "noun_cbc87aff6ab3",
+      "hebrew": "אישיות",
+      "meanings": [
+        "Personality"
+      ],
+      "translations": {
+        "en": [
+          "Personality"
+        ],
+        "de": [
+          "Persönlichkeit"
+        ],
+        "ru": [
+          "Личность"
+        ],
+        "es": [
+          "Personalidad"
+        ],
+        "tr": [
+          "Kişilik"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "אישיות",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "אישיויות"
+    },
+    {
+      "id": "noun_31406e5e4dff",
+      "hebrew": "משמעות",
+      "meanings": [
+        "Meaning",
+        "Significance"
+      ],
+      "translations": {
+        "en": [
+          "Meaning",
+          "Significance"
+        ],
+        "de": [
+          "Bedeutung"
+        ],
+        "ru": [
+          "Значение",
+          "Смысл"
+        ],
+        "es": [
+          "Significado",
+          "Sentido"
+        ],
+        "tr": [
+          "Anlam"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "משמעות",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "משמעויות"
+    },
+    {
+      "id": "noun_728abf77228e",
+      "hebrew": "תכונה",
+      "meanings": [
+        "Trait",
+        "Characteristic"
+      ],
+      "translations": {
+        "en": [
+          "Trait",
+          "Characteristic"
+        ],
+        "de": [
+          "Eigenschaft"
+        ],
+        "ru": [
+          "Черта",
+          "Свойство"
+        ],
+        "es": [
+          "Rasgo",
+          "Característica"
+        ],
+        "tr": [
+          "Özellik"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "תכונה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "תכונות"
+    },
+    {
+      "id": "noun_5069ced28285",
+      "hebrew": "חפצים",
+      "meanings": [
+        "Objects",
+        "Belongings"
+      ],
+      "translations": {
+        "en": [
+          "Objects",
+          "Belongings"
+        ],
+        "de": [
+          "Gegenstände",
+          "Sachen"
+        ],
+        "ru": [
+          "Предметы",
+          "Вещи"
+        ],
+        "es": [
+          "Objetos",
+          "Pertenencias"
+        ],
+        "tr": [
+          "Eşyalar",
+          "Nesneler"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "חפצים",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "reviewNote": "Plural retained as written.",
+      "gender": "masculine",
+      "plural": "חפצים",
+      "lemma": "חפץ",
+      "number": "plural"
+    },
+    {
+      "id": "noun_25ed15d0ac73",
+      "hebrew": "אסון",
+      "meanings": [
+        "Disaster"
+      ],
+      "translations": {
+        "en": [
+          "Disaster"
+        ],
+        "de": [
+          "Katastrophe"
+        ],
+        "ru": [
+          "Бедствие",
+          "Катастрофа"
+        ],
+        "es": [
+          "Desastre",
+          "Catástrofe"
+        ],
+        "tr": [
+          "Felaket"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "אסון",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "אסונות"
+    },
+    {
+      "id": "noun_5f75115337b5",
+      "hebrew": "תאונה",
+      "meanings": [
+        "Accident"
+      ],
+      "translations": {
+        "en": [
+          "Accident"
+        ],
+        "de": [
+          "Unfall"
+        ],
+        "ru": [
+          "Несчастный случай",
+          "Авария"
+        ],
+        "es": [
+          "Accidente"
+        ],
+        "tr": [
+          "Kaza"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "אתגר תאונה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "reviewNote": "Source prints אתגר תאונה without a comma; interpreted as a repeated אתגר and separate תאונה.",
+      "gender": "feminine",
+      "plural": "תאונות"
+    },
+    {
+      "id": "noun_2e689aa87b61",
+      "hebrew": "חוש",
+      "meanings": [
+        "Sense (faculty)"
+      ],
+      "translations": {
+        "en": [
+          "Sense (faculty)"
+        ],
+        "de": [
+          "Sinn (Wahrnehmungsvermögen)"
+        ],
+        "ru": [
+          "Чувство (способность восприятия)"
+        ],
+        "es": [
+          "Sentido (facultad)"
+        ],
+        "tr": [
+          "Duyu"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "חוש",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "חושים"
+    },
+    {
+      "id": "noun_d20e8f76fe25",
+      "hebrew": "הזדמנות",
+      "meanings": [
+        "Opportunity",
+        "Chance"
+      ],
+      "translations": {
+        "en": [
+          "Opportunity",
+          "Chance"
+        ],
+        "de": [
+          "Gelegenheit",
+          "Chance"
+        ],
+        "ru": [
+          "Возможность",
+          "Шанс"
+        ],
+        "es": [
+          "Oportunidad",
+          "Ocasión"
+        ],
+        "tr": [
+          "Fırsat"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "הזדמנות",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "הזדמנויות"
+    },
+    {
+      "id": "noun_a92a86996c7f",
+      "hebrew": "ילדות",
+      "meanings": [
+        "Childhood",
+        "Girls (alternative reading)"
+      ],
+      "translations": {
+        "en": [
+          "Childhood",
+          "Girls (alternative reading)"
+        ],
+        "de": [
+          "Kindheit",
+          "Mädchen (andere Lesart)"
+        ],
+        "ru": [
+          "Детство",
+          "Девочки (другое чтение)"
+        ],
+        "es": [
+          "Infancia",
+          "Niñas (otra lectura)"
+        ],
+        "tr": [
+          "Çocukluk",
+          "Kız çocukları (diğer okunuş)"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "ילדות",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "reviewNote": "Unpointed form can also mean girls. Both readings are recorded as glosses; childhood is the primary prompt, and there is only one spelling target.",
+      "gender": "feminine"
+    },
+    {
+      "id": "noun_9542aed97e04",
+      "hebrew": "סדרת טלוויזיה",
+      "meanings": [
+        "TV series"
+      ],
+      "translations": {
+        "en": [
+          "TV series"
+        ],
+        "de": [
+          "Fernsehserie"
+        ],
+        "ru": [
+          "Телесериал"
+        ],
+        "es": [
+          "Serie de televisión"
+        ],
+        "tr": [
+          "Televizyon dizisi"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "סדרת טלוויזיה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "סדרות טלוויזיה"
+    },
+    {
+      "id": "noun_9eafe1d79319",
+      "hebrew": "רץ",
+      "meanings": [
+        "Runner (noun)"
+      ],
+      "translations": {
+        "en": [
+          "Runner (noun)"
+        ],
+        "de": [
+          "Läufer (Substantiv)"
+        ],
+        "ru": [
+          "Бегун (сущ.)"
+        ],
+        "es": [
+          "Corredor (sustantivo)"
+        ],
+        "tr": [
+          "Koşucu (isim)"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "רץ",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "reviewNote": "Runner noun; also appears in the verbs row.",
+      "gender": "masculine",
+      "plural": "רצים"
+    },
+    {
+      "id": "noun_020d06b74da4",
+      "hebrew": "זהב",
+      "meanings": [
+        "Gold"
+      ],
+      "translations": {
+        "en": [
+          "Gold"
+        ],
+        "de": [
+          "Gold"
+        ],
+        "ru": [
+          "Золото"
+        ],
+        "es": [
+          "Oro"
+        ],
+        "tr": [
+          "Altın"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "זהב",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine"
+    },
+    {
+      "id": "noun_4bb6fb5fd522",
+      "hebrew": "הישג",
+      "meanings": [
+        "Achievement"
+      ],
+      "translations": {
+        "en": [
+          "Achievement"
+        ],
+        "de": [
+          "Leistung",
+          "Errungenschaft"
+        ],
+        "ru": [
+          "Достижение"
+        ],
+        "es": [
+          "Logro"
+        ],
+        "tr": [
+          "Başarı"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "הישג",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "הישגים"
+    },
+    {
+      "id": "noun_344614aa34a6",
+      "hebrew": "סיסמה",
+      "meanings": [
+        "Slogan",
+        "Password"
+      ],
+      "translations": {
+        "en": [
+          "Slogan",
+          "Password"
+        ],
+        "de": [
+          "Slogan",
+          "Passwort"
+        ],
+        "ru": [
+          "Лозунг",
+          "Пароль"
+        ],
+        "es": [
+          "Lema",
+          "Contraseña"
+        ],
+        "tr": [
+          "Slogan",
+          "Şifre"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "סיסמה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "סיסמאות"
+    },
+    {
+      "id": "noun_4e18af02f0d0",
+      "hebrew": "כמות",
+      "meanings": [
+        "Quantity",
+        "Amount"
+      ],
+      "translations": {
+        "en": [
+          "Quantity",
+          "Amount"
+        ],
+        "de": [
+          "Menge"
+        ],
+        "ru": [
+          "Количество"
+        ],
+        "es": [
+          "Cantidad"
+        ],
+        "tr": [
+          "Miktar"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "כמות",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "כמויות"
+    },
+    {
+      "id": "noun_eb7ea7db4e5a",
+      "hebrew": "שחיין",
+      "meanings": [
+        "Swimmer"
+      ],
+      "translations": {
+        "en": [
+          "Swimmer"
+        ],
+        "de": [
+          "Schwimmer"
+        ],
+        "ru": [
+          "Пловец"
+        ],
+        "es": [
+          "Nadador"
+        ],
+        "tr": [
+          "Yüzücü"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "שחיין",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "שחיינים"
+    },
+    {
+      "id": "noun_d53910cfc94d",
+      "hebrew": "השכלה",
+      "meanings": [
+        "Education (attainment)"
+      ],
+      "translations": {
+        "en": [
+          "Education (attainment)"
+        ],
+        "de": [
+          "Bildung"
+        ],
+        "ru": [
+          "Образование"
+        ],
+        "es": [
+          "Formación académica"
+        ],
+        "tr": [
+          "Eğitim (öğrenim)"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "השכלה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine"
+    },
+    {
+      "id": "noun_f5cabc49f592",
+      "hebrew": "שכל",
+      "meanings": [
+        "Intellect",
+        "Common sense"
+      ],
+      "translations": {
+        "en": [
+          "Intellect",
+          "Common sense"
+        ],
+        "de": [
+          "Verstand"
+        ],
+        "ru": [
+          "Ум",
+          "Рассудок"
+        ],
+        "es": [
+          "Intelecto",
+          "Juicio"
+        ],
+        "tr": [
+          "Akıl",
+          "Zekâ"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "שכל",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine"
+    },
+    {
+      "id": "noun_13bd70293d40",
+      "hebrew": "מחקר",
+      "meanings": [
+        "Research",
+        "Study"
+      ],
+      "translations": {
+        "en": [
+          "Research",
+          "Study"
+        ],
+        "de": [
+          "Forschung",
+          "Studie"
+        ],
+        "ru": [
+          "Исследование"
+        ],
+        "es": [
+          "Investigación",
+          "Estudio"
+        ],
+        "tr": [
+          "Araştırma"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "מחקר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "מחקרים"
+    },
+    {
+      "id": "noun_77439e4b63a2",
+      "hebrew": "פתרון",
+      "meanings": [
+        "Solution"
+      ],
+      "translations": {
+        "en": [
+          "Solution"
+        ],
+        "de": [
+          "Lösung"
+        ],
+        "ru": [
+          "Решение"
+        ],
+        "es": [
+          "Solución"
+        ],
+        "tr": [
+          "Çözüm"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "פתרון",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "פתרונות"
+    },
+    {
+      "id": "noun_a31a9ac00a68",
+      "hebrew": "סביבה",
+      "meanings": [
+        "Environment",
+        "Surroundings"
+      ],
+      "translations": {
+        "en": [
+          "Environment",
+          "Surroundings"
+        ],
+        "de": [
+          "Umgebung",
+          "Umwelt"
+        ],
+        "ru": [
+          "Окружение",
+          "Среда"
+        ],
+        "es": [
+          "Entorno",
+          "Medio ambiente"
+        ],
+        "tr": [
+          "Çevre"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "סביבה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "סביבות"
+    },
+    {
+      "id": "noun_cb59f3245118",
+      "hebrew": "תקציב",
+      "meanings": [
+        "Budget"
+      ],
+      "translations": {
+        "en": [
+          "Budget"
+        ],
+        "de": [
+          "Budget",
+          "Haushalt"
+        ],
+        "ru": [
+          "Бюджет"
+        ],
+        "es": [
+          "Presupuesto"
+        ],
+        "tr": [
+          "Bütçe"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "תקציב",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "תקציבים"
+    },
+    {
+      "id": "noun_bf2334eba1f3",
+      "hebrew": "קורות חיים",
+      "meanings": [
+        "Résumé",
+        "CV"
+      ],
+      "translations": {
+        "en": [
+          "Résumé",
+          "CV"
+        ],
+        "de": [
+          "Lebenslauf"
+        ],
+        "ru": [
+          "Резюме"
+        ],
+        "es": [
+          "Currículum vitae"
+        ],
+        "tr": [
+          "Özgeçmiş"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "קורות חיים",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "plural": "קורות חיים",
+      "number": "plural",
+      "gender": "feminine"
+    },
+    {
+      "id": "noun_701ca3c249c0",
+      "hebrew": "עיוור",
+      "meanings": [
+        "Blind person (male)"
+      ],
+      "translations": {
+        "en": [
+          "Blind person (male)"
+        ],
+        "de": [
+          "Blinder (Person)"
+        ],
+        "ru": [
+          "Незрячий (муж.)"
+        ],
+        "es": [
+          "Persona ciega (masc.)"
+        ],
+        "tr": [
+          "Görme engelli kişi"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "עיוור",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "עיוורים"
+    },
+    {
+      "id": "noun_2b04cf173979",
+      "hebrew": "חירש",
+      "meanings": [
+        "Deaf person (male)"
+      ],
+      "translations": {
+        "en": [
+          "Deaf person (male)"
+        ],
+        "de": [
+          "Gehörloser (Person)"
+        ],
+        "ru": [
+          "Глухой (муж.)"
+        ],
+        "es": [
+          "Persona sorda (masc.)"
+        ],
+        "tr": [
+          "Sağır kişi"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "חירש",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "masculine",
+      "plural": "חירשים"
+    },
+    {
+      "id": "noun_0f437ed7e4b0",
+      "hebrew": "תרופה",
+      "meanings": [
+        "Medicine",
+        "Remedy"
+      ],
+      "translations": {
+        "en": [
+          "Medicine",
+          "Remedy"
+        ],
+        "de": [
+          "Medikament",
+          "Heilmittel"
+        ],
+        "ru": [
+          "Лекарство"
+        ],
+        "es": [
+          "Medicamento",
+          "Remedio"
+        ],
+        "tr": [
+          "İlaç"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "noun",
+      "sourceForm": "תרופה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות עצם"
+      ],
+      "gender": "feminine",
+      "plural": "תרופות"
+    },
+    {
+      "id": "verbal_noun_5dcfd8aced2c",
+      "hebrew": "אימון",
+      "meanings": [
+        "Training",
+        "Practice"
+      ],
+      "translations": {
+        "en": [
+          "Training",
+          "Practice"
+        ],
+        "de": [
+          "Training",
+          "Übung"
+        ],
+        "ru": [
+          "Тренировка"
+        ],
+        "es": [
+          "Entrenamiento",
+          "Práctica"
+        ],
+        "tr": [
+          "Antrenman",
+          "Alıştırma"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "verbal_noun",
+      "sourceForm": "אימון",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פעולה"
+      ],
+      "gender": "masculine",
+      "plural": "אימונים",
+      "derivedFrom": [
+        "לאמן"
+      ],
+      "verbalNoun": true
+    },
+    {
+      "id": "verbal_noun_bcdd5fe4cf78",
+      "hebrew": "התמדה",
+      "meanings": [
+        "Perseverance",
+        "Persistence"
+      ],
+      "translations": {
+        "en": [
+          "Perseverance",
+          "Persistence"
+        ],
+        "de": [
+          "Ausdauer",
+          "Beharrlichkeit"
+        ],
+        "ru": [
+          "Упорство",
+          "Настойчивость"
+        ],
+        "es": [
+          "Perseverancia",
+          "Constancia"
+        ],
+        "tr": [
+          "Azim",
+          "Sebat"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "verbal_noun",
+      "sourceForm": "התמדה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פעולה"
+      ],
+      "gender": "feminine",
+      "derivedFrom": [
+        "להתמיד"
+      ],
+      "verbalNoun": true
+    },
+    {
+      "id": "verbal_noun_316a7da20ddf",
+      "hebrew": "סבלנות",
+      "meanings": [
+        "Patience"
+      ],
+      "translations": {
+        "en": [
+          "Patience"
+        ],
+        "de": [
+          "Geduld"
+        ],
+        "ru": [
+          "Терпение"
+        ],
+        "es": [
+          "Paciencia"
+        ],
+        "tr": [
+          "Sabır"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "verbal_noun",
+      "sourceForm": "סבלנות",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פעולה"
+      ],
+      "gender": "feminine",
+      "verbalNoun": true
+    },
+    {
+      "id": "verbal_noun_743c4a158912",
+      "hebrew": "עייפות",
+      "meanings": [
+        "Fatigue",
+        "Tiredness"
+      ],
+      "translations": {
+        "en": [
+          "Fatigue",
+          "Tiredness"
+        ],
+        "de": [
+          "Müdigkeit"
+        ],
+        "ru": [
+          "Усталость"
+        ],
+        "es": [
+          "Cansancio",
+          "Fatiga"
+        ],
+        "tr": [
+          "Yorgunluk"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "verbal_noun",
+      "sourceForm": "עייפות",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פעולה"
+      ],
+      "gender": "feminine",
+      "verbalNoun": true
+    },
+    {
+      "id": "verbal_noun_db5cfa2f10b8",
+      "hebrew": "געגוע",
+      "meanings": [
+        "Longing",
+        "Yearning"
+      ],
+      "translations": {
+        "en": [
+          "Longing",
+          "Yearning"
+        ],
+        "de": [
+          "Sehnsucht"
+        ],
+        "ru": [
+          "Тоска",
+          "Скучание"
+        ],
+        "es": [
+          "Añoranza",
+          "Nostalgia"
+        ],
+        "tr": [
+          "Özlem",
+          "Hasret"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "verbal_noun",
+      "sourceForm": "געגוע",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פעולה"
+      ],
+      "gender": "masculine",
+      "plural": "געגועים",
+      "derivedFrom": [
+        "להתגעגע"
+      ],
+      "verbalNoun": true
+    },
+    {
+      "id": "verbal_noun_b9d0a0b2ad02",
+      "hebrew": "סיום",
+      "meanings": [
+        "Completion",
+        "Ending"
+      ],
+      "translations": {
+        "en": [
+          "Completion",
+          "Ending"
+        ],
+        "de": [
+          "Abschluss",
+          "Beendigung"
+        ],
+        "ru": [
+          "Завершение",
+          "Окончание"
+        ],
+        "es": [
+          "Finalización",
+          "Conclusión"
+        ],
+        "tr": [
+          "Tamamlama",
+          "Bitiş"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "verbal_noun",
+      "sourceForm": "סיום",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פעולה"
+      ],
+      "gender": "masculine",
+      "plural": "סיומים",
+      "derivedFrom": [
+        "לסיים"
+      ],
+      "verbalNoun": true
+    },
+    {
+      "id": "verbal_noun_1805013f5b68",
+      "hebrew": "שמחה",
+      "meanings": [
+        "Joy",
+        "Happiness"
+      ],
+      "translations": {
+        "en": [
+          "Joy",
+          "Happiness"
+        ],
+        "de": [
+          "Freude"
+        ],
+        "ru": [
+          "Радость"
+        ],
+        "es": [
+          "Alegría"
+        ],
+        "tr": [
+          "Sevinç",
+          "Mutluluk"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "verbal_noun",
+      "sourceForm": "שמחה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פעולה"
+      ],
+      "gender": "feminine",
+      "plural": "שמחות",
+      "derivedFrom": [
+        "לשמוח"
+      ],
+      "verbalNoun": true
+    },
+    {
+      "id": "verbal_noun_c55c6500421e",
+      "hebrew": "חתימה",
+      "meanings": [
+        "Signature",
+        "Signing"
+      ],
+      "translations": {
+        "en": [
+          "Signature",
+          "Signing"
+        ],
+        "de": [
+          "Unterschrift",
+          "Unterzeichnung"
+        ],
+        "ru": [
+          "Подпись",
+          "Подписание"
+        ],
+        "es": [
+          "Firma"
+        ],
+        "tr": [
+          "İmza",
+          "İmzalama"
+        ]
+      },
+      "partOfSpeech": "noun",
+      "sourceCategory": "verbal_noun",
+      "sourceForm": "חתימה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פעולה"
+      ],
+      "gender": "feminine",
+      "plural": "חתימות",
+      "derivedFrom": [
+        "לחתום"
+      ],
+      "verbalNoun": true
+    },
+    {
+      "id": "infinitive_3cd48021c452",
+      "hebrew": "להצליח",
+      "meanings": [
+        "To succeed"
+      ],
+      "translations": {
+        "en": [
+          "To succeed"
+        ],
+        "de": [
+          "Erfolg haben"
+        ],
+        "ru": [
+          "Добиться успеха"
+        ],
+        "es": [
+          "Tener éxito"
+        ],
+        "tr": [
+          "Başarılı olmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להצליח",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hifil",
+      "verbForm": "infinitive",
+      "infinitive": "להצליח"
+    },
+    {
+      "id": "infinitive_ffc2b257bd76",
+      "hebrew": "להשתפר",
+      "meanings": [
+        "To improve (oneself)"
+      ],
+      "translations": {
+        "en": [
+          "To improve (oneself)"
+        ],
+        "de": [
+          "Sich verbessern"
+        ],
+        "ru": [
+          "Улучшаться"
+        ],
+        "es": [
+          "Mejorar (uno mismo)"
+        ],
+        "tr": [
+          "Gelişmek",
+          "İyileşmek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להשתפר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hitpael",
+      "verbForm": "infinitive",
+      "infinitive": "להשתפר"
+    },
+    {
+      "id": "infinitive_ebade42d5573",
+      "hebrew": "להתגבר",
+      "meanings": [
+        "To overcome"
+      ],
+      "translations": {
+        "en": [
+          "To overcome"
+        ],
+        "de": [
+          "Überwinden"
+        ],
+        "ru": [
+          "Преодолевать"
+        ],
+        "es": [
+          "Superar"
+        ],
+        "tr": [
+          "Üstesinden gelmek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להתגבר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hitpael",
+      "verbForm": "infinitive",
+      "infinitive": "להתגבר"
+    },
+    {
+      "id": "infinitive_e4a3961a9fbb",
+      "hebrew": "להסכים",
+      "meanings": [
+        "To agree"
+      ],
+      "translations": {
+        "en": [
+          "To agree"
+        ],
+        "de": [
+          "Zustimmen",
+          "Einverstanden sein"
+        ],
+        "ru": [
+          "Соглашаться"
+        ],
+        "es": [
+          "Estar de acuerdo"
+        ],
+        "tr": [
+          "Razı olmak",
+          "Kabul etmek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להסכים",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hifil",
+      "verbForm": "infinitive",
+      "infinitive": "להסכים"
+    },
+    {
+      "id": "infinitive_6dd792960128",
+      "hebrew": "לוותר",
+      "meanings": [
+        "To give up",
+        "To relinquish"
+      ],
+      "translations": {
+        "en": [
+          "To give up",
+          "To relinquish"
+        ],
+        "de": [
+          "Aufgeben",
+          "Verzichten"
+        ],
+        "ru": [
+          "Отказываться",
+          "Уступать"
+        ],
+        "es": [
+          "Renunciar",
+          "Ceder"
+        ],
+        "tr": [
+          "Vazgeçmek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לוותר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "piel",
+      "verbForm": "infinitive",
+      "infinitive": "לוותר"
+    },
+    {
+      "id": "infinitive_33d6f5cd86e5",
+      "hebrew": "להתמודד",
+      "meanings": [
+        "To cope",
+        "To face a challenge"
+      ],
+      "translations": {
+        "en": [
+          "To cope",
+          "To face a challenge"
+        ],
+        "de": [
+          "Zurechtkommen",
+          "Sich einer Herausforderung stellen"
+        ],
+        "ru": [
+          "Справляться",
+          "Противостоять"
+        ],
+        "es": [
+          "Afrontar",
+          "Lidiar con"
+        ],
+        "tr": [
+          "Başa çıkmak",
+          "Mücadele etmek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להתמודד",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hitpael",
+      "verbForm": "infinitive",
+      "infinitive": "להתמודד"
+    },
+    {
+      "id": "infinitive_e4ddc4110a47",
+      "hebrew": "להשקיע",
+      "meanings": [
+        "To invest (effort or money)"
+      ],
+      "translations": {
+        "en": [
+          "To invest (effort or money)"
+        ],
+        "de": [
+          "Investieren"
+        ],
+        "ru": [
+          "Вкладывать (силы или деньги)"
+        ],
+        "es": [
+          "Invertir (esfuerzo o dinero)"
+        ],
+        "tr": [
+          "Yatırım yapmak",
+          "Emek vermek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להשקיע",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hifil",
+      "verbForm": "infinitive",
+      "infinitive": "להשקיע"
+    },
+    {
+      "id": "infinitive_52380c82269a",
+      "hebrew": "להוכיח",
+      "meanings": [
+        "To prove"
+      ],
+      "translations": {
+        "en": [
+          "To prove"
+        ],
+        "de": [
+          "Beweisen"
+        ],
+        "ru": [
+          "Доказывать"
+        ],
+        "es": [
+          "Demostrar",
+          "Probar"
+        ],
+        "tr": [
+          "Kanıtlamak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להוכיח",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hifil",
+      "verbForm": "infinitive",
+      "infinitive": "להוכיח"
+    },
+    {
+      "id": "infinitive_5d7e57295473",
+      "hebrew": "לרוץ",
+      "meanings": [
+        "To run (infinitive)"
+      ],
+      "translations": {
+        "en": [
+          "To run (infinitive)"
+        ],
+        "de": [
+          "Laufen (Infinitiv)"
+        ],
+        "ru": [
+          "Бегать",
+          "Бежать"
+        ],
+        "es": [
+          "Correr (infinitivo)"
+        ],
+        "tr": [
+          "Koşmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לרוץ",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "paal",
+      "verbForm": "infinitive",
+      "infinitive": "לרוץ"
+    },
+    {
+      "id": "infinitive_1495f6055780",
+      "hebrew": "לשבור",
+      "meanings": [
+        "To break"
+      ],
+      "translations": {
+        "en": [
+          "To break"
+        ],
+        "de": [
+          "Zerbrechen",
+          "Brechen"
+        ],
+        "ru": [
+          "Ломать",
+          "Разбивать"
+        ],
+        "es": [
+          "Romper"
+        ],
+        "tr": [
+          "Kırmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לשבור",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "paal",
+      "verbForm": "infinitive",
+      "infinitive": "לשבור"
+    },
+    {
+      "id": "infinitive_fd7f74ac9888",
+      "hebrew": "להתעניין",
+      "meanings": [
+        "To be interested"
+      ],
+      "translations": {
+        "en": [
+          "To be interested"
+        ],
+        "de": [
+          "Sich interessieren"
+        ],
+        "ru": [
+          "Интересоваться"
+        ],
+        "es": [
+          "Interesarse"
+        ],
+        "tr": [
+          "İlgilenmek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להתעניין",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hitpael",
+      "verbForm": "infinitive",
+      "infinitive": "להתעניין"
+    },
+    {
+      "id": "infinitive_797de1896462",
+      "hebrew": "לראיין",
+      "meanings": [
+        "To interview"
+      ],
+      "translations": {
+        "en": [
+          "To interview"
+        ],
+        "de": [
+          "Interviewen"
+        ],
+        "ru": [
+          "Брать интервью"
+        ],
+        "es": [
+          "Entrevistar"
+        ],
+        "tr": [
+          "Röportaj yapmak",
+          "Mülakat yapmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לראיין",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "piel",
+      "verbForm": "infinitive",
+      "infinitive": "לראיין"
+    },
+    {
+      "id": "infinitive_8a904446b443",
+      "hebrew": "ליצור",
+      "meanings": [
+        "To create"
+      ],
+      "translations": {
+        "en": [
+          "To create"
+        ],
+        "de": [
+          "Erschaffen",
+          "Schaffen"
+        ],
+        "ru": [
+          "Создавать"
+        ],
+        "es": [
+          "Crear"
+        ],
+        "tr": [
+          "Yaratmak",
+          "Oluşturmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "ליצור",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "paal",
+      "verbForm": "infinitive",
+      "infinitive": "ליצור"
+    },
+    {
+      "id": "infinitive_1c645b1f2900",
+      "hebrew": "לבקר",
+      "meanings": [
+        "To visit",
+        "To criticize"
+      ],
+      "translations": {
+        "en": [
+          "To visit",
+          "To criticize"
+        ],
+        "de": [
+          "Besuchen",
+          "Kritisieren"
+        ],
+        "ru": [
+          "Посещать",
+          "Критиковать"
+        ],
+        "es": [
+          "Visitar",
+          "Criticar"
+        ],
+        "tr": [
+          "Ziyaret etmek",
+          "Eleştirmek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לבקר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "piel",
+      "verbForm": "infinitive",
+      "infinitive": "לבקר"
+    },
+    {
+      "id": "infinitive_a0d21e3897b5",
+      "hebrew": "לצלם",
+      "meanings": [
+        "To photograph",
+        "To film"
+      ],
+      "translations": {
+        "en": [
+          "To photograph",
+          "To film"
+        ],
+        "de": [
+          "Fotografieren",
+          "Filmen"
+        ],
+        "ru": [
+          "Фотографировать",
+          "Снимать"
+        ],
+        "es": [
+          "Fotografiar",
+          "Filmar"
+        ],
+        "tr": [
+          "Fotoğraf çekmek",
+          "Video çekmek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לצלם",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "piel",
+      "verbForm": "infinitive",
+      "infinitive": "לצלם"
+    },
+    {
+      "id": "infinitive_fced7b298221",
+      "hebrew": "להתבלבל",
+      "meanings": [
+        "To get confused"
+      ],
+      "translations": {
+        "en": [
+          "To get confused"
+        ],
+        "de": [
+          "Durcheinandergeraten",
+          "Sich verwirren"
+        ],
+        "ru": [
+          "Путаться",
+          "Растеряться"
+        ],
+        "es": [
+          "Confundirse"
+        ],
+        "tr": [
+          "Kafası karışmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להתבלבל",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hitpael",
+      "verbForm": "infinitive",
+      "infinitive": "להתבלבל"
+    },
+    {
+      "id": "infinitive_b7dedf95a9c5",
+      "hebrew": "לפרסם",
+      "meanings": [
+        "To publish",
+        "To advertise"
+      ],
+      "translations": {
+        "en": [
+          "To publish",
+          "To advertise"
+        ],
+        "de": [
+          "Veröffentlichen",
+          "Werben"
+        ],
+        "ru": [
+          "Публиковать",
+          "Рекламировать"
+        ],
+        "es": [
+          "Publicar",
+          "Anunciar"
+        ],
+        "tr": [
+          "Yayımlamak",
+          "Reklam yapmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לפרסם",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "piel",
+      "verbForm": "infinitive",
+      "infinitive": "לפרסם"
+    },
+    {
+      "id": "infinitive_710fc3d521b7",
+      "hebrew": "לפטר",
+      "meanings": [
+        "To dismiss (from a job)"
+      ],
+      "translations": {
+        "en": [
+          "To dismiss (from a job)"
+        ],
+        "de": [
+          "Entlassen (aus dem Beruf)"
+        ],
+        "ru": [
+          "Увольнять"
+        ],
+        "es": [
+          "Despedir (del trabajo)"
+        ],
+        "tr": [
+          "İşten çıkarmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לפטר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "piel",
+      "verbForm": "infinitive",
+      "infinitive": "לפטר"
+    },
+    {
+      "id": "infinitive_e5adda626211",
+      "hebrew": "לאחר",
+      "meanings": [
+        "To be late"
+      ],
+      "translations": {
+        "en": [
+          "To be late"
+        ],
+        "de": [
+          "Sich verspäten"
+        ],
+        "ru": [
+          "Опаздывать"
+        ],
+        "es": [
+          "Llegar tarde"
+        ],
+        "tr": [
+          "Geç kalmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לאחר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "reviewNote": "To be late; also appears in the prepositions row with different meaning.",
+      "binyan": "piel",
+      "verbForm": "infinitive",
+      "infinitive": "לאחר"
+    },
+    {
+      "id": "infinitive_ac8b64452853",
+      "hebrew": "להתבטל",
+      "meanings": [
+        "To be cancelled",
+        "To idle"
+      ],
+      "translations": {
+        "en": [
+          "To be cancelled",
+          "To idle"
+        ],
+        "de": [
+          "Ausfallen",
+          "Faulenzen"
+        ],
+        "ru": [
+          "Отменяться",
+          "Бездельничать"
+        ],
+        "es": [
+          "Cancelarse",
+          "Holgazanear"
+        ],
+        "tr": [
+          "İptal olmak",
+          "Boş oturmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להתבטל",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hitpael",
+      "verbForm": "infinitive",
+      "infinitive": "להתבטל"
+    },
+    {
+      "id": "infinitive_123e4a8bb05e",
+      "hebrew": "לסדר",
+      "meanings": [
+        "To arrange",
+        "To tidy up"
+      ],
+      "translations": {
+        "en": [
+          "To arrange",
+          "To tidy up"
+        ],
+        "de": [
+          "Ordnen",
+          "Aufräumen"
+        ],
+        "ru": [
+          "Упорядочивать",
+          "Прибирать"
+        ],
+        "es": [
+          "Ordenar",
+          "Arreglar"
+        ],
+        "tr": [
+          "Düzenlemek",
+          "Toparlamak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לסדר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "piel",
+      "verbForm": "infinitive",
+      "infinitive": "לסדר"
+    },
+    {
+      "id": "infinitive_1664cdfc86a3",
+      "hebrew": "להתאמן",
+      "meanings": [
+        "To train (oneself)",
+        "To practise"
+      ],
+      "translations": {
+        "en": [
+          "To train (oneself)",
+          "To practise"
+        ],
+        "de": [
+          "Trainieren",
+          "Üben"
+        ],
+        "ru": [
+          "Тренироваться"
+        ],
+        "es": [
+          "Entrenarse",
+          "Practicar"
+        ],
+        "tr": [
+          "Antrenman yapmak",
+          "Pratik yapmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להתאמן",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hitpael",
+      "verbForm": "infinitive",
+      "infinitive": "להתאמן"
+    },
+    {
+      "id": "infinitive_4f23da55787e",
+      "hebrew": "לנגן",
+      "meanings": [
+        "To play a musical instrument"
+      ],
+      "translations": {
+        "en": [
+          "To play a musical instrument"
+        ],
+        "de": [
+          "Ein Instrument spielen"
+        ],
+        "ru": [
+          "Играть на музыкальном инструменте"
+        ],
+        "es": [
+          "Tocar un instrumento"
+        ],
+        "tr": [
+          "Müzik aleti çalmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לנגן",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "piel",
+      "verbForm": "infinitive",
+      "infinitive": "לנגן"
+    },
+    {
+      "id": "infinitive_e0166011942e",
+      "hebrew": "להצטער",
+      "meanings": [
+        "To regret",
+        "To be sorry"
+      ],
+      "translations": {
+        "en": [
+          "To regret",
+          "To be sorry"
+        ],
+        "de": [
+          "Bedauern"
+        ],
+        "ru": [
+          "Сожалеть"
+        ],
+        "es": [
+          "Lamentar",
+          "Sentirlo"
+        ],
+        "tr": [
+          "Üzülmek",
+          "Pişman olmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להצטער",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hitpael",
+      "verbForm": "infinitive",
+      "infinitive": "להצטער"
+    },
+    {
+      "id": "infinitive_c07d0b8df0a9",
+      "hebrew": "לעזוב",
+      "meanings": [
+        "To leave",
+        "To abandon"
+      ],
+      "translations": {
+        "en": [
+          "To leave",
+          "To abandon"
+        ],
+        "de": [
+          "Verlassen",
+          "Weggehen"
+        ],
+        "ru": [
+          "Уходить",
+          "Покидать"
+        ],
+        "es": [
+          "Dejar",
+          "Abandonar"
+        ],
+        "tr": [
+          "Ayrılmak",
+          "Terk etmek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "לעזוב",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "paal",
+      "verbForm": "infinitive",
+      "infinitive": "לעזוב"
+    },
+    {
+      "id": "infinitive_d79c5f3a4af1",
+      "hebrew": "להגדיל",
+      "meanings": [
+        "To enlarge",
+        "To increase"
+      ],
+      "translations": {
+        "en": [
+          "To enlarge",
+          "To increase"
+        ],
+        "de": [
+          "Vergrößern",
+          "Erhöhen"
+        ],
+        "ru": [
+          "Увеличивать"
+        ],
+        "es": [
+          "Agrandar",
+          "Aumentar"
+        ],
+        "tr": [
+          "Büyütmek",
+          "Artırmak"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להגדיל",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hifil",
+      "verbForm": "infinitive",
+      "infinitive": "להגדיל"
+    },
+    {
+      "id": "infinitive_803ff6145a1f",
+      "hebrew": "להקטין",
+      "meanings": [
+        "To make smaller"
+      ],
+      "translations": {
+        "en": [
+          "To make smaller"
+        ],
+        "de": [
+          "Verkleinern"
+        ],
+        "ru": [
+          "Уменьшать (размер)"
+        ],
+        "es": [
+          "Hacer más pequeño",
+          "Reducir el tamaño"
+        ],
+        "tr": [
+          "Küçültmek"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להקטין",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hifil",
+      "verbForm": "infinitive",
+      "infinitive": "להקטין"
+    },
+    {
+      "id": "infinitive_3b24f94d1346",
+      "hebrew": "להפחית",
+      "meanings": [
+        "To reduce (quantity or degree)"
+      ],
+      "translations": {
+        "en": [
+          "To reduce (quantity or degree)"
+        ],
+        "de": [
+          "Verringern (Menge oder Grad)"
+        ],
+        "ru": [
+          "Снижать (количество или степень)"
+        ],
+        "es": [
+          "Reducir (cantidad o grado)"
+        ],
+        "tr": [
+          "Azaltmak (miktar veya derece)"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "infinitive",
+      "sourceForm": "להפחית",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "binyan": "hifil",
+      "verbForm": "infinitive",
+      "infinitive": "להפחית"
+    },
+    {
+      "id": "verb_16f62c71aee4",
+      "hebrew": "זכה",
+      "meanings": [
+        "He won",
+        "He was awarded"
+      ],
+      "translations": {
+        "en": [
+          "He won",
+          "He was awarded"
+        ],
+        "de": [
+          "Er gewann",
+          "Er erhielt"
+        ],
+        "ru": [
+          "Он выиграл",
+          "Он удостоился"
+        ],
+        "es": [
+          "Él ganó",
+          "Fue premiado"
+        ],
+        "tr": [
+          "Kazandı",
+          "Ödüle layık görüldü"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "verb",
+      "sourceForm": "זכה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — פעלים"
+      ],
+      "binyan": "paal",
+      "infinitive": "לזכות",
+      "verbForm": "past",
+      "person": "3ms"
+    },
+    {
+      "id": "verb_8597ae5c5deb",
+      "hebrew": "נולד",
+      "meanings": [
+        "He was born"
+      ],
+      "translations": {
+        "en": [
+          "He was born"
+        ],
+        "de": [
+          "Er wurde geboren"
+        ],
+        "ru": [
+          "Он родился"
+        ],
+        "es": [
+          "Él nació"
+        ],
+        "tr": [
+          "Doğdu"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "verb",
+      "sourceForm": "נולד",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — פעלים"
+      ],
+      "binyan": "nifal",
+      "infinitive": "להיוולד",
+      "verbForm": "past",
+      "person": "3ms"
+    },
+    {
+      "id": "verb_774168b10c82",
+      "hebrew": "צריך",
+      "meanings": [
+        "Needs to",
+        "Must (masc. singular)"
+      ],
+      "translations": {
+        "en": [
+          "Needs to",
+          "Must (masc. singular)"
+        ],
+        "de": [
+          "Muss",
+          "Braucht (mask. Sg.)"
+        ],
+        "ru": [
+          "Должен",
+          "Нужно (м. р.)"
+        ],
+        "es": [
+          "Necesita",
+          "Debe (masc. singular)"
+        ],
+        "tr": [
+          "Gerekir",
+          "Zorunda (eril tekil)"
+        ]
+      },
+      "partOfSpeech": "modal",
+      "sourceCategory": "verb",
+      "sourceForm": "צריך",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — פעלים",
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות פועל"
+      ],
+      "reviewNote": "Also listed under infinitives, although this form is modal and not an infinitive. Counted once.",
+      "verbForm": "modal",
+      "person": "ms"
+    },
+    {
+      "id": "verb_9eafe1d79319",
+      "hebrew": "רץ",
+      "meanings": [
+        "Runs / ran (he, verb)"
+      ],
+      "translations": {
+        "en": [
+          "Runs / ran (he, verb)"
+        ],
+        "de": [
+          "Läuft / lief (er, Verb)"
+        ],
+        "ru": [
+          "Бежит / бежал (он, глагол)"
+        ],
+        "es": [
+          "Corre / corrió (él, verbo)"
+        ],
+        "tr": [
+          "Koşuyor / koştu (fiil)"
+        ]
+      },
+      "partOfSpeech": "verb",
+      "sourceCategory": "verb",
+      "sourceForm": "רץ",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — פעלים"
+      ],
+      "reviewNote": "Same unpointed spelling for present masculine singular and past third-person masculine singular, and for runner noun. Separate noun sense retained.",
+      "binyan": "paal",
+      "infinitive": "לרוץ",
+      "verbForm": "present_or_past",
+      "person": "ms"
+    },
+    {
+      "id": "verb_e9531b1611a6",
+      "hebrew": "אפשר",
+      "meanings": [
+        "It is possible",
+        "One may"
+      ],
+      "translations": {
+        "en": [
+          "It is possible",
+          "One may"
+        ],
+        "de": [
+          "Es ist möglich",
+          "Man darf"
+        ],
+        "ru": [
+          "Можно",
+          "Возможно"
+        ],
+        "es": [
+          "Es posible",
+          "Se puede"
+        ],
+        "tr": [
+          "Mümkün",
+          "Olabilir"
+        ]
+      },
+      "partOfSpeech": "modal",
+      "sourceCategory": "verb",
+      "sourceForm": "אפשר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — פעלים"
+      ],
+      "reviewNote": "Impersonal modal expression, retained as written.",
+      "verbForm": "modal",
+      "person": "impersonal"
+    },
+    {
+      "id": "connective_e5da7368f5b3",
+      "hebrew": "אף על פי ש",
+      "meanings": [
+        "Although",
+        "Even though"
+      ],
+      "translations": {
+        "en": [
+          "Although",
+          "Even though"
+        ],
+        "de": [
+          "Obwohl",
+          "Auch wenn"
+        ],
+        "ru": [
+          "Хотя",
+          "Несмотря на то что"
+        ],
+        "es": [
+          "Aunque",
+          "A pesar de que"
+        ],
+        "tr": [
+          "…-mesine rağmen",
+          "Her ne kadar"
+        ]
+      },
+      "partOfSpeech": "connective",
+      "sourceCategory": "connective",
+      "sourceForm": "אף על פי ש",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות קישור"
+      ]
+    },
+    {
+      "id": "connective_ac457c20681b",
+      "hebrew": "מאז ש",
+      "meanings": [
+        "Since (a time when)"
+      ],
+      "translations": {
+        "en": [
+          "Since (a time when)"
+        ],
+        "de": [
+          "Seitdem"
+        ],
+        "ru": [
+          "С тех пор как"
+        ],
+        "es": [
+          "Desde que"
+        ],
+        "tr": [
+          "…-diğinden beri"
+        ]
+      },
+      "partOfSpeech": "connective",
+      "sourceCategory": "connective",
+      "sourceForm": "מאז ש",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות קישור"
+      ]
+    },
+    {
+      "id": "connective_05fa4b9173fc",
+      "hebrew": "בניגוד",
+      "meanings": [
+        "In contrast",
+        "Contrary to"
+      ],
+      "translations": {
+        "en": [
+          "In contrast",
+          "Contrary to"
+        ],
+        "de": [
+          "Im Gegensatz",
+          "Entgegen"
+        ],
+        "ru": [
+          "В отличие от",
+          "В противоположность"
+        ],
+        "es": [
+          "En contraste",
+          "A diferencia de"
+        ],
+        "tr": [
+          "Aksine",
+          "Aykırı olarak"
+        ]
+      },
+      "partOfSpeech": "connective",
+      "sourceCategory": "connective",
+      "sourceForm": "בניגוד",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות קישור"
+      ]
+    },
+    {
+      "id": "connective_1391b78b412c",
+      "hebrew": "אולם",
+      "meanings": [
+        "However (formal)",
+        "But"
+      ],
+      "translations": {
+        "en": [
+          "However (formal)",
+          "But"
+        ],
+        "de": [
+          "Jedoch",
+          "Doch"
+        ],
+        "ru": [
+          "Однако"
+        ],
+        "es": [
+          "Sin embargo",
+          "No obstante"
+        ],
+        "tr": [
+          "Ancak",
+          "Bununla birlikte"
+        ]
+      },
+      "partOfSpeech": "connective",
+      "sourceCategory": "connective",
+      "sourceForm": "אולם (אבל)",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות קישור"
+      ],
+      "reviewNote": "Source gloss (אבל) specifies the connective, not the noun hall."
+    },
+    {
+      "id": "connective_843877ebba30",
+      "hebrew": "לאחר ש",
+      "meanings": [
+        "After (a clause)"
+      ],
+      "translations": {
+        "en": [
+          "After (a clause)"
+        ],
+        "de": [
+          "Nachdem"
+        ],
+        "ru": [
+          "После того как"
+        ],
+        "es": [
+          "Después de que"
+        ],
+        "tr": [
+          "…-dikten sonra (yan cümle)"
+        ]
+      },
+      "partOfSpeech": "connective",
+      "sourceCategory": "connective",
+      "sourceForm": "לאחר ש../לאחר ה...",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות קישור"
+      ],
+      "reviewNote": "Source lists לאחר ש../לאחר ה... as two templates. Ellipses represent missing clause/noun, not literal typing targets."
+    },
+    {
+      "id": "connective_c4c490b0b97b",
+      "hebrew": "לאחר ה",
+      "meanings": [
+        "After the (before a noun)"
+      ],
+      "translations": {
+        "en": [
+          "After the (before a noun)"
+        ],
+        "de": [
+          "Nach dem / der (vor Substantiv)"
+        ],
+        "ru": [
+          "После (перед определённым существительным)"
+        ],
+        "es": [
+          "Después del / de la (ante sustantivo)"
+        ],
+        "tr": [
+          "…-den sonra (belirli isimden önce)"
+        ]
+      },
+      "partOfSpeech": "connective",
+      "sourceCategory": "connective",
+      "sourceForm": "לאחר ש../לאחר ה...",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות קישור"
+      ],
+      "reviewNote": "Source lists לאחר ש../לאחר ה... as two templates. Ellipses represent missing clause/noun, not literal typing targets."
+    },
+    {
+      "id": "connective_e5e1d30217a2",
+      "hebrew": "אלה",
+      "meanings": [
+        "These (demonstrative plural)"
+      ],
+      "translations": {
+        "en": [
+          "These (demonstrative plural)"
+        ],
+        "de": [
+          "Diese (Plural)"
+        ],
+        "ru": [
+          "Эти (мн. ч.)"
+        ],
+        "es": [
+          "Estos / estas (plural)"
+        ],
+        "tr": [
+          "Bunlar (işaret sözcüğü)"
+        ]
+      },
+      "partOfSpeech": "pronoun",
+      "sourceCategory": "connective",
+      "sourceForm": "אלה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות קישור"
+      ],
+      "reviewNote": "Listed as a connective in the source, but normally a demonstrative pronoun. Retained separately from אלא."
+    },
+    {
+      "id": "connective_5d2141c98c1c",
+      "hebrew": "אלא",
+      "meanings": [
+        "But rather (after negation)"
+      ],
+      "translations": {
+        "en": [
+          "But rather (after negation)"
+        ],
+        "de": [
+          "Sondern"
+        ],
+        "ru": [
+          "А",
+          "Но (после отрицания)"
+        ],
+        "es": [
+          "Sino (tras negación)"
+        ],
+        "tr": [
+          "Bilakis",
+          "Aksine (olumsuzluktan sonra)"
+        ]
+      },
+      "partOfSpeech": "connective",
+      "sourceCategory": "connective",
+      "sourceForm": "אלא",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות קישור"
+      ]
+    },
+    {
+      "id": "preposition_b68d9ba5ae3a",
+      "hebrew": "בזכות",
+      "meanings": [
+        "Thanks to"
+      ],
+      "translations": {
+        "en": [
+          "Thanks to"
+        ],
+        "de": [
+          "Dank"
+        ],
+        "ru": [
+          "Благодаря"
+        ],
+        "es": [
+          "Gracias a"
+        ],
+        "tr": [
+          "Sayesinde"
+        ]
+      },
+      "partOfSpeech": "preposition",
+      "sourceCategory": "preposition",
+      "sourceForm": "בזכות",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות יחס"
+      ]
+    },
+    {
+      "id": "preposition_e5adda626211",
+      "hebrew": "לאחר",
+      "meanings": [
+        "After (preposition)"
+      ],
+      "translations": {
+        "en": [
+          "After (preposition)"
+        ],
+        "de": [
+          "Nach (Präposition)"
+        ],
+        "ru": [
+          "После (предлог)"
+        ],
+        "es": [
+          "Después de (preposición)"
+        ],
+        "tr": [
+          "Sonra (edat)"
+        ]
+      },
+      "partOfSpeech": "preposition",
+      "sourceCategory": "preposition",
+      "sourceForm": "לאחר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות יחס"
+      ]
+    },
+    {
+      "id": "preposition_e230a57fdcf2",
+      "hebrew": "במשך",
+      "meanings": [
+        "For (a duration)",
+        "Throughout"
+      ],
+      "translations": {
+        "en": [
+          "For (a duration)",
+          "Throughout"
+        ],
+        "de": [
+          "Während",
+          "… lang"
+        ],
+        "ru": [
+          "В течение"
+        ],
+        "es": [
+          "Durante (un período)"
+        ],
+        "tr": [
+          "Boyunca",
+          "Süresince"
+        ]
+      },
+      "partOfSpeech": "preposition",
+      "sourceCategory": "preposition",
+      "sourceForm": "במשך",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות יחס"
+      ]
+    },
+    {
+      "id": "preposition_3a48a4ef3d30",
+      "hebrew": "תוך כדי",
+      "meanings": [
+        "While doing",
+        "In the course of"
+      ],
+      "translations": {
+        "en": [
+          "While doing",
+          "In the course of"
+        ],
+        "de": [
+          "Dabei",
+          "Während des Vorgangs"
+        ],
+        "ru": [
+          "В процессе",
+          "Во время действия"
+        ],
+        "es": [
+          "Mientras se hace algo",
+          "En el transcurso de"
+        ],
+        "tr": [
+          "…-erken",
+          "Sırasında"
+        ]
+      },
+      "partOfSpeech": "preposition",
+      "sourceCategory": "preposition",
+      "sourceForm": "תוך כדי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות יחס"
+      ]
+    },
+    {
+      "id": "preposition_5e24578cf01c",
+      "hebrew": "לפני כן",
+      "meanings": [
+        "Before that",
+        "Previously"
+      ],
+      "translations": {
+        "en": [
+          "Before that",
+          "Previously"
+        ],
+        "de": [
+          "Davor",
+          "Zuvor"
+        ],
+        "ru": [
+          "До этого",
+          "Ранее"
+        ],
+        "es": [
+          "Antes de eso",
+          "Previamente"
+        ],
+        "tr": [
+          "Ondan önce",
+          "Daha önce"
+        ]
+      },
+      "partOfSpeech": "adverb",
+      "sourceCategory": "preposition",
+      "sourceForm": "לפני כן",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות יחס"
+      ],
+      "reviewNote": "Source categorizes this as a preposition; grammatically a temporal adverbial."
+    },
+    {
+      "id": "preposition_27d1390493ee",
+      "hebrew": "את",
+      "meanings": [
+        "Definite direct-object marker"
+      ],
+      "translations": {
+        "en": [
+          "Definite direct-object marker"
+        ],
+        "de": [
+          "Marker des bestimmten direkten Objekts"
+        ],
+        "ru": [
+          "Показатель определённого прямого дополнения"
+        ],
+        "es": [
+          "Marcador de objeto directo definido"
+        ],
+        "tr": [
+          "Belirli nesne belirticisi"
+        ]
+      },
+      "partOfSpeech": "preposition",
+      "sourceCategory": "preposition",
+      "sourceForm": "את",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות יחס"
+      ],
+      "reviewNote": "Treated as definite direct-object marker, not feminine you."
+    },
+    {
+      "id": "preposition_63b121d883d2",
+      "hebrew": "על",
+      "meanings": [
+        "On",
+        "About"
+      ],
+      "translations": {
+        "en": [
+          "On",
+          "About"
+        ],
+        "de": [
+          "Auf",
+          "Über"
+        ],
+        "ru": [
+          "На",
+          "О"
+        ],
+        "es": [
+          "Sobre",
+          "Acerca de"
+        ],
+        "tr": [
+          "Üzerinde",
+          "Hakkında"
+        ]
+      },
+      "partOfSpeech": "preposition",
+      "sourceCategory": "preposition",
+      "sourceForm": "על",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות יחס"
+      ]
+    },
+    {
+      "id": "preposition_7c1562f2606f",
+      "hebrew": "ב",
+      "meanings": [
+        "In / at (prefix)",
+        "By means of"
+      ],
+      "translations": {
+        "en": [
+          "In / at (prefix)",
+          "By means of"
+        ],
+        "de": [
+          "In / an (Präfix)",
+          "Mit"
+        ],
+        "ru": [
+          "В / на (слитный предлог)",
+          "Посредством"
+        ],
+        "es": [
+          "En (prefijo)",
+          "Por medio de"
+        ],
+        "tr": [
+          "-de / -da (İbranice ön ek)",
+          "Aracılığıyla"
+        ]
+      },
+      "partOfSpeech": "preposition",
+      "sourceCategory": "preposition",
+      "sourceForm": "ב",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות יחס"
+      ],
+      "reviewNote": "Bound preposition; target is the letter ב as listed."
+    },
+    {
+      "id": "preposition_286d99bbcc3c",
+      "hebrew": "עם",
+      "meanings": [
+        "With"
+      ],
+      "translations": {
+        "en": [
+          "With"
+        ],
+        "de": [
+          "Mit (Begleitung)"
+        ],
+        "ru": [
+          "С (совместность)"
+        ],
+        "es": [
+          "Con"
+        ],
+        "tr": [
+          "İle",
+          "Birlikte"
+        ]
+      },
+      "partOfSpeech": "preposition",
+      "sourceCategory": "preposition",
+      "sourceForm": "עם",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — מילות יחס"
+      ]
+    },
+    {
+      "id": "adjective_aa8e178ed4bc",
+      "hebrew": "חינוכי",
+      "meanings": [
+        "Educational"
+      ],
+      "translations": {
+        "en": [
+          "Educational"
+        ],
+        "de": [
+          "Pädagogisch",
+          "Erzieherisch"
+        ],
+        "ru": [
+          "Образовательный",
+          "Воспитательный"
+        ],
+        "es": [
+          "Educativo"
+        ],
+        "tr": [
+          "Eğitsel",
+          "Eğitici"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "חינוכי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "חינוכי",
+        "feminineSingular": "חינוכית",
+        "masculinePlural": "חינוכיים",
+        "femininePlural": "חינוכיות"
+      }
+    },
+    {
+      "id": "adjective_241acf26bfb7",
+      "hebrew": "מפורסם",
+      "meanings": [
+        "Famous",
+        "Published"
+      ],
+      "translations": {
+        "en": [
+          "Famous",
+          "Published"
+        ],
+        "de": [
+          "Berühmt",
+          "Veröffentlicht"
+        ],
+        "ru": [
+          "Известный",
+          "Опубликованный"
+        ],
+        "es": [
+          "Famoso",
+          "Publicado"
+        ],
+        "tr": [
+          "Ünlü",
+          "Yayımlanmış"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "מפורסם",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "מפורסם",
+        "feminineSingular": "מפורסמת",
+        "masculinePlural": "מפורסמים",
+        "femininePlural": "מפורסמות"
+      }
+    },
+    {
+      "id": "adjective_a0b49aea193b",
+      "hebrew": "צעיר",
+      "meanings": [
+        "Young"
+      ],
+      "translations": {
+        "en": [
+          "Young"
+        ],
+        "de": [
+          "Jung"
+        ],
+        "ru": [
+          "Молодой"
+        ],
+        "es": [
+          "Joven"
+        ],
+        "tr": [
+          "Genç"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "צעיר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "צעיר",
+        "feminineSingular": "צעירה",
+        "masculinePlural": "צעירים",
+        "femininePlural": "צעירות"
+      }
+    },
+    {
+      "id": "adjective_cab2156cd074",
+      "hebrew": "ברורה",
+      "meanings": [
+        "Clear (feminine singular)"
+      ],
+      "translations": {
+        "en": [
+          "Clear (feminine singular)"
+        ],
+        "de": [
+          "Klar (fem. Sg.)"
+        ],
+        "ru": [
+          "Ясная (ж. р.)"
+        ],
+        "es": [
+          "Clara (fem. singular)"
+        ],
+        "tr": [
+          "Açık",
+          "Net (dişil tekil)"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "ברורה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "reviewNote": "Feminine singular retained as written; masculine lemma ברור.",
+      "forms": {
+        "masculineSingular": "ברור",
+        "feminineSingular": "ברורה",
+        "masculinePlural": "ברורים",
+        "femininePlural": "ברורות"
+      },
+      "gender": "feminine",
+      "number": "singular"
+    },
+    {
+      "id": "adjective_a72dfa1636c6",
+      "hebrew": "ארוך",
+      "meanings": [
+        "Long"
+      ],
+      "translations": {
+        "en": [
+          "Long"
+        ],
+        "de": [
+          "Lang"
+        ],
+        "ru": [
+          "Длинный"
+        ],
+        "es": [
+          "Largo"
+        ],
+        "tr": [
+          "Uzun"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "ארוך",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "ארוך",
+        "feminineSingular": "ארוכה",
+        "masculinePlural": "ארוכים",
+        "femininePlural": "ארוכות"
+      }
+    },
+    {
+      "id": "adjective_aa372250c4d8",
+      "hebrew": "גרוע",
+      "meanings": [
+        "Bad",
+        "Poor (quality)"
+      ],
+      "translations": {
+        "en": [
+          "Bad",
+          "Poor (quality)"
+        ],
+        "de": [
+          "Schlecht"
+        ],
+        "ru": [
+          "Плохой"
+        ],
+        "es": [
+          "Malo",
+          "Deficiente"
+        ],
+        "tr": [
+          "Kötü"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "גרוע",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "גרוע",
+        "feminineSingular": "גרועה",
+        "masculinePlural": "גרועים",
+        "femininePlural": "גרועות"
+      }
+    },
+    {
+      "id": "adjective_ac6e53ae8324",
+      "hebrew": "קל",
+      "meanings": [
+        "Easy",
+        "Light (weight)"
+      ],
+      "translations": {
+        "en": [
+          "Easy",
+          "Light (weight)"
+        ],
+        "de": [
+          "Leicht",
+          "Einfach"
+        ],
+        "ru": [
+          "Лёгкий",
+          "Простой"
+        ],
+        "es": [
+          "Fácil",
+          "Ligero"
+        ],
+        "tr": [
+          "Kolay",
+          "Hafif"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "קל",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "קל",
+        "feminineSingular": "קלה",
+        "masculinePlural": "קלים",
+        "femininePlural": "קלות"
+      }
+    },
+    {
+      "id": "adjective_ffd16249311c",
+      "hebrew": "קשה",
+      "meanings": [
+        "Difficult",
+        "Hard"
+      ],
+      "translations": {
+        "en": [
+          "Difficult",
+          "Hard"
+        ],
+        "de": [
+          "Schwierig",
+          "Hart"
+        ],
+        "ru": [
+          "Трудный",
+          "Твёрдый"
+        ],
+        "es": [
+          "Difícil",
+          "Duro"
+        ],
+        "tr": [
+          "Zor",
+          "Sert"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "קשה",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "קשה",
+        "feminineSingular": "קשה",
+        "masculinePlural": "קשים",
+        "femininePlural": "קשות"
+      }
+    },
+    {
+      "id": "adjective_6edf1b436859",
+      "hebrew": "פיזי",
+      "meanings": [
+        "Physical"
+      ],
+      "translations": {
+        "en": [
+          "Physical"
+        ],
+        "de": [
+          "Physisch",
+          "Körperlich"
+        ],
+        "ru": [
+          "Физический"
+        ],
+        "es": [
+          "Físico"
+        ],
+        "tr": [
+          "Fiziksel"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "פיזי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "פיזי",
+        "feminineSingular": "פיזית",
+        "masculinePlural": "פיזיים",
+        "femininePlural": "פיזיות"
+      }
+    },
+    {
+      "id": "adjective_393985494eed",
+      "hebrew": "נפשי",
+      "meanings": [
+        "Mental",
+        "Psychological"
+      ],
+      "translations": {
+        "en": [
+          "Mental",
+          "Psychological"
+        ],
+        "de": [
+          "Seelisch",
+          "Psychisch"
+        ],
+        "ru": [
+          "Психический",
+          "Душевный"
+        ],
+        "es": [
+          "Mental",
+          "Psicológico"
+        ],
+        "tr": [
+          "Ruhsal",
+          "Psikolojik"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "נפשי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "נפשי",
+        "feminineSingular": "נפשית",
+        "masculinePlural": "נפשיים",
+        "femininePlural": "נפשיות"
+      }
+    },
+    {
+      "id": "adjective_a5be9bcfddba",
+      "hebrew": "יומיומי",
+      "meanings": [
+        "Everyday",
+        "Daily"
+      ],
+      "translations": {
+        "en": [
+          "Everyday",
+          "Daily"
+        ],
+        "de": [
+          "Alltäglich",
+          "Täglich"
+        ],
+        "ru": [
+          "Повседневный",
+          "Ежедневный"
+        ],
+        "es": [
+          "Cotidiano",
+          "Diario"
+        ],
+        "tr": [
+          "Gündelik",
+          "Günlük"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "יומיומי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "יומיומי",
+        "feminineSingular": "יומיומית",
+        "masculinePlural": "יומיומיים",
+        "femininePlural": "יומיומיות"
+      }
+    },
+    {
+      "id": "adjective_f83cd16b99b5",
+      "hebrew": "יוצא דופן",
+      "meanings": [
+        "Exceptional",
+        "Unusual"
+      ],
+      "translations": {
+        "en": [
+          "Exceptional",
+          "Unusual"
+        ],
+        "de": [
+          "Außergewöhnlich"
+        ],
+        "ru": [
+          "Исключительный",
+          "Необычный"
+        ],
+        "es": [
+          "Excepcional",
+          "Fuera de lo común"
+        ],
+        "tr": [
+          "Olağanüstü",
+          "Sıra dışı"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "יוצא דופן",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "יוצא דופן",
+        "feminineSingular": "יוצאת דופן",
+        "masculinePlural": "יוצאי דופן",
+        "femininePlural": "יוצאות דופן"
+      }
+    },
+    {
+      "id": "adjective_fe5845852d7d",
+      "hebrew": "אולימפי",
+      "meanings": [
+        "Olympic (adjective)"
+      ],
+      "translations": {
+        "en": [
+          "Olympic (adjective)"
+        ],
+        "de": [
+          "Olympisch"
+        ],
+        "ru": [
+          "Олимпийский"
+        ],
+        "es": [
+          "Olímpico"
+        ],
+        "tr": [
+          "Olimpik"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "אולימפי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "אולימפי",
+        "feminineSingular": "אולימפית",
+        "masculinePlural": "אולימפיים",
+        "femininePlural": "אולימפיות"
+      }
+    },
+    {
+      "id": "adjective_b6c5de591074",
+      "hebrew": "אישי",
+      "meanings": [
+        "Personal"
+      ],
+      "translations": {
+        "en": [
+          "Personal"
+        ],
+        "de": [
+          "Persönlich"
+        ],
+        "ru": [
+          "Личный"
+        ],
+        "es": [
+          "Personal"
+        ],
+        "tr": [
+          "Kişisel"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "אישי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "אישי",
+        "feminineSingular": "אישית",
+        "masculinePlural": "אישיים",
+        "femininePlural": "אישיות"
+      }
+    },
+    {
+      "id": "adjective_6a59a23f0712",
+      "hebrew": "ממלכתי",
+      "meanings": [
+        "State-run",
+        "Official (state)"
+      ],
+      "translations": {
+        "en": [
+          "State-run",
+          "Official (state)"
+        ],
+        "de": [
+          "Staatlich"
+        ],
+        "ru": [
+          "Государственный"
+        ],
+        "es": [
+          "Estatal"
+        ],
+        "tr": [
+          "Devlete ait",
+          "Resmî"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "ממלכתי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "ממלכתי",
+        "feminineSingular": "ממלכתית",
+        "masculinePlural": "ממלכתיים",
+        "femininePlural": "ממלכתיות"
+      }
+    },
+    {
+      "id": "adjective_0e9a7942b4ec",
+      "hebrew": "ביישן",
+      "meanings": [
+        "Shy"
+      ],
+      "translations": {
+        "en": [
+          "Shy"
+        ],
+        "de": [
+          "Schüchtern"
+        ],
+        "ru": [
+          "Застенчивый"
+        ],
+        "es": [
+          "Tímido"
+        ],
+        "tr": [
+          "Utangaç"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "ביישן",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "ביישן",
+        "feminineSingular": "ביישנית",
+        "masculinePlural": "ביישנים",
+        "femininePlural": "ביישניות"
+      }
+    },
+    {
+      "id": "adjective_f68394b2ab44",
+      "hebrew": "אדיב",
+      "meanings": [
+        "Polite",
+        "Courteous"
+      ],
+      "translations": {
+        "en": [
+          "Polite",
+          "Courteous"
+        ],
+        "de": [
+          "Höflich",
+          "Zuvorkommend"
+        ],
+        "ru": [
+          "Вежливый",
+          "Учтивый"
+        ],
+        "es": [
+          "Cortés",
+          "Amable"
+        ],
+        "tr": [
+          "Nazik",
+          "Kibar"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "אדיב",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "אדיב",
+        "feminineSingular": "אדיבה",
+        "masculinePlural": "אדיבים",
+        "femininePlural": "אדיבות"
+      }
+    },
+    {
+      "id": "adjective_73c5a4c169af",
+      "hebrew": "מבוגר",
+      "meanings": [
+        "Adult",
+        "Older"
+      ],
+      "translations": {
+        "en": [
+          "Adult",
+          "Older"
+        ],
+        "de": [
+          "Erwachsen",
+          "Älter"
+        ],
+        "ru": [
+          "Взрослый",
+          "Пожилой"
+        ],
+        "es": [
+          "Adulto",
+          "Mayor"
+        ],
+        "tr": [
+          "Yetişkin",
+          "Yaşça büyük"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "מבוגר",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "מבוגר",
+        "feminineSingular": "מבוגרת",
+        "masculinePlural": "מבוגרים",
+        "femininePlural": "מבוגרות"
+      }
+    },
+    {
+      "id": "adjective_de02373884c4",
+      "hebrew": "מוגבל",
+      "meanings": [
+        "Limited",
+        "Restricted"
+      ],
+      "translations": {
+        "en": [
+          "Limited",
+          "Restricted"
+        ],
+        "de": [
+          "Begrenzt",
+          "Eingeschränkt"
+        ],
+        "ru": [
+          "Ограниченный"
+        ],
+        "es": [
+          "Limitado"
+        ],
+        "tr": [
+          "Sınırlı",
+          "Kısıtlı"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "מוגבל",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "מוגבל",
+        "feminineSingular": "מוגבלת",
+        "masculinePlural": "מוגבלים",
+        "femininePlural": "מוגבלות"
+      }
+    },
+    {
+      "id": "adjective_fcb21f37ca95",
+      "hebrew": "מסוגל",
+      "meanings": [
+        "Capable",
+        "Able"
+      ],
+      "translations": {
+        "en": [
+          "Capable",
+          "Able"
+        ],
+        "de": [
+          "Fähig",
+          "Imstande"
+        ],
+        "ru": [
+          "Способный",
+          "В состоянии"
+        ],
+        "es": [
+          "Capaz"
+        ],
+        "tr": [
+          "Yapabilecek durumda",
+          "Muktedir"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "מסוגל",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "מסוגל",
+        "feminineSingular": "מסוגלת",
+        "masculinePlural": "מסוגלים",
+        "femininePlural": "מסוגלות"
+      }
+    },
+    {
+      "id": "adjective_83af3dd45f0f",
+      "hebrew": "דברן",
+      "meanings": [
+        "Talkative"
+      ],
+      "translations": {
+        "en": [
+          "Talkative"
+        ],
+        "de": [
+          "Gesprächig"
+        ],
+        "ru": [
+          "Разговорчивый"
+        ],
+        "es": [
+          "Hablador"
+        ],
+        "tr": [
+          "Konuşkan"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "דברן",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "דברן",
+        "feminineSingular": "דברנית",
+        "masculinePlural": "דברנים",
+        "femininePlural": "דברניות"
+      }
+    },
+    {
+      "id": "adjective_c64dddbde688",
+      "hebrew": "בעל ביטחון עצמי",
+      "meanings": [
+        "Self-confident"
+      ],
+      "translations": {
+        "en": [
+          "Self-confident"
+        ],
+        "de": [
+          "Selbstbewusst"
+        ],
+        "ru": [
+          "Уверенный в себе"
+        ],
+        "es": [
+          "Seguro de sí mismo"
+        ],
+        "tr": [
+          "Özgüvenli"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "בעל ביטחון עצמי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "בעל ביטחון עצמי",
+        "feminineSingular": "בעלת ביטחון עצמי",
+        "masculinePlural": "בעלי ביטחון עצמי",
+        "femininePlural": "בעלות ביטחון עצמי"
+      }
+    },
+    {
+      "id": "adjective_852f0bb9e8e5",
+      "hebrew": "חסר ביטחון עצמי",
+      "meanings": [
+        "Lacking self-confidence"
+      ],
+      "translations": {
+        "en": [
+          "Lacking self-confidence"
+        ],
+        "de": [
+          "Unsicher",
+          "Ohne Selbstvertrauen"
+        ],
+        "ru": [
+          "Неуверенный в себе"
+        ],
+        "es": [
+          "Inseguro de sí mismo"
+        ],
+        "tr": [
+          "Özgüveni eksik"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "חסר ביטחון עצמי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "חסר ביטחון עצמי",
+        "feminineSingular": "חסרת ביטחון עצמי",
+        "masculinePlural": "חסרי ביטחון עצמי",
+        "femininePlural": "חסרות ביטחון עצמי"
+      }
+    },
+    {
+      "id": "adjective_31ad93b9d47a",
+      "hebrew": "רגיל",
+      "meanings": [
+        "Ordinary",
+        "Usual",
+        "Accustomed"
+      ],
+      "translations": {
+        "en": [
+          "Ordinary",
+          "Usual",
+          "Accustomed"
+        ],
+        "de": [
+          "Gewöhnlich",
+          "Üblich",
+          "Gewöhnt"
+        ],
+        "ru": [
+          "Обычный",
+          "Привычный"
+        ],
+        "es": [
+          "Normal",
+          "Habitual",
+          "Acostumbrado"
+        ],
+        "tr": [
+          "Sıradan",
+          "Alışılmış",
+          "Alışkın"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "רגיל",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "רגיל",
+        "feminineSingular": "רגילה",
+        "masculinePlural": "רגילים",
+        "femininePlural": "רגילות"
+      }
+    },
+    {
+      "id": "adjective_aa4a7068b7b0",
+      "hebrew": "יצירתי",
+      "meanings": [
+        "Creative"
+      ],
+      "translations": {
+        "en": [
+          "Creative"
+        ],
+        "de": [
+          "Kreativ"
+        ],
+        "ru": [
+          "Творческий",
+          "Креативный"
+        ],
+        "es": [
+          "Creativo"
+        ],
+        "tr": [
+          "Yaratıcı"
+        ]
+      },
+      "partOfSpeech": "adjective",
+      "sourceCategory": "adjective",
+      "sourceForm": "יצירתי",
+      "sources": [
+        "מילים שיש לדעת לקראת מבחן הסיום.docx — שמות תואר"
+      ],
+      "forms": {
+        "masculineSingular": "יצירתי",
+        "feminineSingular": "יצירתית",
+        "masculinePlural": "יצירתיים",
+        "femininePlural": "יצירתיות"
+      }
+    }
   ]
 }

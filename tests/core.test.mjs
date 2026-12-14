@@ -28,14 +28,15 @@ test('stars respect boundaries and completion', () => {
     const s=new ScoreManager(); s.attempts=1;
     for(const [points,stars] of [[74,1],[75,2],[95,2],[96,3]]) {s.score=points; assert.equal(s.stars(true),stars); assert.equal(s.stars(false),0);}
 });
-test('sample data valid; duplicates and invalid meanings rejected', () => {
-    assert.equal(items.length,12);
+test('exam data valid; duplicates and invalid meanings rejected', () => {
+    assert.equal(items.length,128);
     assert.throws(()=>validateVocabulary({...data,items:[items[0],items[0]]}));
     assert.throws(()=>validateVocabulary({...data,items:[{...items[0],meanings:[]}]}));
 });
 test('boards cover each item once without changing source', () => {
     const before=items.map(i=>i.id); const boards=makeBoards(items,6,()=>0.4);
-    assert.deepEqual(boards.map(b=>b.length),[6,6]); assert.deepEqual(boards.flat().map(i=>i.id).sort(),[...before].sort()); assert.deepEqual(items.map(i=>i.id),before);
+    assert.deepEqual(boards.map(b=>b.length),[...Array(21).fill(6),2]);
+    assert.deepEqual(boards.flat().map(i=>i.id).sort(),[...before].sort()); assert.deepEqual(items.map(i=>i.id),before);
 });
 test('identical displayed translations do not coexist on a board', () => {
     const boards=makeBoards([items[0],{...items[1],meanings:[items[0].meanings[0]]}],6,()=>0.5);

@@ -1,11 +1,10 @@
 import { bindViewport, textResolution } from '../utils/Viewport.js';
-import { MASTERY_RULES, formatVariety } from '../systems/Mastery.js';
-import { DIFFICULTIES, normalizeWord, answerText } from '../mechanics/LetterAssembly.js';
+import { getLocale } from '../i18n/index.js';
+import { createLevelHud, completionMessage } from './LevelHud.js';
+import { DIFFICULTIES, normalizeWord } from '../mechanics/LetterAssembly.js';
 
 const Phaser = window.Phaser;
 const isolate = text => `\u2067${text}\u2069`;
-const percent = n => n === null ? '—' : `${n.toFixed(1)}%`;
-const stars = n => '★'.repeat(n) + '☆'.repeat(3-n);
 const C = { tile: 0x294761, active: 0x386dc0, border: 0x46647a, done: 0x246048, disabled: 0x202f40 };
 
 export default class AssemblyScene extends Phaser.Scene {
@@ -19,14 +18,13 @@ export default class AssemblyScene extends Phaser.Scene {
         this.run = this.session.start();
         this.dynamic = [];
         this.focus = -1;
-        this.button(75,22,130,32,'‹ Pyramid', () => this.scene.start('PyramidScene'));
-        this.label(480,20,'LEVEL 2  /  LETTER ASSEMBLY',26);
-        this.hud = this.label(480,48,'',19);
-        this.progress = this.label(480,73,'',18,'#a9c4d8');
-        this.assessmentHud = this.label(480,98,'',15,'#a9c4d8');
-        this.saveStatus = this.label(480,529,'',13,'#a9c4d8');
+        this.locale = getLocale(this.registry);
+        const { ui } = this.locale;
+        this.button(75,22,130,32,ui.back, () => this.scene.start('PyramidScene'));
+        this.label(480,20,ui.assembly,26,'#f4f7fb',false,650);
+        this.hud = createLevelHud(this);
         if (!this.run.puzzle) { this.run.nextQuestion(); this.persist(); }
-        else this.showSaveStatus();
+        else this.hud.showSaveStatus(this.session);
         this.render();
     }
     style(size,color='#f4f7fb') { return { fontFamily:'Arial, sans-serif', fontSize:`${size}px`, color, resolution:textResolution(this.cameras.main.zoom), align:'center' }; }
@@ -43,34 +41,26 @@ export default class AssemblyScene extends Phaser.Scene {
         if (enabled) bg.setInteractive({useHandCursor:true}).on('pointerdown',fn);
         return {bg,label};
     }
-    showSaveStatus() {
-        this.saveStatus.setText(this.session.notice || 'Current session resumed.');
-        this.saveStatus.setColor(this.session.warning?'#f3d5a4':'#a9c4d8');
-    }
-    persist() { this.session.save(); this.showSaveStatus(); }
-    updateHud() {
-        const {score,selector,records} = this.run;
-        this.hud.setText(`Score: ${score.score}   |   Streak: ${score.streak}   |   Next: +${score.nextPoints}   |   Efficiency: ${percent(score.efficiency)}`);
-        this.progress.setText(`Question ${score.attempts + (this.run.puzzle?.result ? 0 : 1)}   |   Coverage: ${selector.completedCount}/${selector.total}   |   Accuracy: ${percent(score.accuracy)}${records.completedRuns ? `   |   Best: ${stars(records.bestStars)}` : ''}`);
-        const {proficiency:[p],recent,mastered,completed} = this.run.assessment;
-        const practice = p.enoughAttempts ? `${p.correct}/${MASTERY_RULES.proficiencyWindow} correct${p.proficient?' (proficient)':''}` : `${p.attempts}/${MASTERY_RULES.proficiencyWindow} independent attempts`;
-        this.assessmentHud.setText(`${practice}   |   ${formatVariety(p)}   |   Recent score: ${recent.enoughAttempts?percent(recent.efficiency):`${recent.attempts}/${recent.requiredAttempts} attempts`}   |   ${mastered?'Mastered':completed?'Completed':'In progress'}`).setColor(mastered?'#a5ecc0':'#a9c4d8');
-    }
+    persist() { this.session.save(); this.hud.showSaveStatus(this.session); }
     change(action) { if (action()) { this.persist(); this.render(); } }
     render() {
         for (const obj of this.dynamic) obj.destroy();
         this.dynamic = [];
-        this.updateHud();
+        const { ui, meanings } = this.locale;
         const p = this.run.puzzle;
-        if (!p) { this.label(480,270,'No eligible vocabulary. Check the content pool.',20,'#f3d5a4',true); return; }
+        const number = this.run.score.attempts + (p?.result ? 0 : 1);
+        this.hud.update(this.run, `${ui.question} ${number}`);
+        if (!p) { this.label(480,270,ui.noWord,20,'#f3d5a4',true); return; }
         const item = this.run.item;
+        const translation = meanings(item).join(' / ');
         const settings = DIFFICULTIES[p.difficulty];
         const target = [...normalizeWord(item.hebrew)];
         const submitted = Boolean(p.result);
-        const hint = settings.lengthHint ? `${target.length} characters` : 'Length hidden';
-        this.label(480,133,'Build the Hebrew word for:',19,'#a9c4d8',true);
-        this.label(480,166,item.meanings.join(' / '),32,'#f4f7fb',true);
-        this.label(480,195,`${p.difficulty.toUpperCase()}   |   ${hint}${settings.firstHint?`   |   First letter: ${isolate(target[0])}`:''}`,16,'#a9c4d8',true);
+        const hint = settings.lengthHint ? ui.length(target.length) : ui.hidden;
+        this.label(480,133,ui.build,19,'#a9c4d8',true);
+        this.label(480,166,translation,32,'#f4f7fb',true);
+        const first = settings.firstHint ? `   |   ${ui.first}: ${isolate(target[0])}` : '';
+        this.label(480,195,`${ui.difficulty[p.difficulty]}   |   ${hint}${first}`,16,'#a9c4d8',true);
         // The first selected character is rightmost. Individual tiles avoid BiDi reordering.
         const slots = settings.lengthHint ? Math.max(target.length,p.selected.length) : Math.max(1,p.selected.length);
         const step = Math.min(57,840/slots), width = step-5;
@@ -86,11 +76,11 @@ export default class AssemblyScene extends Phaser.Scene {
         }
         if (!submitted) {
             const focused = this.focus >= 0 && this.focus < p.selected.length;
-            this.button(210,290,125,30,'Move right',()=>this.change(()=>{ if(!this.run.move(this.focus,-1)) return false; this.focus--; return true; }),{dynamic:true,enabled:focused&&this.focus>0});
-            this.button(345,290,125,30,'Move left',()=>this.change(()=>{ if(!this.run.move(this.focus,1)) return false; this.focus++; return true; }),{dynamic:true,enabled:focused&&this.focus<p.selected.length-1});
-            this.button(480,290,125,30,'Remove',()=>this.change(()=>{ if(!this.run.remove(this.focus)) return false; this.focus=-1; return true; }),{dynamic:true,enabled:focused});
-            this.button(615,290,125,30,'Undo last',()=>this.change(()=>{ this.focus=-1; return this.run.remove(p.selected.length-1); }),{dynamic:true,enabled:p.selected.length>0});
-            this.button(750,290,125,30,'Clear',()=>this.change(()=>{ this.focus=-1; return this.run.clear(); }),{dynamic:true,enabled:p.selected.length>0});
+            this.button(210,290,125,30,ui.right,()=>this.change(()=>{ if(!this.run.move(this.focus,-1)) return false; this.focus--; return true; }),{dynamic:true,enabled:focused&&this.focus>0});
+            this.button(345,290,125,30,ui.left,()=>this.change(()=>{ if(!this.run.move(this.focus,1)) return false; this.focus++; return true; }),{dynamic:true,enabled:focused&&this.focus<p.selected.length-1});
+            this.button(480,290,125,30,ui.remove,()=>this.change(()=>{ if(!this.run.remove(this.focus)) return false; this.focus=-1; return true; }),{dynamic:true,enabled:focused});
+            this.button(615,290,125,30,ui.undo,()=>this.change(()=>{ this.focus=-1; return this.run.remove(p.selected.length-1); }),{dynamic:true,enabled:p.selected.length>0});
+            this.button(750,290,125,30,ui.clear,()=>this.change(()=>{ this.focus=-1; return this.run.clear(); }),{dynamic:true,enabled:p.selected.length>0});
             const columns = Math.min(14, Math.max(1, Math.ceil(p.letters.length/Math.ceil(p.letters.length/14))));
             const rows=Math.ceil(p.letters.length/columns), tileStep=Math.min(55,840/columns), rowHeight=Math.min(47,100/rows);
             p.letters.forEach((letter,i)=>{
@@ -98,19 +88,19 @@ export default class AssemblyScene extends Phaser.Scene {
                 const x=480+(col-(count-1)/2)*tileStep, y=344+row*rowHeight;
                 this.button(x,y,tileStep-5,rowHeight-4,this.char(letter),()=>this.change(()=>{ const ok=this.run.select(i); if(ok)this.focus=-1; return ok; }),{dynamic:true,enabled:!p.selected.includes(i),fill:C.tile,size:Math.min(26,rowHeight-9)});
             });
-            this.label(480,438,'Your answer fills right to left. Select an assembled tile to edit it.',16,'#a9c4d8',true);
-            this.button(480,482,220,39,'Submit',()=>this.change(()=>Boolean(this.run.submit())),{dynamic:true,enabled:p.selected.length>0,size:20});
+            this.label(480,438,ui.edit,16,'#a9c4d8',true);
+            this.button(480,482,220,39,ui.submit,()=>this.change(()=>Boolean(this.run.submit())),{dynamic:true,enabled:p.selected.length>0,size:20});
         } else {
-            this.label(480,323,p.result.correct?`Correct! +${p.result.points} points`:'Not quite. Compare your spelling with the correct answer.',23,p.result.correct?'#a5ecc0':'#f3d5a4',true);
-            this.label(480,364,`Correct spelling: ${isolate(target.join(''))}`,29,'#f4f7fb',true);
-            this.label(480,400,item.meanings.join(' / '),20,'#a9c4d8',true);
-            if(this.run.finished) this.label(480,438,`Vocabulary pool complete! ${stars(this.run.score.stars(true))}   |   ${this.run.assessment.mastered?'Mastered!':'Replay to improve mastery.'}`,19,'#a5ecc0',true);
-            this.button(480,482,240,39,this.run.finished?'Play again':'Next question',()=>{
+            this.label(480,323,p.result.correct ? ui.success(p.result.points) : ui.compare,23,p.result.correct?'#a5ecc0':'#f3d5a4',true);
+            this.label(480,364,`${ui.spelling}: ${isolate(target.join(''))}`,29,'#f4f7fb',true);
+            this.label(480,400,translation,20,'#a9c4d8',true);
+            if(this.run.finished) this.label(480,438,completionMessage(this.run,ui),19,'#a5ecc0',true);
+            this.button(480,482,240,39,this.run.finished ? ui.replay : ui.nextQuestion,()=>{
                 if(this.run.finished) this.run=this.session.replace(this.run.replay());
                 this.focus=-1;
                 if(this.run.nextQuestion()) { this.persist(); this.render(); }
             },{dynamic:true,size:20});
         }
     }
-    char(letter) { return letter===' '?'Space':isolate(letter); }
+    char(letter) { return letter===' '?this.locale.ui.space:isolate(letter); }
 }
