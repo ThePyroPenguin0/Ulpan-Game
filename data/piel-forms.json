@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "forms": [
+    {
+      "itemId": "infinitive_6dd792960128",
+      "root": [
+        "ו",
+        "ת",
+        "ר"
+      ],
+      "pastWe": "ויתרנו",
+      "presentHe": "מוותר",
+      "futureHe": "יוותר",
+      "futureYouShe": "תוותר"
+    },
+    {
+      "itemId": "infinitive_797de1896462",
+      "root": [
+        "ר",
+        "א",
+        "י",
+        "ן"
+      ],
+      "pastWe": "ראיינו",
+      "presentHe": "מראיין",
+      "futureHe": "יראיין",
+      "futureYouShe": "תראיין"
+    },
+    {
+      "itemId": "infinitive_1c645b1f2900",
+      "root": [
+        "ב",
+        "ק",
+        "ר"
+      ],
+      "pastWe": "ביקרנו",
+      "presentHe": "מבקר",
+      "futureHe": "יבקר",
+      "futureYouShe": "תבקר"
+    },
+    {
+      "itemId": "infinitive_a0d21e3897b5",
+      "root": [
+        "צ",
+        "ל",
+        "ם"
+      ],
+      "pastWe": "צילמנו",
+      "presentHe": "מצלם",
+      "futureHe": "יצלם",
+      "futureYouShe": "תצלם"
+    },
+    {
+      "itemId": "infinitive_b7dedf95a9c5",
+      "root": [
+        "פ",
+        "ר",
+        "ס",
+        "ם"
+      ],
+      "pastWe": "פרסמנו",
+      "presentHe": "מפרסם",
+      "futureHe": "יפרסם",
+      "futureYouShe": "תפרסם"
+    },
+    {
+      "itemId": "infinitive_710fc3d521b7",
+      "root": [
+        "פ",
+        "ט",
+        "ר"
+      ],
+      "pastWe": "פיטרנו",
+      "presentHe": "מפטר",
+      "futureHe": "יפטר",
+      "futureYouShe": "תפטר"
+    },
+    {
+      "itemId": "infinitive_e5adda626211",
+      "root": [
+        "א",
+        "ח",
+        "ר"
+      ],
+      "pastWe": "איחרנו",
+      "presentHe": "מאחר",
+      "futureHe": "יאחר",
+      "futureYouShe": "תאחר"
+    },
+    {
+      "itemId": "infinitive_123e4a8bb05e",
+      "root": [
+        "ס",
+        "ד",
+        "ר"
+      ],
+      "pastWe": "סידרנו",
+      "presentHe": "מסדר",
+      "futureHe": "יסדר",
+      "futureYouShe": "תסדר"
+    },
+    {
+      "itemId": "infinitive_4f23da55787e",
+      "root": [
+        "נ",
+        "ג",
+        "ן"
+      ],
+      "pastWe": "ניגנו",
+      "presentHe": "מנגן",
+      "futureHe": "ינגן",
+      "futureYouShe": "תנגן"
+    }
+  ]
+}

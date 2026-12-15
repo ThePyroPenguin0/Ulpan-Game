@@ -38,15 +38,19 @@ export function createLevelHud(scene) {
             if (records.completedRuns) progress.push(`${ui.best}: ${stars(records.bestStars)}`);
             fitText(progressLine, join(progress));
 
-            const { proficiency: [p], recent, mastered, completed } = run.assessment;
-            const count = `${p.enoughAttempts ? p.correct : p.attempts}/${MASTERY_RULES.proficiencyWindow}`;
-            let practice = p.enoughAttempts ? ui.correct(count) : ui.independent(count);
-            if (p.proficient) practice += ` (${ui.proficient})`;
-            else if (p.enoughAttempts && !p.varied) practice += ` (${ui.needsVariety})`;
+            const { proficiency, recent, mastered, completed } = run.assessment;
+            const practice = proficiency.map(p => {
+                const count = `${p.enoughAttempts ? p.correct : p.attempts}/${MASTERY_RULES.proficiencyWindow}`;
+                const mechanic = ui.mechanicNames?.[p.mechanicId] || ui.grammarMechanics?.[p.mechanicId] || p.mechanicId;
+                let result = `${mechanic}: ${p.enoughAttempts ? ui.correct(count) : ui.independent(count)}`;
+                if (p.proficient) result += ` (${ui.proficient})`;
+                else if (p.enoughAttempts && !p.varied) result += ` (${ui.needsVariety})`;
+                return result;
+            }).join('   |   ');
             const recentLabel = recent.enoughAttempts ? percent(recent.efficiency)
                 : ui.attempts(`${recent.attempts}/${recent.requiredAttempts}`);
             const status = mastered ? 'mastered' : completed ? 'completed' : 'in-progress';
-            fitText(assessmentLine, join([practice, ui.variety(p), `${ui.recent}: ${recentLabel}`, ui.status[status]]))
+            fitText(assessmentLine, join([practice, ...proficiency.map(ui.variety), `${ui.recent}: ${recentLabel}`, ui.status[status]]))
                 .setColor(mastered ? '#a5ecc0' : '#a9c4d8');
         }
     };

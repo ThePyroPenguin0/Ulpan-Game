@@ -3,6 +3,10 @@ import MatchingScene from './scenes/MatchingScene.js';
 import AssemblyScene from './scenes/AssemblyScene.js';
 import ProductionScene from './scenes/ProductionScene.js';
 import ContextualScene from './scenes/ContextualScene.js';
+import PielScene from './scenes/PielScene.js';
+import { PualScene, HitpaelScene } from './scenes/AdvancedBinyanScene.js';
+import { SentenceEngineeringScene, ConnectingIdeasScene } from './scenes/GrammarScene.js';
+import ReadingScene, { WritingPracticeScene } from './scenes/ReadingScene.js';
 import { canvasResolution, bindCanvasResolution } from './utils/CanvasResolution.js';
 
 const Phaser = window.Phaser;
@@ -22,6 +26,6 @@ const config = {
     callbacks: {
         postBoot: game => bindCanvasResolution(game, parent)
     },
-    scene: [PyramidScene, MatchingScene, AssemblyScene, ProductionScene, ContextualScene]
+    scene: [PyramidScene, MatchingScene, AssemblyScene, ProductionScene, ContextualScene, PielScene, PualScene, HitpaelScene, SentenceEngineeringScene, ConnectingIdeasScene, ReadingScene, WritingPracticeScene]
 };
 new Phaser.Game(config);

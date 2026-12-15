@@ -6,6 +6,13 @@ import { createMatchingSession } from '../systems/MatchingSession.js';
 import { createAssemblySession } from '../systems/AssemblySession.js';
 import { createProductionSession } from '../systems/ProductionSession.js';
 import { createContextualSession } from '../systems/ContextualSession.js';
+import { createPielSession } from '../systems/PielSession.js';
+import { buildPualUnits, buildHitpaelUnits } from '../mechanics/AdvancedBinyanim.js';
+import { createAdvancedBinyanSession } from '../systems/AdvancedBinyanSession.js';
+import { buildGrammarUnits } from '../mechanics/GrammarLevels.js';
+import { createGrammarSession } from '../systems/GrammarSession.js';
+import { buildReadingUnits } from '../mechanics/Reading.js';
+import { createReadingSession } from '../systems/ReadingSession.js';
 
 const Phaser = window.Phaser;
 
@@ -62,6 +69,12 @@ export default class PyramidScene extends Phaser.Scene {
         if (!this.cache.json.exists('contextual-prompts')) {
             this.load.json('contextual-prompts', './data/contextual-prompts.json');
         }
+        if (!this.cache.json.exists('piel-forms')) {
+            this.load.json('piel-forms', './data/piel-forms.json');
+        }
+        if (!this.cache.json.exists('reading-passages')) {
+            this.load.json('reading-passages', './data/reading-passages.json');
+        }
 
     }
 
@@ -109,6 +122,21 @@ export default class PyramidScene extends Phaser.Scene {
                         this.cache.json.get('contextual-prompts')
                     )
                 );
+
+                campaign.register(5, createPielSession(
+                    this.cache.json.get('vocabulary'),
+                    this.cache.json.get('piel-forms')
+                ));
+
+                const vocabulary=this.cache.json.get('vocabulary');
+                campaign.register(6,createAdvancedBinyanSession(6,buildPualUnits(vocabulary)));
+                campaign.register(7,createAdvancedBinyanSession(7,buildHitpaelUnits(vocabulary)));
+
+                campaign.register(8, createGrammarSession(8, buildGrammarUnits(vocabulary, 8)));
+                campaign.register(9, createGrammarSession(9, buildGrammarUnits(vocabulary, 9)));
+                campaign.register(10, createReadingSession(buildReadingUnits(
+                    this.cache.json.get('reading-passages'), vocabulary
+                )));
 
                 this.registry.set('campaign', campaign);
 

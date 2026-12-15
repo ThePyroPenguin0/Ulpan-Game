@@ -68,7 +68,7 @@ test('partial answer is restored after reload', () => {
     assert.equal(session.start().puzzle.answer, 'א');
 });
 
-test('normal progression unlocks Level 4 after Level 3; debug access allows all implemented levels', () => {
+test('normal progression unlocks Levels 4 and 5 in order; debug access allows all implemented levels', () => {
     const normal = new Campaign();
     const debug = new Campaign(LEVELS, { debugUnlock: true });
     const progress = new Map(LEVELS.map(level => [level.id, { started: false, completed: false, mastered: false, stars: 0 }]));
@@ -80,5 +80,8 @@ test('normal progression unlocks Level 4 after Level 3; debug access allows all 
     for (const id of [1, 2, 3]) progress.get(id).completed = true;
     assert.equal(normal.canEnter(4), true);
     assert.equal(debug.canEnter(4), true);
-    assert.deepEqual(debug.snapshot().levels.filter(level => level.canEnter).map(level => level.id), [1, 2, 3, 4]);
+    assert.equal(normal.canEnter(5), false);
+    progress.get(4).completed = true;
+    assert.equal(normal.canEnter(5), true);
+    assert.deepEqual(debug.snapshot().levels.filter(level => level.canEnter).map(level => level.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 });

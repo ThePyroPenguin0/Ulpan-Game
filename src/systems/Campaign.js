@@ -5,12 +5,12 @@ export const LEVELS = Object.freeze([
     { id: 2, title: 'Vocabulary reconstruction', short: 'Reconstruction', tier: 'Vocabulary', scene: 'AssemblyScene' },
     { id: 3, title: 'Vocabulary production', short: 'Production', tier: 'Vocabulary', scene: 'ProductionScene' },
     { id: 4, title: 'Contextual vocabulary', short: 'Context', tier: 'Vocabulary', scene: 'ContextualScene' },
-    { id: 5, title: 'Pi’el', short: 'Pi’el', tier: 'Binyanim', scene: null },
-    { id: 6, title: 'Pu’al', short: 'Pu’al', tier: 'Binyanim', scene: null },
-    { id: 7, title: 'Hitpa’el', short: 'Hitpa’el', tier: 'Binyanim', scene: null },
-    { id: 8, title: 'Sentence engineering', short: 'Sentence structure', tier: 'Grammar', scene: null },
-    { id: 9, title: 'Connecting ideas', short: 'Connectives', tier: 'Grammar', scene: null },
-    { id: 10, title: 'Reading and application', short: 'Reading & writing', tier: 'Application', scene: null }
+    { id: 5, title: "Pi'el", short: "Pi'el", tier: 'Binyanim', scene: 'PielScene' },
+    { id: 6, title: "Pu'al", short: "Pu'al", tier: 'Binyanim', scene: 'PualScene' },
+    { id: 7, title: "Hitpa'el", short: "Hitpa'el", tier: 'Binyanim', scene: 'HitpaelScene' },
+    { id: 8, title: 'Sentence engineering', short: 'Sentence structure', tier: 'Grammar', scene: 'SentenceEngineeringScene' },
+    { id: 9, title: 'Connecting ideas', short: 'Connectives', tier: 'Grammar', scene: 'ConnectingIdeasScene' },
+    { id: 10, title: 'Reading and application', short: 'Reading', tier: 'Application', scene: 'ReadingScene' }
 ].map(Object.freeze));
 
 const EMPTY = Object.freeze({ completed: false, mastered: false, started: false, stars: 0, coverage: null, bestEfficiency: null });

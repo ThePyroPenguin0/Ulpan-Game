@@ -7,6 +7,9 @@ import tr from './tr.js';
 import { productionMessages } from './production.js';
 import { contextualMessages } from './contextual.js';
 import { brandingMessages } from './branding.js';
+import { pielMessages } from './piel.js';
+import { advancedBinyanMessages } from './advancedBinyan.js';
+import { grammarMessages } from './grammar.js';
 
 const messages = { en, de, ru, es, tr };
 const key = 'translationLanguage';
@@ -16,10 +19,12 @@ export function getLocale(registry) {
     const current = registry.get(key);
     const code = isLanguage(current) ? current : loadLanguage();
     if (current !== code) registry.set(key, code);
+    const ui = { ...messages[code], ...productionMessages[code], ...contextualMessages[code], ...pielMessages[code], ...advancedBinyanMessages[code], ...grammarMessages[code], ...brandingMessages[code] };
+    ui.levels = { ...messages[code].levels, ...grammarMessages[code].levels };
     return {
         code,
         name: languageName(code),
-        ui: { ...messages[code], ...productionMessages[code], ...contextualMessages[code], ...brandingMessages[code] },
+        ui,
         meanings: item => meaningsFor(item, code)
     };
 }

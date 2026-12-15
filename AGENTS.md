@@ -32,6 +32,7 @@ proficiency, adaptive learning and positive reinforcement.
 - Separate gameplay logic from Phaser presentation.
 - Maintain backwards compatibility with saves wherever possible.
 - Run automated tests following modifications.
+- Add regression tests when implementing new systems or correcting defects.
 - Explain significant architectural decisions.
 - Disclose untested functionality and known limitations.
 - Do not commit or push without explicit permission.
@@ -106,16 +107,15 @@ Run the existing automated test suite using:
 
 node --experimental-default-type=module --test tests/*.test.mjs
 
-Add regression tests when implementing new systems
-or correcting existing defects.
+The documented `--experimental-default-type=module` option is unsupported by the installed Node.js v26 runtime. `node --test tests/*.test.mjs` is the working equivalent here.
 
 ## Current development milestone
 
-Implementation 08 - Level 4, contextual vocabulary and grammatical agreement.
+Implementation 14 - Level 10, reading and application.
 
 Next milestone:
 
-Implementation 09 - Level 5, Pi'el.
+Mastery Challenges (deferred until all campaign levels are complete).
 
 Review the existing code and documentation before
-beginning this implementation.
+beginning the next implementation.

@@ -94,7 +94,7 @@ test('saved in-progress production question restores its typed answer', () => {
 test('debug unlock permits all implemented scenes while preserving normal progression state', () => {
     const campaign = new Campaign(LEVELS, { debugUnlock: true });
     for (const level of LEVELS.filter(level => level.scene)) campaign.register(level.id, { summary: () => ({ started: false, completed: false, mastered: false, stars: 0 }) });
-    assert.deepEqual(campaign.snapshot().levels.filter(level => level.canEnter).map(level => level.id), [1, 2, 3, 4]);
+    assert.deepEqual(campaign.snapshot().levels.filter(level => level.canEnter).map(level => level.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     assert.equal(campaign.snapshot().levels.find(level => level.id === 3).progressionUnlocked, false);
-    assert.equal(campaign.snapshot().levels.find(level => level.id === 5).canEnter, false);
+    assert.equal(campaign.snapshot().levels.find(level => level.id === 5).canEnter, true);
 });
