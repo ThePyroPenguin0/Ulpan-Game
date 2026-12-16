@@ -76,11 +76,18 @@ export default class AssemblyScene extends Phaser.Scene {
         }
         if (!submitted) {
             const focused = this.focus >= 0 && this.focus < p.selected.length;
-            this.button(210,290,125,30,ui.right,()=>this.change(()=>{ if(!this.run.move(this.focus,-1)) return false; this.focus--; return true; }),{dynamic:true,enabled:focused&&this.focus>0});
-            this.button(345,290,125,30,ui.left,()=>this.change(()=>{ if(!this.run.move(this.focus,1)) return false; this.focus++; return true; }),{dynamic:true,enabled:focused&&this.focus<p.selected.length-1});
-            this.button(480,290,125,30,ui.remove,()=>this.change(()=>{ if(!this.run.remove(this.focus)) return false; this.focus=-1; return true; }),{dynamic:true,enabled:focused});
-            this.button(615,290,125,30,ui.undo,()=>this.change(()=>{ this.focus=-1; return this.run.remove(p.selected.length-1); }),{dynamic:true,enabled:p.selected.length>0});
-            this.button(750,290,125,30,ui.clear,()=>this.change(()=>{ this.focus=-1; return this.run.clear(); }),{dynamic:true,enabled:p.selected.length>0});
+            const controls = [
+                [ui.right,()=>this.change(()=>{ if(!this.run.move(this.focus,-1)) return false; this.focus--; return true; }),focused&&this.focus>0],
+                [ui.left,()=>this.change(()=>{ if(!this.run.move(this.focus,1)) return false; this.focus++; return true; }),focused&&this.focus<p.selected.length-1],
+                [ui.remove,()=>this.change(()=>{ if(!this.run.remove(this.focus)) return false; this.focus=-1; return true; }),focused],
+                [ui.undo,()=>this.change(()=>{ this.focus=-1; return this.run.remove(p.selected.length-1); }),p.selected.length>0],
+                [ui.clear,()=>this.change(()=>{ this.focus=-1; return this.run.clear(); }),p.selected.length>0]
+            ];
+            if (p.difficulty !== 'guided') controls.push([ui.letterHint,
+                ()=>this.change(()=>{ const changed=this.run.hint(); if(changed)this.focus=-1; return changed; }),this.run.canHint]);
+            const step = controls.length === 6 ? 136 : 135;
+            controls.forEach(([label,action,enabled],index)=>this.button(
+                480+(index-(controls.length-1)/2)*step,290,125,30,label,action,{dynamic:true,enabled}));
             const columns = Math.min(14, Math.max(1, Math.ceil(p.letters.length/Math.ceil(p.letters.length/14))));
             const rows=Math.ceil(p.letters.length/columns), tileStep=Math.min(55,840/columns), rowHeight=Math.min(47,100/rows);
             p.letters.forEach((letter,i)=>{

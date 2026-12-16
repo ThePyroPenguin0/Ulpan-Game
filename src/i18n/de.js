@@ -1,4 +1,5 @@
 export default {
+    letterHint: 'Hinweis',
     title: 'Ulpan-Spiel',
     pyramid: 'ULPAN  /  DIE LERNPYRAMIDE',
     loadError: 'Die Kampagne konnte nicht geladen werden.\nPrüfe die Vokabeldatei und lade die Seite neu.',

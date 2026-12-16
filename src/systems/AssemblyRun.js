@@ -1,7 +1,7 @@
 import { ScoreManager } from './ScoreManager.js';
 import { AdaptiveSelector } from './AdaptiveSelector.js';
 import { assessMastery } from './Mastery.js';
-import { makePuzzle, chooseDifficulty, answerText, normalizeWord, checkPuzzle } from '../mechanics/LetterAssembly.js';
+import { makePuzzle, chooseDifficulty, answerText, normalizeWord, checkPuzzle, canUseLetterHint, fillLetterHint } from '../mechanics/LetterAssembly.js';
 
 export const ASSEMBLY = 'assembly';
 const HISTORY_LIMIT = 100;
@@ -19,6 +19,7 @@ export class AssemblyRun {
         this.puzzle = null;
     }
     get item() { return this.puzzle ? this.byId.get(this.puzzle.itemId) : null; }
+    get canHint() { return canUseLetterHint(this.puzzle, this.item?.hebrew); }
     get finished() { return Boolean(this.puzzle?.result) && this.selector.completed; }
     get assessment() {
         const m = this.selector.mechanics.get(ASSEMBLY);
@@ -55,6 +56,7 @@ export class AssemblyRun {
         [p.selected[position], p.selected[to]] = [p.selected[to], p.selected[position]]; return true;
     }
     clear() { if (!this.puzzle || this.puzzle.result || !this.puzzle.selected.length) return false; this.puzzle.selected = []; return true; }
+    hint() { return fillLetterHint(this.puzzle, this.item?.hebrew); }
     submit() {
         const p = this.puzzle;
         if (!p || p.result || !p.selected.length) return null;

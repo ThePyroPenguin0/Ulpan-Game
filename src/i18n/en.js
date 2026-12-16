@@ -2,6 +2,7 @@ import { LEVELS } from '../systems/Campaign.js';
 import { formatVariety } from '../systems/Mastery.js';
 
 export default {
+    letterHint: 'Hint',
     title: 'Ulpan Game',
     pyramid: 'ULPAN  /  THE LEARNING PYRAMID',
     loadError: 'Could not load the campaign.\nCheck the vocabulary file and reload.',

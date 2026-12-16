@@ -1,4 +1,5 @@
 export default {
+    letterHint: 'İpucu',
     title: 'Ulpan Oyunu',
     pyramid: 'ULPAN  /  ÖĞRENME PİRAMİDİ',
     loadError: 'Oyun yüklenemedi.\nKelime dosyasını kontrol edip sayfayı yenile.',

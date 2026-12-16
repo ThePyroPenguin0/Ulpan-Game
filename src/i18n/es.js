@@ -1,4 +1,5 @@
 export default {
+    letterHint: 'Pista',
     title: 'Juego del ulpán',
     pyramid: 'ULPÁN  /  LA PIRÁMIDE DEL APRENDIZAJE',
     loadError: 'No se pudo cargar la campaña.\nRevisa el archivo de vocabulario y recarga la página.',

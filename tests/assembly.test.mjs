@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DIFFICULTIES, chooseDifficulty, makePuzzle, answerText, normalizeWord } from '../src/mechanics/LetterAssembly.js';
+import { DIFFICULTIES, chooseDifficulty, makePuzzle, answerText, normalizeWord, canUseLetterHint, fillLetterHint } from '../src/mechanics/LetterAssembly.js';
 import { AssemblyRun, ASSEMBLY } from '../src/systems/AssemblyRun.js';
 import { createAssemblySession } from '../src/systems/AssemblySession.js';
 import { createMatchingSession } from '../src/systems/MatchingSession.js';
@@ -76,4 +76,41 @@ test('level 2 independent save and level 3 unlock after assembly completion',()=
 });
 test('variety is a minimum, not a fractional progress counter',()=>{
     const history=Array.from({length:15},(_,i)=>({mechanicId:ASSEMBLY,itemId:items[i%11].id,correct:true,assisted:false,forced:false}));const p=assessProficiency(history,ASSEMBLY,items.map(i=>i.id));assert.equal(p.distinct,11);assert.equal(p.requiredDistinct,8);assert.equal(formatVariety(p),'Variety: 11 (min 8)');assert.ok(p.proficient);
+});
+
+test('hints fill one letter on intermediate and advanced without changing scoring or progress',()=>{
+    for(const [weight,difficulty] of [[1,'intermediate'],[0.85,'advanced']]) {
+        const run=new AssemblyRun([{id:'phrase',hebrew:'אב גד',meanings:['test']}],{random:rng()});
+        run.selector.getItem(ASSEMBLY,'phrase').weight=weight;
+        assert.ok(run.nextQuestion()); assert.equal(run.puzzle.difficulty,difficulty);
+        const score=run.score.exportState(), selector=run.selector.exportState();
+        assert.ok(run.canHint); assert.ok(run.hint()); assert.equal(answerText(run.puzzle),'א');
+        assert.ok(run.hint()); assert.equal(answerText(run.puzzle),'אב');
+        assert.ok(run.hint()); assert.equal(answerText(run.puzzle),'אב ג');
+        assert.ok(run.hint()); assert.equal(answerText(run.puzzle),'אב גד');
+        assert.equal(run.canHint,false); assert.equal(run.hint(),false); assert.equal(run.puzzle.result,null);
+        assert.deepEqual(run.score.exportState(),score); assert.deepEqual(run.selector.exportState(),selector);
+        assert.equal(run.recentAnswers.length,0);
+        assert.equal(run.submit().points,100); assert.equal(run.selector.completedCount,1);
+        assert.equal(run.recentAnswers[0].assisted,false); assert.equal(run.assessment.proficiency[0].attempts,1);
+        assert.equal(run.hint(),false);
+    }
+});
+
+test('hints repair wrong selections without duplicating tiles and survive a save',()=>{
+    const puzzle={difficulty:'intermediate',letters:[...'אבא', 'ג','ד','ה'],selected:[1,0,2],result:null};
+    assert.ok(fillLetterHint(puzzle,'אבא')); assert.equal(answerText(puzzle),'אבא');
+    assert.equal(new Set(puzzle.selected).size,puzzle.selected.length);
+    assert.equal(canUseLetterHint(puzzle,'אבא'),false);
+    const store=storage(), session=createAssemblySession(data,store), run=session.start();
+    run.nextQuestion(); assert.ok(run.hint()); session.save();
+    const restored=createAssemblySession(data,store).start();
+    assert.deepEqual(restored.exportState(),run.exportState());
+});
+
+test('guided puzzles do not offer a letter hint',()=>{
+    const run=new AssemblyRun([{id:'x',hebrew:'אב',meanings:['test']}],{random:rng()});
+    run.selector.getItem(ASSEMBLY,'x').weight=1.10; run.nextQuestion();
+    assert.equal(run.puzzle.difficulty,'guided'); assert.equal(run.canHint,false);
+    assert.equal(run.hint(),false); assert.deepEqual(run.puzzle.selected,[]);
 });

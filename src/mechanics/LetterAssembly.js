@@ -27,6 +27,35 @@ export function validSelection(puzzle) {
     return Array.isArray(puzzle.selected) && new Set(puzzle.selected).size === puzzle.selected.length &&
         puzzle.selected.every(i => Number.isInteger(i) && i >= 0 && i < puzzle.letters.length);
 }
+export function canUseLetterHint(puzzle, word) {
+    if (!puzzle || puzzle.result || !['intermediate', 'advanced'].includes(puzzle.difficulty) ||
+        typeof word !== 'string' || !Array.isArray(puzzle.letters) || !validSelection(puzzle)) return false;
+    return [...normalizeWord(word)].some((letter, position) => puzzle.letters[puzzle.selected[position]] !== letter);
+}
+
+// Fix the first unresolved letter. Spaces are placed automatically so each click
+// reveals at most one Hebrew letter, even for a phrase. Tile IDs stay unique.
+export function fillLetterHint(puzzle, word) {
+    if (!canUseLetterHint(puzzle, word)) return false;
+    const target = [...normalizeWord(word)];
+    const selected = [...puzzle.selected];
+    for (let position = 0; position < target.length; position++) {
+        const letter = target[position];
+        if (puzzle.letters[selected[position]] === letter) continue;
+        const unused = puzzle.letters.findIndex((value, index) => value === letter && !selected.includes(index));
+        if (unused >= 0) {
+            if (position === selected.length) selected.push(unused);
+            else selected[position] = unused;
+        } else {
+            const later = selected.findIndex((index, i) => i > position && puzzle.letters[index] === letter);
+            if (later < 0) return false;
+            [selected[position], selected[later]] = [selected[later], selected[position]];
+        }
+        if (letter !== ' ') break;
+    }
+    puzzle.selected = selected;
+    return true;
+}
 export function checkPuzzle(puzzle, item) {
     if (!puzzle || puzzle.itemId !== item.id || !Object.hasOwn(DIFFICULTIES, puzzle.difficulty) || !Array.isArray(puzzle.letters) || !validSelection(puzzle)) throw new Error('Invalid saved letter puzzle.');
     const target = [...normalizeWord(item.hebrew)];

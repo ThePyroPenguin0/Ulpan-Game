@@ -75,3 +75,7 @@ The currently presented passage remains visible while the player answers its que
 Optional writing is a separate ungraded practice screen. The player can draft locally, self-check against the teacher's checklist, and reveal a sample composition. It does not affect score, mastery evidence, question coverage, or campaign completion. No AI or automated writing assessment is used.
 
 Automated checks: `node --test tests/*.test.mjs` passes. Browser rendering and mobile text-entry behavior still need a local play-through.
+
+## Level 2 letter hints
+
+Intermediate and advanced puzzles offer a reusable Hint button. Each click fixes the first unresolved Hebrew letter. Spaces between words are placed automatically as needed. Hints update the selected tiles and save normally, without changing score, streak, coverage, or adaptive weights. Submitting the completed answer follows the usual scoring and proficiency rules. Guided puzzles retain their existing first-letter clue.
