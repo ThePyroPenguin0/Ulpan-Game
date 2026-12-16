@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Campaign, LEVELS } from '../src/systems/Campaign.js';
 import { createMatchingSession } from '../src/systems/MatchingSession.js';
+import { createPielSession } from '../src/systems/PielSession.js';
+import { createAdvancedBinyanSession } from '../src/systems/AdvancedBinyanSession.js';
+import { createGrammarSession } from '../src/systems/GrammarSession.js';
+import { buildPualUnits } from '../src/mechanics/AdvancedBinyanim.js';
+import { buildGrammarUnits } from '../src/mechanics/GrammarLevels.js';
 import { SaveStore, contentSignature } from '../src/systems/SaveStore.js';
 import { MatchingRun } from '../src/systems/MatchingRun.js';
 import { getLocale } from '../src/i18n/index.js';
@@ -123,17 +128,71 @@ test('each branch follows its own prerequisites without requiring mastery', () =
     assert.equal(campaign.canEnter(4),true);
     assert.ok(campaign.snapshot().levels.every(l => l.canEnter));
 });
-test('out-of-order saved progress cannot bypass a missing prerequisite', () => {
+test('saved progress keeps vocabulary sequential and unlocks each independent branch', () => {
     const campaign = new Campaign();
     for (const level of LEVELS) campaign.register(level.id, { summary: () => ({
-        completed: [3,6,8].includes(level.id), mastered: false, started: false, stars: 0
+        completed: [1,3,6,8].includes(level.id), mastered: false, started: false, stars: 0
     }) });
     assert.equal(campaign.canEnter(4),false);
     assert.equal(status(campaign,4).blockingLevelId,2);
-    assert.equal(campaign.canEnter(7),false);
-    assert.equal(status(campaign,7).blockingLevelId,5);
+    assert.equal(campaign.canEnter(6),false);
+    assert.equal(status(campaign,6).blockingLevelId,5);
+    assert.equal(campaign.canEnter(7),true);
     assert.equal(campaign.canEnter(9),true);
     assert.equal(campaign.canEnter(10),true);
+});
+test('unlock rules hold for every combination of saved completions', () => {
+    const completed = new Set();
+    const campaign = new Campaign();
+    for (const level of LEVELS) campaign.register(level.id, { summary: () => ({
+        completed: completed.has(level.id), mastered: false, started: false, stars: 0
+    }) });
+    for (let mask = 0; mask < 1 << 10; mask++) {
+        completed.clear();
+        for (let id = 1; id <= 10; id++) if (mask & (1 << (id - 1))) completed.add(id);
+        const expected = [true, completed.has(1), completed.has(1) && completed.has(2),
+            [1,2,3].every(id => completed.has(id)), true, completed.has(5), completed.has(6),
+            true, completed.has(8), true];
+        assert.deepEqual(campaign.snapshot().levels.map(level => level.canEnter), expected, 'save mask ' + mask);
+    }
+});
+test('real saved completions unlock Levels 6, 7 and 9 independently', () => {
+    const storage = memory();
+    const forms = JSON.parse(readFileSync(new URL('../data/piel-forms.json', import.meta.url), 'utf8'));
+    function loadCampaign() {
+        const campaign = new Campaign();
+        campaign.register(5, createPielSession(data, forms, storage));
+        campaign.register(6, createAdvancedBinyanSession(6, buildPualUnits(data), storage));
+        campaign.register(8, createGrammarSession(8, buildGrammarUnits(data, 8), storage));
+        for (const id of [7, 9, 10]) campaign.register(id, { summary: () => ({ completed: false }) });
+        return campaign;
+    }
+    function finishLevel(campaign, id) {
+        const session = campaign.getSession(id);
+        const run = session.start();
+        for (let i = 0; !run.finished && i < 500; i++) {
+            if (!run.puzzle || run.puzzle.result) assert.ok(run.nextQuestion());
+            if (id === 5) {
+                if (run.unit.kind === 'identify') assert.ok(run.choose(run.puzzle.expectedClassification));
+                else { run.puzzle.answer = run.unit.target; assert.ok(run.submit()); }
+            } else if (run.unit.kind === 'choice') assert.ok(run.choose(run.puzzle.expectedChoice));
+            else { run.puzzle.answer = run.unit.expected; assert.ok(run.submit()); }
+        }
+        assert.ok(run.finished);
+        assert.ok(session.save());
+    }
+    let campaign = loadCampaign();
+    assert.deepEqual([5,6,7,8,9,10].filter(id => campaign.canEnter(id)), [5,8,10]);
+    finishLevel(campaign, 5);
+    campaign = loadCampaign();
+    assert.ok(campaign.canEnter(6));
+    assert.equal(campaign.canEnter(7), false);
+    finishLevel(campaign, 6);
+    finishLevel(campaign, 8);
+    campaign = loadCampaign();
+    assert.ok(campaign.canEnter(7));
+    assert.ok(campaign.canEnter(9));
+    assert.ok(campaign.canEnter(10));
 });
 test('lock messages name the actual blocking level in every language', () => {
     for (const code of ['en','de','es','ru','tr']) {

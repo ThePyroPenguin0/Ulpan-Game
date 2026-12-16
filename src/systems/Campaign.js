@@ -1,17 +1,18 @@
 // Campaign state is derived from level sessions, not stored a second time.
-// The registry can grow as later level mechanics are implemented.
+// Each level lists the completions it requires. Vocabulary stays sequential;
+// the other branches have independent entry requirements.
 export const LEVELS = Object.freeze([
-    { id: 1, requires: null, title: 'Vocabulary recognition', short: 'Recognition', tier: 'Vocabulary', scene: 'MatchingScene' },
-    { id: 2, requires: 1, title: 'Vocabulary reconstruction', short: 'Reconstruction', tier: 'Vocabulary', scene: 'AssemblyScene' },
-    { id: 3, requires: 2, title: 'Vocabulary production', short: 'Production', tier: 'Vocabulary', scene: 'ProductionScene' },
-    { id: 4, requires: 3, title: 'Contextual vocabulary', short: 'Context', tier: 'Vocabulary', scene: 'ContextualScene' },
-    { id: 5, requires: null, title: "Pi'el", short: "Pi'el", tier: 'Binyanim', scene: 'PielScene' },
-    { id: 6, requires: 5, title: "Pu'al", short: "Pu'al", tier: 'Binyanim', scene: 'PualScene' },
-    { id: 7, requires: 6, title: 'Pi’el, Pu’al and Hitpa’el', short: 'Binyanim review', tier: 'Binyanim', scene: 'HitpaelScene' },
-    { id: 8, requires: null, title: 'Sentence engineering', short: 'Sentence structure', tier: 'Grammar', scene: 'SentenceEngineeringScene' },
-    { id: 9, requires: 8, title: 'Connecting ideas', short: 'Connectives', tier: 'Grammar', scene: 'ConnectingIdeasScene' },
-    { id: 10, requires: null, title: 'Reading and application', short: 'Reading', tier: 'Application', scene: 'ReadingScene' }
-].map(Object.freeze));
+    { id: 1, requires: [], title: 'Vocabulary recognition', short: 'Recognition', tier: 'Vocabulary', scene: 'MatchingScene' },
+    { id: 2, requires: [1], title: 'Vocabulary reconstruction', short: 'Reconstruction', tier: 'Vocabulary', scene: 'AssemblyScene' },
+    { id: 3, requires: [1, 2], title: 'Vocabulary production', short: 'Production', tier: 'Vocabulary', scene: 'ProductionScene' },
+    { id: 4, requires: [1, 2, 3], title: 'Contextual vocabulary', short: 'Context', tier: 'Vocabulary', scene: 'ContextualScene' },
+    { id: 5, requires: [], title: "Pi'el", short: "Pi'el", tier: 'Binyanim', scene: 'PielScene' },
+    { id: 6, requires: [5], title: "Pu'al", short: "Pu'al", tier: 'Binyanim', scene: 'PualScene' },
+    { id: 7, requires: [6], title: 'Pi’el, Pu’al and Hitpa’el', short: 'Binyanim review', tier: 'Binyanim', scene: 'HitpaelScene' },
+    { id: 8, requires: [], title: 'Sentence engineering', short: 'Sentence structure', tier: 'Grammar', scene: 'SentenceEngineeringScene' },
+    { id: 9, requires: [8], title: 'Connecting ideas', short: 'Connectives', tier: 'Grammar', scene: 'ConnectingIdeasScene' },
+    { id: 10, requires: [], title: 'Reading and application', short: 'Reading', tier: 'Application', scene: 'ReadingScene' }
+].map(level => Object.freeze({ ...level, requires: Object.freeze(level.requires) })));
 
 const EMPTY = Object.freeze({ completed: false, mastered: false, started: false, stars: 0, coverage: null, bestEfficiency: null });
 
@@ -61,20 +62,9 @@ export class Campaign {
             return { level, ready, data, completed };
         });
         const byId = new Map(entries.map(entry => [entry.level.id, entry]));
-        // Follow only this level's prerequisite chain, including saved progress
-        // earned in debug mode. Independent branches never block each other.
-        const blockingLevel = level => {
-            const visited = new Set([level.id]);
-            let required = level.requires;
-            while (required != null) {
-                if (visited.has(required)) throw new Error('Circular level prerequisite.');
-                visited.add(required);
-                const entry = byId.get(required);
-                if (!entry?.completed) return required;
-                required = entry.level.requires;
-            }
-            return null;
-        };
+        // A completed Level 6 unlocks Level 7 even when Level 6 was played
+        // in debug mode. Only the listed completions are required.
+        const blockingLevel = level => level.requires.find(id => !byId.get(id)?.completed) ?? null;
         const levels = entries.map(({ level, ready, data, completed }) => {
             const blockingLevelId = blockingLevel(level);
             const progressionUnlocked = blockingLevelId === null;
