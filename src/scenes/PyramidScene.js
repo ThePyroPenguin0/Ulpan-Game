@@ -7,7 +7,7 @@ import { createAssemblySession } from '../systems/AssemblySession.js';
 import { createProductionSession } from '../systems/ProductionSession.js';
 import { createContextualSession } from '../systems/ContextualSession.js';
 import { createPielSession } from '../systems/PielSession.js';
-import { buildPualUnits, buildHitpaelUnits } from '../mechanics/AdvancedBinyanim.js';
+import { buildPualUnits, buildLevel7BinyanUnits } from '../mechanics/AdvancedBinyanim.js';
 import { createAdvancedBinyanSession } from '../systems/AdvancedBinyanSession.js';
 import { buildGrammarUnits } from '../mechanics/GrammarLevels.js';
 import { createGrammarSession } from '../systems/GrammarSession.js';
@@ -130,7 +130,9 @@ export default class PyramidScene extends Phaser.Scene {
 
                 const vocabulary=this.cache.json.get('vocabulary');
                 campaign.register(6,createAdvancedBinyanSession(6,buildPualUnits(vocabulary)));
-                campaign.register(7,createAdvancedBinyanSession(7,buildHitpaelUnits(vocabulary)));
+                campaign.register(7,createAdvancedBinyanSession(7,buildLevel7BinyanUnits(
+                    vocabulary, this.cache.json.get('piel-forms')
+                )));
 
                 campaign.register(8, createGrammarSession(8, buildGrammarUnits(vocabulary, 8)));
                 campaign.register(9, createGrammarSession(9, buildGrammarUnits(vocabulary, 9)));
@@ -482,7 +484,7 @@ export default class PyramidScene extends Phaser.Scene {
 
             const { ui } = this.locale;
             if (!level.unlocked) {
-                fitText(this.detail, ui.prerequisite(level.id));
+                fitText(this.detail, ui.prerequisite(level.id, level.blockingLevelId));
             } else if (!level.ready) {
                 fitText(this.detail, ui.upcoming(level.id, ui.levels[level.id].title));
             } else if (this.campaign.canEnter(level.id)) {

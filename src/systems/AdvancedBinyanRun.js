@@ -22,14 +22,36 @@ export class AdvancedBinyanRun {
         const mechanics=[...this.selector.mechanics.values()].map(m=>({id:m.id,weight:m.weight,itemIds:[...m.items.keys()]}));
         return assessMastery({history:this.recentAnswers,mechanics,completed:this.records.completedRuns>0||this.finished});
     }
+    selectNext(identifying){
+        const inStage=mechanicId=>identifying?mechanicId==='identify':mechanicId!=='identify';
+        if(!this.units.some(unit=>unit.practiceBinyan))return this.selector.select({allow:inStage});
+        // Balance completion across the three patterns and the mixed comparisons.
+        // A group on cooldown yields to the next eligible group.
+        const groups=new Map(), eligible=[];
+        for(const mechanic of this.selector.mechanics.values()){
+            if(!inStage(mechanic.id))continue;
+            for(const item of mechanic.items.values()){
+                const unit=this.byId.get(item.id), group=unit.practiceBinyan;
+                const count=groups.get(group)??{done:0,total:0};
+                count.total++;count.done+=Number(item.completed);groups.set(group,count);
+                if(!item.completed&&this.selector.metrics(mechanic.id,item.id).effective>0)eligible.push(unit);
+            }
+        }
+        const progress=unit=>{const group=groups.get(unit.practiceBinyan);return group.done/group.total;};
+        const lowest=Math.min(...eligible.map(progress));
+        const preferred=new Set(eligible.filter(unit=>progress(unit)===lowest).map(unit=>unit.id));
+        return this.selector.select({allow:(mechanicId,id)=>inStage(mechanicId)&&(!preferred.size||preferred.has(id))});
+    }
     nextQuestion(){
         if(this.puzzle&&(!this.puzzle.result||this.finished))return false;
         const identification=this.selector.mechanics.get('identify');
         const identifying=identification&&[...identification.items.values()].some(item=>!item.completed);
-        const next=this.selector.select({allow:mechanicId=>identifying?mechanicId==='identify':mechanicId!=='identify'});if(!next)return false;
+        const next=this.selectNext(identifying);if(!next)return false;
         const unit=this.byId.get(next.itemId);
         const expectedChoice=unit.classifications?.length?unit.classifications[Math.floor(this.random()*unit.classifications.length)]:unit.expected;
-        const available=unit.kind==='choice'?unit.choices.filter(row=>!unit.classifications||!['futureYou','futureShe'].includes(row.id)||row.id===expectedChoice).map(row=>row.id):null;
+        const available=unit.kind==='choice'?unit.choices.filter(row=>
+            (!unit.binyanClassification||(unit.allowedBinyanim??['piel','pual']).includes(row.id))&&
+            (!unit.classifications||!['futureYou','futureShe'].includes(row.id)||row.id===expectedChoice)).map(row=>row.id):null;
         const choices=available?shuffle(available,this.random):null;
         this.puzzle={unitId:unit.id,answer:'',result:null,choices,expectedChoice:unit.kind==='choice'?expectedChoice:null};
         this.selector.present(next.mechanicId,next.itemId);return true;
@@ -59,7 +81,12 @@ export class AdvancedBinyanRun {
         if(state.puzzle!==null){
             const u=byId.get(state.puzzle?.unitId),p=state.puzzle;
             const expectedChoiceValid=u?.kind==='choice'&&(u.classifications?.includes(p.expectedChoice)||(!u.classifications&&p.expectedChoice===u.expected));
-            const allowedChoiceIds=u?.kind==='choice'?u.choices.filter(row=>!u.classifications||!['futureYou','futureShe'].includes(row.id)||row.id===p.expectedChoice).map(row=>row.id):[];
+            // A migrated Level 6 question may still contain the original
+            // third choice. New binyan questions offer the two studied patterns.
+            const legacyBinyan=u?.binyanClassification&&p.choices?.includes('hitpael');
+            const allowedChoiceIds=u?.kind==='choice'?u.choices.filter(row=>
+                (!u.binyanClassification||legacyBinyan||(u.allowedBinyanim??['piel','pual']).includes(row.id))&&
+                (!u.classifications||!['futureYou','futureShe'].includes(row.id)||row.id===p.expectedChoice)).map(row=>row.id):[];
             const validChoices=u?.kind==='choice'&&expectedChoiceValid&&Array.isArray(p.choices)&&p.choices.length===allowedChoiceIds.length&&new Set(p.choices).size===p.choices.length&&p.choices.every(id=>allowedChoiceIds.includes(id));
             const validAnswer=u?.kind==='choice'?(p.answer===''||p.choices?.includes(p.answer)):(p.answer===''||/^[\u05D0-\u05EA ]+$/u.test(p.answer));
             if(!u||!validAnswer||(u.kind==='choice'&&!validChoices)|| (u.kind==='construct'&&(p.choices!==null||p.expectedChoice!==null))||typeof p.answer!=='string'||(p.result!==null&&(!p.result||typeof p.result.correct!=='boolean'||![0,100,125,150,175,200].includes(p.result.points)||p.result.correct!==(p.result.points>0)||p.result.correct!==(u.kind==='choice'?p.answer===p.expectedChoice:normalizeHebrewAnswer(p.answer)===normalizeHebrewAnswer(u.expected)))))throw new Error('Invalid saved advanced binyan question.');

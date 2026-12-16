@@ -30,13 +30,11 @@ The current sentence set is a bounded authored selection from the 128-entry curr
 
 ## Implementation 09 - Level 5 Pi’el
 
-Level 5 uses the nine Pi’el infinitives already identified in the curriculum. `data/piel-forms.json` records each verb’s root and four checked finite spellings: past first-person plural, present masculine singular, future masculine singular, and the shared future spelling for second-person masculine singular / third-person feminine singular. It does not infer forms from a conjugation pattern. The first three forms each have a recognition and production unit; the shared future spelling has a recognition unit, for 63 units total. Each recognition question shows the verb spelling without a subject pronoun. For the shared future spelling, one of its two valid readings is selected per question and the other is omitted from that question’s options. No Pi’el verbal nouns were added because the vocabulary data does not explicitly link a verbal noun to these nine entries.
+Level 5 uses the nine curriculum Pi’el verbs and their checked forms in `data/piel-forms.json`. The full inventory supplies alternative verbs for each grammatical slot. A correct answer covers a slot for its stage, regardless of which verb was used.
 
-The first stage asks the learner to classify a displayed form by tense and agreement. The construction stage then asks for past forms from root and grammar cues, present forms in a short context, and future masculine singular forms from a meaning cue plus sentence context. The prompts use grammatical descriptions rather than subject pronouns. Answers can be built with the on-screen Hebrew alphabet; niqqud is optional. Wrong answers earn no points and leave their unit incomplete. Correctly answering every unit completes the level; mastery remains a separate assessment.
+Recognition covers the 28 slots first, followed by construction of the 28 slots. The scheduler spreads attempts across the verbs and uses a different verb for construction of the same slot where possible. A perfect run takes 56 questions. Incorrect answers leave the slot incomplete and can add retries.
 
-Progress uses the independent `level5` save key and the shared adaptive selector, scoring, mastery, and campaign systems. `?debug=1` makes the implemented level playable without prior campaign completion.
-
-Automated checks: `node --test tests/*.test.mjs` passes. The documented `--experimental-default-type=module` option is unsupported by the installed Node.js v26 runtime; use the equivalent native test command. Browser rendering and mobile touch behavior still need a local play-through.
+Recognition prompts omit subject pronouns and offer only one reading of an ambiguous spelling. Construction uses the root, meaning and grammar cues with an on-screen Hebrew keyboard. Existing saves retain their answers and records. Mastery remains separate from completion.
 
 ## Implementation 10 - Level 6 Pu'al
 
@@ -44,13 +42,15 @@ Level 6 is anchored to seven transitive Pi'el infinitives already present in the
 
 The curriculum contains no standalone Pu'al infinitives, so the level teaches the passive pattern by pairing it with existing Pi'el verbs. It excludes Pi'el entries without a suitable passive use from the transformation set. Completion requires all 28 units to be answered correctly once. The level has an independent save key and content signature, uses shared positive-only scoring, adaptive weights and mastery assessment, and supports the existing `?debug=1` access.
 
-## Implementation 11 - Level 7 Hitpa'el
+## Implementation 11 - Level 7 Binyanim review
 
-Level 7 covers all eight Hitpa'el infinitives in the curriculum. It includes binyan identification, future-form tense/agreement identification, independent present-form construction, infinitive construction from the root, explicit root-to-Hitpa'el transformation, and three contextual same-root comparisons across Pi'el, Pu'al and Hitpa'el. For the shared future spelling, second-person masculine and third-person feminine interpretations are separate answers, with only one shown in each question. Binyan comparison translations and short grammatical explanations appear only after the player answers. The comparison uses the GDD's שפר example; no infinitive is added to the vocabulary database.
+Level 7 revisits Pi’el, Pu’al and Hitpa’el. It uses all nine curriculum Pi’el verbs, the seven reviewed Pu’al counterparts from Level 6, and all eight Hitpa’el verbs. Players identify the binyan of a written form and construct requested conjugations. The Hitpa’el future agreement and root-transformation exercises remain in the pool, along with three contextual comparisons.
 
-Identification questions are completed before the adaptive mix of construction, transformation and comparison. Completion requires all 35 units to be answered correctly once. Progress uses a separate save key and content signature; mastery remains separate from campaign unlocks. Both levels are registered in normal sequential progression and are playable directly with `?debug=1`.
+Recognition comes first. The scheduler balances completed coverage across the three binyanim and the mixed comparisons where cooldown permits. Shared future spellings retain separate second-person masculine and third-person feminine choices, with only one shown per question.
 
-Automated checks: `node --test tests/*.test.mjs` passes. The documented `--experimental-default-type=module` flag is unsupported by the installed Node.js v26 runtime, so use the equivalent native test command. Browser rendering, right-to-left layout on mobile, and touch controls still need a local play-through.
+Completion requires all 67 units to be answered correctly once. Existing Level 7 progress is migrated to the expanded pool when possible, retaining the original save. Mastery remains separate from campaign unlocks. The level supports `?debug=1`.
+
+Automated checks use `node --test tests/*.test.mjs`. Browser rendering and touch controls still need a local play-through.
 
 ## Implementation 12 - Level 8 sentence engineering
 
@@ -79,3 +79,19 @@ Automated checks: `node --test tests/*.test.mjs` passes. Browser rendering and m
 ## Level 2 letter hints
 
 Intermediate and advanced puzzles offer a reusable Hint button. Each click fixes the first unresolved Hebrew letter. Spaces between words are placed automatically as needed. Hints update the selected tiles and save normally, without changing score, streak, coverage, or adaptive weights. Submitting the completed answer follows the usual scoring and proficiency rules. Guided puzzles retain their existing first-letter clue.
+
+## Vocabulary scheduling and Binyan practice
+
+Levels 1–4 now give unseen words a 1.7× selection multiplier and words last answered incorrectly a 2.5× multiplier. Coverage urgency grows at 0.35 per question, and the overdue threshold is 75% of the pool size. Incorrect answers increase item weight by 0.20. The existing cooldown and weight bounds still apply.
+
+Level 5 requires one correct recognition and one correct construction for each of 28 grammatical slots. The nine verbs provide alternatives for those slots. The scheduler spreads attempts across verbs, and shared spellings have only one valid reading among the choices. A perfect run takes 56 questions.
+
+The explicit spelling inventory in `data/piel-forms.json` was checked against the [Pealim conjugation tables](https://www.pealim.com/). Level 6 now presents active and passive words and asks players to choose their binyan. Meanings appear after the answer. Earlier Level 5 and 6 saves are migrated when possible, with their original storage entries retained.
+
+Run `node --test tests/*.test.mjs` for automated checks. Browser layout and touch interaction still need a local play-through.
+
+## Campaign prerequisites
+
+Levels 1, 5, 8, and 10 are available immediately. Levels 2–4 unlock in order after completing the preceding vocabulary level. Level 5 unlocks 6, and 6 unlocks 7. Level 8 unlocks 9. Each branch uses completion rather than mastery.
+
+The level definitions hold the prerequisites. The pyramid uses them for both card availability and localized lock messages. Existing saves and debug access remain available.

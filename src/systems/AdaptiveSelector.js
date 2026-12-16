@@ -1,5 +1,10 @@
 // Pure adaptive scheduling. No Phaser, browser storage, or wall-clock dependency.
 export const DEFAULT_WEIGHTS = Object.freeze({ initial: 1, correct: -0.05, incorrect: 0.10, min: 0.5, max: 2 });
+// Early vocabulary levels prioritize first exposure and the most recent mistake.
+export function earlyLevelScheduling(total) {
+    return { coverageRate: 0.35, overdueAfter: Math.max(4, Math.ceil(total * 0.75)),
+        unseenMultiplier: 1.7, retryMultiplier: 2.5, itemSettings: { incorrect: 0.20 } };
+}
 export function adjustWeight(weight, correct, settings = DEFAULT_WEIGHTS) {
     if (typeof correct !== 'boolean') throw new TypeError('Expected a boolean answer.');
     const next = weight + (correct ? settings.correct : settings.incorrect);
@@ -20,14 +25,41 @@ export function weightedPick(candidates, random = Math.random) {
     return eligible.at(-1).value;
 }
 
+// Preserve attempts and coverage when a level adds curriculum units.
+export function extendAdaptiveState(pools, legacyPools, state) {
+    new AdaptiveSelector(legacyPools).restoreState(state);
+    const next = new AdaptiveSelector(pools).exportState();
+    next.clock = state.clock;
+    next.lastByItem = structuredClone(state.lastByItem);
+    for (const old of state.mechanics) {
+        const group = next.mechanics.find(m => m.id === old.id);
+        if (!group) throw new Error('Unknown saved mechanic.');
+        group.weight = old.weight;
+        for (const row of old.items) {
+            const index = group.items.findIndex(item => item.id === row.id);
+            if (index < 0) throw new Error('Unknown saved item.');
+            group.items[index] = structuredClone(row);
+        }
+    }
+    return next;
+}
+
+export function unitPools(units) {
+    return [...new Set(units.map(unit => unit.mechanic))].map(id => ({
+        id, itemIds: units.filter(unit => unit.mechanic === id).map(unit => unit.id)
+    }));
+}
+
 // IDs are scoped by mechanic; the same word may be recognized well but spelled poorly.
 // Pools: [{ id: 'matching', itemIds: ['word_1', ...] }].
 export class AdaptiveSelector {
-    constructor(pools, { random = Math.random, itemSettings = {}, mechanicSettings = {}, coverageRate = 0.10, overdueAfter = null, previous = null } = {}) {
+    constructor(pools, { random = Math.random, itemSettings = {}, mechanicSettings = {}, coverageRate = 0.10, overdueAfter = null, unseenMultiplier = 1, retryMultiplier = 1, previous = null } = {}) {
         this.random = random;
         this.itemSettings = { ...DEFAULT_WEIGHTS, ...itemSettings };
         this.mechanicSettings = { ...DEFAULT_WEIGHTS, ...mechanicSettings };
         this.coverageRate = coverageRate;
+        this.unseenMultiplier = unseenMultiplier;
+        this.retryMultiplier = retryMultiplier;
         this.clock = 0; // number of submitted answers in this level run
         this.mechanics = new Map();
         this.lastByItem = new Map(); // cross-mechanic recency, within this selector
@@ -40,7 +72,7 @@ export class AdaptiveSelector {
                 weight: restored(old?.weight, this.mechanicSettings),
                 items: new Map(pool.itemIds.map(id => [id, {
                     id, weight: restored(old?.items?.find(i => i.id === id)?.weight, this.itemSettings),
-                    completed: false, presentedAt: null, attempts: 0, correct: 0
+                    completed: false, presentedAt: null, attempts: 0, correct: 0, lastAnswerCorrect: null
                 }]))
             });
         }
@@ -59,7 +91,8 @@ export class AdaptiveSelector {
         const last = this.lastByItem.get(itemId);
         const recency = last === undefined ? 1 : recencyMultiplier(this.clock - last);
         const coverage = item.completed ? 1 : 1 + this.coverageRate * age;
-        return { age, recency, coverage, effective: item.weight * recency * coverage,
+        const priority = item.attempts === 0 ? this.unseenMultiplier : item.lastAnswerCorrect === false ? this.retryMultiplier : 1;
+        return { age, recency, coverage, priority, effective: item.weight * recency * coverage * priority,
             overdue: !item.completed && age >= this.overdueAfter };
     }
     // Filter permits board-specific constraints, e.g. no duplicate visible translations.
@@ -99,6 +132,7 @@ export class AdaptiveSelector {
         item.weight = adjustWeight(item.weight, correct, this.itemSettings);
         mechanic.weight = adjustWeight(mechanic.weight, correct, this.mechanicSettings);
         item.attempts++;
+        item.lastAnswerCorrect = correct;
         if (correct) { item.correct++; item.completed = true; }
         this.clock++;
         this.lastByItem.set(itemId, this.clock); // feedback/answer starts cooldown anew
@@ -138,7 +172,11 @@ export class AdaptiveSelector {
                     (row.attempts && row.presentedAt === null)) throw new Error('Invalid item save.');
                 seen.add(row.id);
                 attempts += row.attempts;
-                Object.assign(item, { weight: row.weight, attempts: row.attempts, correct: row.correct, completed: row.completed, presentedAt: row.presentedAt });
+                if (row.lastAnswerCorrect !== undefined && row.lastAnswerCorrect !== null && typeof row.lastAnswerCorrect !== 'boolean') throw new Error('Invalid saved answer status.');
+                const lastAnswerCorrect = row.lastAnswerCorrect ?? (row.attempts === 0 ? null : row.correct === 0 ? false : row.correct === row.attempts ? true : null);
+                if ((!row.attempts && lastAnswerCorrect !== null) || (lastAnswerCorrect === true && !row.correct) ||
+                    (lastAnswerCorrect === false && row.correct === row.attempts)) throw new Error('Inconsistent saved answer status.');
+                Object.assign(item, { weight: row.weight, attempts: row.attempts, correct: row.correct, completed: row.completed, presentedAt: row.presentedAt, lastAnswerCorrect });
             }
         }
         if (attempts !== state.clock) throw new Error('Inconsistent saved attempt count.');

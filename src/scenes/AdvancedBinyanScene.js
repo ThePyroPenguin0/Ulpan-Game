@@ -1,6 +1,7 @@
 import { bindViewport,textResolution,fitText } from '../utils/Viewport.js';
 import { getLocale } from '../i18n/index.js';
 import { createLevelHud } from './LevelHud.js';
+import { formatPielForm } from '../mechanics/Piel.js';
 
 const Phaser=window.Phaser;
 const ALPHABET=[...'אבגדהוזחטיכלמנסעפצקרשת'];
@@ -34,18 +35,21 @@ class AdvancedBinyanScene extends Phaser.Scene{
         this.label(480,116,stage,14,'#739fd2',true,920);
         const isHebrew=/[\u05D0-\u05EA]/u.test(unit.question);
         this.label(480,155,unit.question,unit.question.length>46?23:31,'#f4f7fb',true,900);
-        this.label(480,199,unit.clue,17,'#a9c4d8',true,900);
-        if(unit.item)this.label(480,229,this.locale.meanings(unit.item).join(' / '),16,'#a9c4d8',true,860);
-        if(unit.data?.item)this.label(480,229,this.locale.meanings(unit.data.item).join(' / '),16,'#a9c4d8',true,860);
+        const clue=unit.binyanClassification?ui.advancedIdentifyBinyan:unit.binyanConstruction
+            ?ui.advancedBuildBinyan(ui.advancedBinyanNames[unit.practiceBinyan],formatPielForm(unit.formCue,ui.pielGrammar)):unit.clue;
+        this.label(480,199,clue,17,'#a9c4d8',true,900);
+        if(unit.item&&(!unit.binyanClassification||p.result))this.label(480,229,this.locale.meanings(unit.item).join(' / '),16,'#a9c4d8',true,860);
+        if(unit.data?.item&&(!unit.binyanClassification||p.result))this.label(480,229,this.locale.meanings(unit.data.item).join(' / '),16,'#a9c4d8',true,860);
         if(unit.kind==='choice'){
             const options=p.choices.map(id=>unit.choices.find(row=>row.id===id)).filter(Boolean);
             options.forEach((option,index)=>{
                 const y=281+index*54;
-                const optionText=unit.formClassification?ui.pielFormNames[option.id]:(isHebrew?isolate(option.text):option.text);
+                const optionText=unit.binyanClassification?ui.advancedBinyanNames[option.id]:unit.formClassification?ui.pielFormNames[option.id]:(isHebrew?isolate(option.text):option.text);
                 this.button(480,y,720,45,optionText,()=>this.change(()=>this.run.choose(option.id)),{dynamic:true,size:unit.comparison?24:20});
-                if(p.result)this.label(480,y+25,option.translation+(option.explanation?` — ${option.explanation}`:''),13,'#a9c4d8',true,800);
+                if(p.result&&!unit.binyanClassification&&option.translation)this.label(480,y+25,option.translation+(option.explanation?` - ${option.explanation}`:''),13,'#a9c4d8',true,800);
             });
             if(p.result){
+                if(unit.binyanClassification)this.label(480,420,`${ui.advancedCorrect}: ${ui.advancedBinyanNames[unit.expected]}`,17,'#f4f7fb',true,850);
                 const correct=p.result.correct?ui.advancedSuccess(p.result.points):ui.advancedRetry;
                 this.label(480,453,correct,18,p.result.correct?'#a5ecc0':'#f3d5a4',true,850);
                 if(unit.comparison)this.label(480,478,ui.advancedTranslations,13,'#a9c4d8',true,800);

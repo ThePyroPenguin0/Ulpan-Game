@@ -1,5 +1,5 @@
 import { ScoreManager } from './ScoreManager.js';
-import { AdaptiveSelector } from './AdaptiveSelector.js';
+import { AdaptiveSelector, earlyLevelScheduling } from './AdaptiveSelector.js';
 import { assessMastery } from './Mastery.js';
 import { makePuzzle, chooseDifficulty, answerText, normalizeWord, checkPuzzle, canUseLetterHint, fillLetterHint } from '../mechanics/LetterAssembly.js';
 
@@ -12,7 +12,7 @@ export class AssemblyRun {
         this.items = items;
         this.byId = new Map(items.map(i => [i.id, i]));
         this.random = random;
-        this.selector = new AdaptiveSelector([{ id: ASSEMBLY, itemIds: items.map(i => i.id) }], { previous: previousWeights, random });
+        this.selector = new AdaptiveSelector([{ id: ASSEMBLY, itemIds: items.map(i => i.id) }], { ...earlyLevelScheduling(items.length), previous: previousWeights, random });
         this.score = new ScoreManager();
         this.records = records ? structuredClone(records) : emptyRecords();
         this.recentAnswers = recentAnswers.map(a => ({ ...a }));

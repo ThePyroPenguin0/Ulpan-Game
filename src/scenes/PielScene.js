@@ -1,6 +1,7 @@
 import { bindViewport, textResolution, fitText } from '../utils/Viewport.js';
 import { getLocale } from '../i18n/index.js';
 import { createLevelHud } from './LevelHud.js';
+import { formatPielForm } from '../mechanics/Piel.js';
 
 const Phaser = window.Phaser;
 const isolate = text => `\u2067${text}\u2069`;
@@ -64,22 +65,15 @@ export default class PielScene extends Phaser.Scene {
             this.label(480, 148, ui.pielIdentifyPrompt, 18, '#a9c4d8', true, 900);
             this.label(480, 184, isolate(unit.target), 34, '#f4f7fb', true, 870);
             this.label(480, 223, meanings(unit.item).join(' / '), 18, '#a9c4d8', true, 870);
-        } else if (unit.form === 'pastWe') {
-            this.label(480, 146, ui.pielAssistedPrompt, 18, '#a9c4d8', true, 900);
-            this.label(480, 177, `${ui.pielRoot}: ${isolate(unit.root.join(' · '))}`, 22, '#f4f7fb', true, 870);
-            this.label(480, 208, ui.pielPastFrame, 21, '#f4f7fb', true, 870);
-            this.label(480, 238, meanings(unit.item).join(' / '), 17, '#a9c4d8', true, 870);
         } else {
-            this.label(480, 146, unit.form === 'presentHe' ? ui.pielContextPrompt : ui.pielIndependentPrompt, 18, '#a9c4d8', true, 900);
-            const frame = unit.form === 'presentHe' ? ui.pielPresentFrame : ui.pielFutureFrame;
-            this.label(480, 180, isolate(frame), 29, '#f4f7fb', true, 870);
-            this.label(480, 211, unit.form === 'presentHe' ? ui.pielPresentCue : ui.pielFutureCue, 16, '#a9c4d8', true, 870);
+            this.label(480, 146, ui.pielGrammar.build, 18, '#a9c4d8', true, 900);
+            this.label(480, 177, ui.pielRoot + ': ' + isolate(unit.root.join('\u05be')), 22, '#f4f7fb', true, 870);
+            this.label(480, 208, formatPielForm(unit.classification, ui.pielGrammar), 19, '#f4f7fb', true, 870);
             this.label(480, 238, meanings(unit.item).join(' / '), 17, '#a9c4d8', true, 870);
         }
-
         if (unit.kind === 'identify') {
             if (puzzle.result) {
-                const correctForm = ui.pielFormNames[puzzle.expectedClassification];
+                const correctForm = formatPielForm(puzzle.expectedClassification, ui.pielGrammar);
                 this.label(480, 293, puzzle.result.correct ? ui.pielSuccess(puzzle.result.points) : ui.pielRetry, 20, puzzle.result.correct ? '#a5ecc0' : '#f3d5a4', true);
                 this.label(480, 333, `${ui.pielCorrectClassification}: ${correctForm}`, 20, '#f4f7fb', true);
                 this.button(480, 475, 240, 40, ui.nextQuestion, () => this.advance(), { dynamic: true, size: 20 });
@@ -87,14 +81,14 @@ export default class PielScene extends Phaser.Scene {
                 puzzle.choiceKeys.forEach((form, index) => {
                     const x = 350 + (index % 2) * 260;
                     const y = 337 + Math.floor(index / 2) * 59;
-                    this.button(x, y, 244, 53, ui.pielFormNames[form], () => this.change(() => this.run.choose(form)), { dynamic: true, size: 16 });
+                    this.button(x, y, 244, 53, formatPielForm(form, ui.pielGrammar), () => this.change(() => this.run.choose(form)), { dynamic: true, size: 16 });
                 });
             }
             return;
         }
 
         const answer = puzzle.answer || '.';
-        const boxY = unit.form === 'pastWe' ? 269 : 272;
+        const boxY = 272;
         const answerBox = this.add.rectangle(480, boxY, 520, 43, 0x202f40).setStrokeStyle(1, C.border);
         this.dynamic.push(answerBox);
         this.label(480, boxY, isolate(answer), 27, puzzle.result?.correct ? '#a5ecc0' : '#f4f7fb', true, 500);
@@ -105,7 +99,7 @@ export default class PielScene extends Phaser.Scene {
             this.button(480, 489, 240, 40, this.run.finished ? ui.replay : ui.nextQuestion, () => this.advance(), { dynamic: true, size: 20 });
             return;
         }
-        const startY = unit.form === 'pastWe' ? 330 : 320;
+        const startY = 320;
         for (let row = 0; row < 3; row++) {
             const letters = ALPHABET.slice(row * 9, row * 9 + 9);
             letters.forEach((letter, column) => {

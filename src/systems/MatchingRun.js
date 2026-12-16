@@ -1,6 +1,6 @@
 import { ScoreManager } from './ScoreManager.js';
 import { assessMastery } from './Mastery.js';
-import { AdaptiveSelector } from './AdaptiveSelector.js';
+import { AdaptiveSelector, earlyLevelScheduling } from './AdaptiveSelector.js';
 import { MatchingBoard } from '../mechanics/Matching.js';
 import { makeAdaptiveBoard } from '../mechanics/AdaptiveMatching.js';
 
@@ -15,7 +15,7 @@ export class MatchingRun {
     constructor(items, { previousWeights = null, records = null, recentAnswers = [], random = Math.random } = {}) {
         this.items = items;
         this.random = random;
-        this.selector = new AdaptiveSelector([{ id: MECHANIC, itemIds: items.map(i => i.id) }], { previous: previousWeights, random });
+        this.selector = new AdaptiveSelector([{ id: MECHANIC, itemIds: items.map(i => i.id) }], { ...earlyLevelScheduling(items.length), previous: previousWeights, random });
         this.score = new ScoreManager();
         this.board = null;
         this.boardIndex = 0;

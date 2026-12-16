@@ -8,6 +8,7 @@ import { productionMessages } from './production.js';
 import { contextualMessages } from './contextual.js';
 import { brandingMessages } from './branding.js';
 import { pielMessages } from './piel.js';
+import { pielGrammar } from './pielGrammar.js';
 import { advancedBinyanMessages } from './advancedBinyan.js';
 import { grammarMessages } from './grammar.js';
 
@@ -20,7 +21,8 @@ export function getLocale(registry) {
     const code = isLanguage(current) ? current : loadLanguage();
     if (current !== code) registry.set(key, code);
     const ui = { ...messages[code], ...productionMessages[code], ...contextualMessages[code], ...pielMessages[code], ...advancedBinyanMessages[code], ...grammarMessages[code], ...brandingMessages[code] };
-    ui.levels = { ...messages[code].levels, ...grammarMessages[code].levels };
+    ui.pielGrammar = pielGrammar[code];
+    ui.levels = { ...messages[code].levels, ...advancedBinyanMessages[code].levels, ...grammarMessages[code].levels };
     return {
         code,
         name: languageName(code),

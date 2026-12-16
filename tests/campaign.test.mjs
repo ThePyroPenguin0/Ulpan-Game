@@ -5,6 +5,7 @@ import { Campaign, LEVELS } from '../src/systems/Campaign.js';
 import { createMatchingSession } from '../src/systems/MatchingSession.js';
 import { SaveStore, contentSignature } from '../src/systems/SaveStore.js';
 import { MatchingRun } from '../src/systems/MatchingRun.js';
+import { getLocale } from '../src/i18n/index.js';
 const data = JSON.parse(readFileSync(new URL('../data/vocabulary.json', import.meta.url), 'utf8'));
 const memory = () => { const map = new Map(); return { getItem: k => map.get(k) ?? null, setItem: (k,v) => map.set(k,v), removeItem: k => map.delete(k), map }; };
 function setup(storage = memory()) {
@@ -23,13 +24,14 @@ function complete(run) {
 }
 const status = (campaign, id) => campaign.snapshot().levels.find(l => l.id === id);
 
-test('fresh campaign has ten levels with only level 1 playable', () => {
+test('fresh campaign unlocks the start of each independent branch', () => {
     const {campaign, storage} = setup();
     const state = campaign.snapshot();
     assert.equal(state.total,10); assert.equal(state.implementedCount,1);
     assert.equal(state.completedCount,0); assert.equal(status(campaign,1).status,'available');
     assert.deepEqual(state.levels.filter(l => l.canEnter).map(l => l.id),[1]);
-    assert.ok(state.levels.slice(1).every(l => l.status === 'locked'));
+    assert.deepEqual(state.levels.filter(l => l.unlocked).map(l => l.id),[1,5,8,10]);
+    assert.deepEqual(state.levels.filter(l => l.status === 'locked').map(l => l.id),[2,3,4,6,7,9]);
     assert.equal(storage.map.size,0);
 });
 test('opening an untouched level does not count as attempted or complete', () => {
@@ -45,7 +47,7 @@ test('attempts make a level in progress without unlocking successors', () => {
     assert.equal(status(campaign,1).coverage.done,0);
     assert.equal(status(campaign,2).unlocked,false);
 });
-test('completion unlocks exactly the next level, which remains unimplemented', () => {
+test('completion unlocks the next vocabulary level even if its scene is unregistered', () => {
     const {campaign,session} = setup(); complete(session.start()); session.save();
     assert.equal(campaign.snapshot().completedCount,1);
     assert.equal(status(campaign,1).stars,3);
@@ -98,7 +100,50 @@ test('corrupt save is not overwritten and does not unlock levels', () => {
     restored.session.start().nextBoard(); assert.equal(restored.session.save(),false);
     assert.equal(storage.getItem(session.store.key),'not json'); assert.equal(status(restored.campaign,2).unlocked,false);
 });
-test('future implemented levels can register and launch only in sequential order', () => {
+test('each branch follows its own prerequisites without requiring mastery', () => {
+    const campaign = new Campaign();
+    const progress = new Map(LEVELS.map(l => [l.id, { started: false, completed: false, mastered: false, stars: 0 }]));
+    for (const level of LEVELS) campaign.register(level.id, { summary: () => progress.get(level.id) });
+    const playable = () => campaign.snapshot().levels.filter(l => l.canEnter).map(l => l.id);
+    assert.deepEqual(playable(),[1,5,8,10]);
+    progress.get(5).started = true;
+    assert.equal(campaign.canEnter(6),false);
+    progress.get(5).completed = true;
+    assert.deepEqual(playable(),[1,5,6,8,10]);
+    progress.get(6).completed = true;
+    progress.get(8).completed = true;
+    assert.deepEqual(playable(),[1,5,6,7,8,9,10]);
+    assert.equal(status(campaign,9).blockingLevelId,null);
+    progress.get(1).completed = true;
+    assert.deepEqual(playable(),[1,2,5,6,7,8,9,10]);
+    progress.get(2).completed = true;
+    assert.equal(campaign.canEnter(3),true);
+    assert.equal(campaign.canEnter(4),false);
+    progress.get(3).completed = true;
+    assert.equal(campaign.canEnter(4),true);
+    assert.ok(campaign.snapshot().levels.every(l => l.canEnter));
+});
+test('out-of-order saved progress cannot bypass a missing prerequisite', () => {
+    const campaign = new Campaign();
+    for (const level of LEVELS) campaign.register(level.id, { summary: () => ({
+        completed: [3,6,8].includes(level.id), mastered: false, started: false, stars: 0
+    }) });
+    assert.equal(campaign.canEnter(4),false);
+    assert.equal(status(campaign,4).blockingLevelId,2);
+    assert.equal(campaign.canEnter(7),false);
+    assert.equal(status(campaign,7).blockingLevelId,5);
+    assert.equal(campaign.canEnter(9),true);
+    assert.equal(campaign.canEnter(10),true);
+});
+test('lock messages name the actual blocking level in every language', () => {
+    for (const code of ['en','de','es','ru','tr']) {
+        const ui = getLocale({ get: () => code, set() {} }).ui;
+        const message = ui.prerequisite(7,5);
+        assert.ok(message.includes('5'));
+        assert.ok(message.includes('7'));
+    }
+});
+test('registered scenes can launch as their prerequisites are completed', () => {
     const levels = LEVELS.map(l => ({...l,scene:`Scene${l.id}`})); const c=new Campaign(levels);
     const results = new Map();
     for(const l of levels){ results.set(l.id,{started:false,completed:false,mastered:false,stars:0}); c.register(l.id,{summary:()=>results.get(l.id)}); }

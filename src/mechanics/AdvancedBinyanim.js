@@ -1,4 +1,5 @@
 import { normalizeWord } from './LetterAssembly.js';
+import { buildPielUnits } from './Piel.js';
 
 // Every Pu'al row is anchored to an existing Pi'el curriculum infinitive. The
 // sentence examples use ordinary curriculum vocabulary and each passive form
@@ -38,7 +39,11 @@ export function buildPualUnits(vocabulary) {
         if(!item||item.partOfSpeech!=='verb'||item.verbForm!=='infinitive'||item.binyan!=='piel'||item.hebrew!==pair.infinitive) throw new Error(`Invalid Pu'al source verb: ${pair.itemId}`);
         const data={...pair,item};
         const verbOptions=[choice('piel',pair.active,'active: '+pair.activeMeaning,'Pi’el'),choice('pual',pair.passive,'passive: '+pair.passiveMeaning,'Pu’al'),choice('hitpael','השתפר','got better','Hitpa’el')];
-        units.push({id:`identify:${pair.itemId}`,mechanic:'identify',kind:'choice',data,question:pair.passive,clue:'Identify its binyan.',choices:[...verbOptions],expected:'pual'});
+        const binyanOptions=[choice('piel','Pi’el',''),choice('pual','Pu’al',''),choice('hitpael','Hitpa’el','')];
+        const identify={mechanic:'identify',kind:'choice',data,clue:'Identify its binyan.',choices:binyanOptions,
+            binyanClassification:true,legacyChoices:verbOptions};
+        units.push({...identify,id:`identify:${pair.itemId}`,question:pair.passive,expected:'pual'});
+        units.push({...identify,id:`identify-active:${pair.itemId}`,question:pair.active,expected:'piel',additionalIdentification:true});
         const forward=[choice('expected',pair.passiveSentence,pair.passiveMeaning),choice('wrong',pair.activeSentence,pair.activeMeaning),choice('agent',pair.passiveSentence.replace(/ על ידי .+\.$/u,'.'),pair.passiveMeaning+' (agent omitted)')];
         units.push({id:`transform-to-passive:${pair.itemId}`,mechanic:'transform',kind:'choice',data,question:pair.activeSentence,clue:'Transform to passive; preserve the meaning and include the agent.',choices:forward,expected:'expected'});
         const reverse=[choice('expected',pair.reverseActive,pair.activeMeaning),choice('wrong',pair.passiveSentence,pair.passiveMeaning),choice('altered',pair.reverseActive.replace('את ',''),pair.activeMeaning+' (object omitted)')];
@@ -69,6 +74,51 @@ export function buildHitpaelUnits(vocabulary) {
         ['compare-change','המצב ___ עם הזמן.','hitpael']
     ]) units.push({id,mechanic:'compare',kind:'choice',question,clue:'Choose the form that fits the meaning of the sentence.',choices:compareOptions,expected,comparison:true});
     return units;
+}
+
+// Level 7 revisits the three studied binyanim using the same curriculum forms
+// as Levels 5 and 6. The original Hitpa'el units retain their IDs for saves.
+export function buildLevel7BinyanUnits(vocabulary, pielForms) {
+    const original = buildHitpaelUnits(vocabulary).map(unit => ({
+        ...unit,
+        practiceBinyan: unit.comparison ? 'mixed' : 'hitpael',
+        ...(unit.id.startsWith('identify:') ? {
+            binyanClassification: true,
+            allowedBinyanim: ['piel', 'pual', 'hitpael']
+        } : {})
+    }));
+    const piel = buildPielUnits(vocabulary, pielForms)
+        .filter(unit => unit.kind === 'construct' && unit.classification === 'pastHe');
+    const binyanChoices = [choice('piel', 'Pi’el', ''), choice('pual', 'Pu’al', ''), choice('hitpael', 'Hitpa’el', '')];
+    const added = [];
+    const identify = (binyan, item, question) => {
+        added.push({
+            id: 'identify-' + binyan + ':' + item.id, mechanic: 'identify', kind: 'choice',
+            item, question, expected: binyan,
+            clue: 'Choose the binyan marked by this form.', choices: binyanChoices,
+            binyanClassification: true, allowedBinyanim: ['piel', 'pual', 'hitpael'],
+            practiceBinyan: binyan, additionalPractice: true
+        });
+    };
+    const construct = (binyan, item, question, expected, formCue) => {
+        added.push({
+            id: 'construct-' + binyan + ':' + item.id, mechanic: 'construct', kind: 'construct',
+            item, question, expected, formCue, practiceBinyan: binyan,
+            binyanConstruction: true, additionalPractice: true
+        });
+    };
+    for (const unit of piel) {
+        identify('piel', unit.item, unit.target);
+        construct('piel', unit.item, unit.item.hebrew, unit.target, 'pastHe');
+    }
+    for (const pair of PUAL_PAIRS) {
+        const item = piel.find(unit => unit.itemId === pair.itemId)?.item;
+        if (!item || item.hebrew !== pair.infinitive) throw new Error('Invalid Level 7 Pu’al source.');
+        identify('pual', item, pair.passive);
+        // The first reviewed passive is future; the remaining forms are past.
+        construct('pual', item, pair.infinitive, pair.passive, pair.itemId === PUAL_PAIRS[0].itemId ? 'futureHe' : 'pastHe');
+    }
+    return [...original, ...added];
 }
 
 export function normalizeHebrewAnswer(value){return clean(value);}

@@ -31,7 +31,7 @@ test('partial board restores score, solved tiles, feedback-assistance flags, wei
     const {store,load}=setup(); const run=newRun(); const [a,b,c]=run.board.remaining;
     run.attempt(a,a); run.attempt(b,c); assert.ok(store.save(run.exportState()));
     const restored=load().value; assert.deepEqual(restored.exportState(),run.exportState());
-    assert.equal(restored.board.remaining.has(a),false); assert.equal(restored.selector.getItem('matching',b).weight,1.1);
+    assert.equal(restored.board.remaining.has(a),false); assert.equal(restored.selector.getItem('matching',b).weight,1.2);
     assert.equal(restored.attempt(b,b).assisted,true);
     assert.equal(restored.score.attempts,3); assert.equal(restored.score.score,200);
 });

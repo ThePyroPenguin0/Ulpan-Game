@@ -1,8 +1,7 @@
 import { ScoreManager } from './ScoreManager.js';
 import { AdaptiveSelector } from './AdaptiveSelector.js';
 import { assessMastery } from './Mastery.js';
-import { PIEL_FORM_CHOICES, PIEL_FORM_CHOICES_BASE, PIEL_FUTURE_AMBIGUOUS_CHOICES, answerMatches } from '../mechanics/Piel.js';
-import { shuffle } from '../mechanics/Matching.js';
+import { PIEL_FORM_CHOICES, makePielChoices, validPielChoices, answerMatches } from '../mechanics/Piel.js';
 
 const IDENTIFY = 'identify';
 const CONSTRUCT = 'construct';
@@ -15,6 +14,12 @@ export class PielRun {
     constructor(units, { previousWeights = null, records = null, recentAnswers = [], random = Math.random } = {}) {
         this.units = units;
         this.byId = new Map(units.map(unit => [unit.id, unit]));
+        this.slots = new Map();
+        for (const unit of units) {
+            const key = unit.mechanic + ':' + unit.classification;
+            if (!this.slots.has(key)) this.slots.set(key, { mechanic: unit.mechanic, units: [] });
+            this.slots.get(key).units.push(unit);
+        }
         this.random = random;
         const pools = [IDENTIFY, CONSTRUCT].map(id => ({ id, itemIds: units.filter(unit => unit.mechanic === id).map(unit => unit.id) }));
         this.selector = new AdaptiveSelector(pools, { previous: previousWeights, random });
@@ -24,26 +29,49 @@ export class PielRun {
         this.puzzle = null;
     }
     get unit() { return this.puzzle ? this.byId.get(this.puzzle.unitId) : null; }
-    get finished() { return Boolean(this.puzzle?.result) && this.selector.completed; }
+    coveredSlots() {
+        return new Set([...this.slots].filter(([, slot]) => slot.units.some(unit =>
+            this.selector.getItem(unit.mechanic, unit.id).completed)).map(([key]) => key));
+    }
+    get coverage() { return { done: this.coveredSlots().size, total: this.slots.size }; }
+    get finished() { return Boolean(this.puzzle?.result) && this.coveredSlots().size === this.slots.size; }
     get assessment() {
         const mechanics = [...this.selector.mechanics.values()].map(mechanic => ({ id: mechanic.id, weight: mechanic.weight, itemIds: [...mechanic.items.keys()] }));
         return assessMastery({ history: this.recentAnswers, mechanics, completed: this.records.completedRuns > 0 || this.finished });
     }
     nextQuestion() {
         if (this.puzzle && (!this.puzzle.result || this.finished)) return false;
-        const identify = this.selector.mechanics.get(IDENTIFY);
-        const activeMechanic = [...identify.items.values()].some(item => !item.completed) ? IDENTIFY : CONSTRUCT;
-        const next = this.selector.select({ allow: mechanicId => mechanicId === activeMechanic });
+        const covered = this.coveredSlots();
+        const remaining = [...this.slots].filter(([key]) => !covered.has(key));
+        const activeMechanic = remaining.some(([, slot]) => slot.mechanic === IDENTIFY) ? IDENTIFY : CONSTRUCT;
+        // One correct answer covers a grammatical slot, whichever verb was
+        // used. Spread attempts across verbs and avoid showing the same verb
+        // for recognition and construction of the same slot where possible.
+        const counts = new Map(), eligible = [];
+        for (const item of this.selector.mechanics.get(activeMechanic).items.values()) {
+            const unit = this.byId.get(item.id);
+            counts.set(unit.itemId, (counts.get(unit.itemId) ?? 0) + item.attempts);
+            if (!covered.has(activeMechanic + ':' + unit.classification) &&
+                this.selector.metrics(activeMechanic, item.id).effective > 0) eligible.push(unit);
+        }
+        let candidates = eligible;
+        if (activeMechanic === CONSTRUCT) {
+            const alternatives = eligible.filter(unit => {
+                const previous = this.slots.get(IDENTIFY + ':' + unit.classification)?.units.find(u => u.itemId === unit.itemId);
+                return !previous || !this.selector.getItem(IDENTIFY, previous.id).completed;
+            });
+            // Only exclude a verb for a slot when another verb is available.
+            const alternativeSlots = new Set(alternatives.map(unit => unit.classification));
+            const alternativeIds = new Set(alternatives.map(unit => unit.id));
+            candidates = eligible.filter(unit => alternativeIds.has(unit.id) || !alternativeSlots.has(unit.classification));
+        }
+        const lowest = Math.min(...candidates.map(unit => counts.get(unit.itemId)));
+        const preferred = new Set(candidates.filter(unit => counts.get(unit.itemId) === lowest).map(unit => unit.id));
+        const next = this.selector.select({ allow: (mechanicId, id) => mechanicId === activeMechanic && (!preferred.size || preferred.has(id)) });
         if (!next) return false;
         const unit = this.byId.get(next.itemId);
-        const alternateChoice = PIEL_FUTURE_AMBIGUOUS_CHOICES[Math.floor(this.random() * PIEL_FUTURE_AMBIGUOUS_CHOICES.length)];
-        const expectedClassification = unit.classifications?.length
-            ? PIEL_FUTURE_AMBIGUOUS_CHOICES[Math.floor(this.random() * PIEL_FUTURE_AMBIGUOUS_CHOICES.length)]
-            : unit.form;
-        const choiceKeys = unit.kind === IDENTIFY
-            ? shuffle([...PIEL_FORM_CHOICES_BASE, unit.classifications?.length ? expectedClassification : alternateChoice], this.random)
-            : null;
-        this.puzzle = { unitId: next.itemId, answer: '', result: null, expectedClassification: unit.kind === IDENTIFY ? expectedClassification : null, choiceKeys };
+        const choices = unit.kind === IDENTIFY ? makePielChoices(unit, this.random) : null;
+        this.puzzle = { unitId: next.itemId, answer: '', result: null, expectedClassification: choices?.expected ?? null, choiceKeys: choices?.keys ?? null };
         this.selector.present(next.mechanicId, next.itemId);
         return true;
     }
@@ -93,8 +121,9 @@ export class PielRun {
         if (!this.finished) throw new Error('Finish the level before replaying.');
         return new PielRun(this.units, { previousWeights: this.selector.exportWeights(), records: this.records, recentAnswers: this.recentAnswers, random: this.random });
     }
-    exportState() { return { puzzle: structuredClone(this.puzzle), score: this.score.exportState(), selector: this.selector.exportState(), records: structuredClone(this.records), recentAnswers: structuredClone(this.recentAnswers) }; }
+    exportState() { return { coverageVersion: 2, puzzle: structuredClone(this.puzzle), score: this.score.exportState(), selector: this.selector.exportState(), records: structuredClone(this.records), recentAnswers: structuredClone(this.recentAnswers) }; }
     static fromState(units, state, random = Math.random) {
+        if (state?.coverageVersion != null && state.coverageVersion !== 2) throw new Error('Invalid Pi’el coverage version.');
         const records = state?.records;
         if (!records || !isCount(records.completedRuns) || !isCount(records.bestStars) || records.bestStars > 3 || !isCount(records.bestScore) || !isCount(records.bestStreak) ||
             (records.completedRuns ? !Number.isFinite(records.bestEfficiency) || records.bestEfficiency < 0 || records.bestEfficiency > 100 || !records.bestStars || !records.lastCompletion : records.bestStars !== 0 || records.bestEfficiency !== null || records.bestScore !== 0 || records.bestStreak !== 0 || records.lastCompletion !== null)) throw new Error('Invalid Pi’el records.');
@@ -109,11 +138,7 @@ export class PielRun {
         if (state.puzzle !== null) {
             const unit = byId.get(state.puzzle?.unitId);
             const choiceKeys = state.puzzle.choiceKeys;
-            const ambiguousChoices = Array.isArray(choiceKeys) ? choiceKeys.filter(key => PIEL_FUTURE_AMBIGUOUS_CHOICES.includes(key)) : [];
-            const validIdentification = unit?.kind === IDENTIFY && Array.isArray(choiceKeys) && choiceKeys.length === 4 && new Set(choiceKeys).size === 4 &&
-                choiceKeys.every(key => PIEL_FORM_CHOICES.includes(key)) && ambiguousChoices.length === 1 &&
-                choiceKeys.includes(state.puzzle.expectedClassification) &&
-                (unit.classifications?.length ? unit.classifications.includes(state.puzzle.expectedClassification) : state.puzzle.expectedClassification === unit.form);
+            const validIdentification = unit?.kind === IDENTIFY && validPielChoices(unit, choiceKeys, state.puzzle.expectedClassification);
             const validConstruction = unit?.kind === CONSTRUCT && state.puzzle.expectedClassification === null && state.puzzle.choiceKeys === null;
             if (!unit || typeof state.puzzle.answer !== 'string' || (unit.kind === IDENTIFY && !validIdentification) || (unit.kind === CONSTRUCT && !validConstruction) ||
                 (unit.kind === IDENTIFY && state.puzzle.answer && !choiceKeys.includes(state.puzzle.answer)) ||
@@ -127,7 +152,10 @@ export class PielRun {
             }
             run.puzzle = structuredClone(state.puzzle);
         } else if (run.score.attempts || run.selector.lastByItem.size) throw new Error('Missing active Pi’el question.');
-        if (run.finished && !records.completedRuns) throw new Error('Missing Pi’el completion record.');
+        // Older saves required every verb/slot combination. A partially
+        // completed old run may already satisfy the new slot-based rule.
+        if (run.finished && state.coverageVersion == null && !run.selector.completed) run.recordCompletion();
+        if (run.finished && !run.records.completedRuns) throw new Error("Missing Pi'el completion record.");
         return run;
     }
 }

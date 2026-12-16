@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AdaptiveSelector, adjustWeight, recencyMultiplier, weightedPick } from '../src/systems/AdaptiveSelector.js';
+import { AdaptiveSelector, adjustWeight, recencyMultiplier, weightedPick, earlyLevelScheduling } from '../src/systems/AdaptiveSelector.js';
+import { MatchingRun } from '../src/systems/MatchingRun.js';
+import { AssemblyRun } from '../src/systems/AssemblyRun.js';
+import { ProductionRun } from '../src/systems/ProductionRun.js';
+import { ContextualRun } from '../src/systems/ContextualRun.js';
 import { makeAdaptiveBoard } from '../src/mechanics/AdaptiveMatching.js';
 import { MatchingBoard } from '../src/mechanics/Matching.js';
 import { ScoreManager } from '../src/systems/ScoreManager.js';
@@ -8,6 +12,34 @@ const pool = n => [{ id:'matching', itemIds:Array.from({length:n}, (_,i)=>`w${i}
 const entries = n => pool(n)[0].itemIds.map(id=>({id,hebrew:id,meanings:[`meaning ${id}`]}));
 function rng(seed) { return ()=>{ seed=(Math.imul(1664525,seed)+1013904223)>>>0; return seed/4294967296; }; }
 function answer(s,m,id,correct) { s.present(m,id); s.record(m,id,correct); }
+test('early levels prioritize unseen and recently incorrect words while retaining cooldown', ()=>{
+    const early=new AdaptiveSelector(pool(10),earlyLevelScheduling(10));
+    const normal=new AdaptiveSelector(pool(10));
+    for(const s of [early,normal]) {
+        answer(s,'matching','w0',true);
+        answer(s,'matching','w0',false);
+        for(const id of ['w1','w2','w3','w4']) answer(s,'matching',id,true);
+    }
+    assert.ok(early.metrics('matching','w0').effective>normal.metrics('matching','w0').effective);
+    assert.ok(early.metrics('matching','w9').effective>normal.metrics('matching','w9').effective);
+    assert.equal(early.getItem('matching','w0').lastAnswerCorrect,false);
+    const restored=new AdaptiveSelector(pool(10),earlyLevelScheduling(10)).restoreState(early.exportState());
+    assert.deepEqual(restored.metrics('matching','w0'),early.metrics('matching','w0'));
+    answer(restored,'matching','w0',true);
+    assert.equal(restored.metrics('matching','w0').recency,0);
+    assert.equal(restored.metrics('matching','w0').priority,1);
+});
+test('only Levels 1–4 opt into the stronger vocabulary schedule', ()=>{
+    const items=entries(6);
+    const production=items.map(item=>({...item,mechanic:'recall'}));
+    const contextual=items.map(item=>({...item,mechanic:'context'}));
+    for(const run of [new MatchingRun(items),new AssemblyRun(items),new ProductionRun(production),new ContextualRun(contextual)]) {
+        assert.equal(run.selector.coverageRate,0.35);
+        assert.equal(run.selector.retryMultiplier,2.5);
+        assert.equal(run.selector.itemSettings.incorrect,0.2);
+    }
+    assert.equal(new AdaptiveSelector(pool(6)).retryMultiplier,1);
+});
 test('additive weight changes and exact clamping', ()=>{
     assert.equal(adjustWeight(1,true),0.95); assert.equal(adjustWeight(1,false),1.1);
     let lo=1,hi=1; for(let i=0;i<20;i++){lo=adjustWeight(lo,true);hi=adjustWeight(hi,false);}

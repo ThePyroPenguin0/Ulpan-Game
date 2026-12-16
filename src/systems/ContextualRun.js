@@ -1,5 +1,5 @@
 import { ScoreManager } from './ScoreManager.js';
-import { AdaptiveSelector } from './AdaptiveSelector.js';
+import { AdaptiveSelector, earlyLevelScheduling } from './AdaptiveSelector.js';
 import { assessMastery } from './Mastery.js';
 import { answerMatches } from '../mechanics/Contextual.js';
 
@@ -15,7 +15,7 @@ export class ContextualRun {
         this.byId = new Map(units.map(unit => [unit.id, unit]));
         this.random = random;
         const pools = [CONTEXT, AGREEMENT].map(id => ({ id, itemIds: units.filter(unit => unit.mechanic === id).map(unit => unit.id) })).filter(pool => pool.itemIds.length);
-        this.selector = new AdaptiveSelector(pools, { previous: previousWeights, random });
+        this.selector = new AdaptiveSelector(pools, { ...earlyLevelScheduling(units.length), previous: previousWeights, random });
         this.score = new ScoreManager();
         this.records = records ? structuredClone(records) : emptyRecords();
         this.recentAnswers = recentAnswers.map(answer => ({ ...answer }));

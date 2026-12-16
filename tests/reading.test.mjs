@@ -67,11 +67,12 @@ test('Level 10 joins normal progression and debug play, without making writing a
     assert.ok(getLocale({ get: () => 'en', set() {} }).ui.writingHint.includes('not graded'));
 });
 
-test('Level 10 unlocks after Level 9 completion in normal campaign progression', () => {
+test('Level 10 is independent of the grammar branch', () => {
     const campaign = new Campaign();
-    const completion = new Map(Array.from({ length: 10 }, (_, index) => [index + 1, index < 8]));
+    const completion = new Map(Array.from({ length: 10 }, (_, index) => [index + 1, false]));
     for (let id = 1; id <= 10; id++) campaign.register(id, { summary: () => ({ started: false, completed: completion.get(id), mastered: false, stars: 0 }) });
-    assert.equal(campaign.canEnter(10), false);
-    completion.set(9, true);
     assert.equal(campaign.canEnter(10), true);
+    assert.equal(campaign.canEnter(9), false);
+    completion.set(8, true);
+    assert.equal(campaign.canEnter(9), true);
 });

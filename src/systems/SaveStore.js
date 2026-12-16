@@ -16,10 +16,15 @@ export class SaveStore {
         this.blocked = false;
     }
     getStorage() { return this.storage === undefined ? globalThis.localStorage : this.storage; }
-    load(restore) {
+    load(restore, legacy = null) {
         try {
             const raw = this.getStorage().getItem(this.key);
-            if (raw === null) return { value: null, warning: null };
+            if (raw === null) {
+                if (!legacy) return { value: null, warning: null };
+                const loaded = legacy.store.load(state => restore(legacy.upgrade(state)));
+                if (loaded.warning) this.blocked = true;
+                return loaded;
+            }
             const data = JSON.parse(raw);
             if (data?.version !== SAVE_VERSION || data.signature !== this.signature) throw new Error('Incompatible save.');
             return { value: restore(data.payload), warning: null };

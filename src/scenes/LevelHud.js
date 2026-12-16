@@ -33,7 +33,8 @@ export function createLevelHud(scene) {
                 `${ui.score}: ${score.score}`, `${ui.streak}: ${score.streak}`,
                 `${ui.next}: +${score.nextPoints}`, `${ui.efficiency}: ${percent(score.efficiency)}`
             ]));
-            const progress = [round, `${ui.coverage}: ${selector.completedCount}/${selector.total}`,
+            const coverage = run.coverage ?? { done: selector.completedCount, total: selector.total };
+            const progress = [round, `${ui.coverage}: ${coverage.done}/${coverage.total}`,
                 `${ui.accuracy}: ${percent(score.accuracy)}`];
             if (records.completedRuns) progress.push(`${ui.best}: ${stars(records.bestStars)}`);
             fitText(progressLine, join(progress));
